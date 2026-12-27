@@ -2,12 +2,12 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<title>Стройка Андрюши</title>
+<title>Андрюша и его строительная техника</title>
 <meta name="claude:search" content="Детская браузерная игра про строительную технику. Ребенок выбирает, какая машина едет следующей, и сам управляет бульдозером, экскаватором, самосвалом, бетономешалкой, автокраном, дорожной фрезой, асфальтоукладчиком, катком и мусоровозом: строит дом, ремонтирует дорогу, ставит запрещающие знаки и сортирует мусор по бакам. В мастерской машины можно раскрасить, дать им номер, наклейку, мигалку и сигнал, а в гараже собрать из деталей и проверить в деле. Яркая рисованная стройка в разрезе, крупные кнопки, озвучка на русском.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Стройка">
+<meta name="apple-mobile-web-app-title" content="Андрюша">
 <meta name="theme-color" content="#0f5fae">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;800&display=swap">
 <style>
@@ -19,8 +19,8 @@ body{margin:0;background:var(--blue);color:#fff;font:500 17px/1.3 Rubik,"Trebuch
   display:grid;grid-template:"h" auto "s" minmax(0,1fr) "d" auto/minmax(0,1fr);
   user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
 header{grid-area:h;display:flex;align-items:center;gap:12px;padding:8px 16px}
-h1{margin:0;font-size:20px;line-height:1.05;font-weight:800;flex:none;width:min-content}
-h1 small{display:block;font-size:13px;font-weight:500;margin-top:3px}
+h1{margin:0;font-size:17px;line-height:1.05;font-weight:800;flex:none;width:min-content}
+h1 small{display:block;font-size:12px;font-weight:500;margin-top:3px}
 button{font:inherit;color:var(--ink);border:0;cursor:pointer;touch-action:none}
 button:focus-visible{outline:4px solid #ffd21f;outline-offset:2px}
 #say{flex:1;min-height:52px;padding:8px 16px;border-radius:16px;background:#fff;font-size:clamp(16px,2.2vw,22px);line-height:1.2;text-align:left}
@@ -42,6 +42,7 @@ canvas{display:block}
 .card.no{animation:no .4s}
 .big{min-width:min(300px,28vw);height:100px;padding:0 28px;border-radius:26px;background:var(--hot);color:#fff;font-size:clamp(20px,3.4vw,32px);font-weight:800;line-height:1.05;box-shadow:0 8px 0 #a92f05}
 .big.alt{background:#fff;color:var(--ink);box-shadow:0 8px 0 var(--deep)}
+.big.half{min-width:0;height:60px;padding:0 18px;font-size:18px;border-radius:20px;box-shadow:0 6px 0 var(--deep)}
 .tabs,.opts{display:flex;justify-content:center;gap:8px;width:100%}
 .opts{flex-wrap:wrap}
 .tabs button{min-height:44px;padding:0 18px;border-radius:14px;background:var(--deep);color:#fff}
@@ -50,7 +51,7 @@ canvas{display:block}
 .opts button.wide{width:auto;padding:0 18px;font-size:20px}
 .opts button[aria-pressed=true]{outline:5px solid #ffd21f;outline-offset:1px}
 .opts canvas{width:46px;height:46px}
-.opts button[id=opt-n-0],.opts button[id=opt-s-0]{font-size:18px}
+.opts button[id=opt-n-0],.opts button[id=opt-s-0],.opts button[id=opt-g-0]{font-size:18px}
 .inshop{position:absolute;display:none;place-items:center;background:var(--hot);color:#fff;font-weight:800;border-radius:20px}
 .shop .inshop{display:grid}.shop #dock{flex-wrap:wrap}.shop #restart,.shop #paint{display:none}
 #prev,#next{width:72px;height:88px;top:calc(50% - 44px);font-size:34px}#prev{left:14px}#next{right:14px}
@@ -60,14 +61,15 @@ canvas{display:block}
 .wait{font-size:20px;text-align:center}
 @keyframes hop{to{transform:translateY(-8px)}}
 @keyframes no{25%{transform:translateX(-9px)}75%{transform:translateX(9px)}}
-@media(max-width:620px){#dock{flex-wrap:wrap;gap:12px 8px}.card{flex:1 1 30%;height:96px}.card.sign{flex:1 1 45%}h1{font-size:16px}header{gap:8px;padding:8px 16px}#restart{display:none}
-  .tabs{gap:4px}.tabs button{padding:0 4px;font-size:14px;flex:1}.opts button{width:56px;height:52px}.opts button.wide{padding:0 8px;font-size:16px}#prev,#next{width:56px;height:72px}#ready,#room{padding:0 14px;font-size:17px}
+@media(max-width:620px){#dock{flex-wrap:wrap;gap:12px 8px}.card{flex:1 1 30%;height:96px}.card:is(.sign,.story){flex:1 1 45%}.big{height:76px}.big.half{flex:1 1 40%;height:52px;font-size:15px;padding:0 6px}h1{font-size:12.5px;width:104px}header{gap:8px;padding:8px 16px}#restart{display:none}
+  .tabs{gap:4px;flex-wrap:wrap}.tabs button{padding:0 4px;font-size:14px;flex:1 1 30%;min-height:38px}.opts button{width:56px;height:52px}.opts button.wide{padding:0 8px;font-size:16px}#prev,#next{width:56px;height:72px}#ready,#room{padding:0 14px;font-size:17px}
   .parts{gap:6px}.opts.parts button{height:44px;font-size:15px}}
 @media(max-height:480px) and (orientation:landscape){
   body{grid-template:"h h" auto "s d" minmax(0,1fr)/minmax(0,1fr) 290px}
-  header{padding:4px 12px}#say{min-height:44px;padding:4px 12px;font-size:16px}.tool{width:44px;height:44px}
+  header{padding:4px 12px}h1{font-size:13px;width:124px}h1 small{font-size:11px;margin-top:1px}#say{min-height:44px;padding:4px 12px;font-size:16px}.tool{width:44px;height:44px}
   #dock{flex-wrap:wrap;gap:8px;padding:6px 10px;min-height:0;align-content:center}.card{flex:1 1 30%;height:calc((100vh - 96px)/3);min-height:56px;font-size:10.5px;letter-spacing:-.4px;padding:2px}.card.sign{flex:1 1 45%;height:calc((100vh - 80px)/2)}
-  .big{min-width:0;width:100%;padding:0 8px;height:84px;font-size:20px}
+  .card.story{flex:1 1 45%;height:calc((100vh - 140px)/2);font-size:15px;letter-spacing:0}
+  .big{min-width:0;width:100%;padding:0 8px;height:84px;font-size:20px}.big.half{width:auto;flex:1 1 45%;height:50px;font-size:14px;padding:0 4px}
   .tabs{flex-wrap:wrap;gap:4px}.tabs button{min-height:36px;padding:0 8px;font-size:14px}.opts{gap:6px}.opts button{width:50px;height:42px;font-size:20px}.opts button.wide{padding:0 8px;font-size:15px}.opts canvas{width:34px;height:34px}
   #prev,#next{width:52px;height:64px}#ready,#room{height:46px;padding:0 14px;font-size:17px}
   .build #prev,.build #next{width:46px;height:46px}.build #next{left:66px}.build #room{left:118px}.opts.parts{gap:4px}.opts.parts button{height:44px;padding:0 8px;font-size:14px}}
@@ -85,8 +87,8 @@ canvas{display:block}
 </head>
 <body>
 <header>
-  <h1>Стройка Андрюши<small>версия 1.5</small></h1>
-  <button id="say" aria-live="polite" title="Повторить">Привет! Давай построим дом!</button>
+  <h1>Андрюша и его строительная техника<small>версия 1.6</small></h1>
+  <button id="say" aria-live="polite" title="Повторить">Привет! Что будем строить?</button>
   <button id="paint" class="tool" aria-label="Мастерская" title="Раскрасить или собрать машину"><svg viewBox="0 0 24 24"><path d="M4 4h13v6H4zM17 7h3v5h-8v3M10.5 15h3v6h-3z"/></svg></button>
   <button id="restart" class="tool" aria-label="Начать сначала" title="Начать сначала"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v5h5"/></svg></button>
   <button id="mute" class="tool" aria-label="Выключить звук" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="on" d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/><path class="off" d="M17 9.5l5 5M22 9.5l-5 5"/></svg></button>
@@ -105,10 +107,9 @@ const rnd=(a,b)=>a+Math.random()*(b-a);
 
 /* ---------- Мир и состояние ---------- */
 const GY=560;                      // уровень земли
-const PIT={x:900,w:320,h:110,cols:3,rows:2};
 const RAV={x:-3950,w:300};         // овраг: отдельное место далеко слева
 const EXC_X=740, PALLET_X=760;
-const ORDER=['dozer','exc','truck','mixer','crane','mill','paver','roller','garb'], AT=k=>ORDER.indexOf(k);
+const ORDER=['dozer','exc','truck','mixer','crane','mill','paver','roller','garb'];
 const WALLS=['#ffe08a','#ff9d8a','#a8dcf0','#c9e58c','#e2bdf0','#ffc48a'];
 const CAR={
   dozer:{name:'Бульдозер',horn:139,color:'#ffc20e'},
@@ -121,29 +122,55 @@ const CAR={
   roller:{name:'Каток',horn:294,color:'#ff8a1c'},
   garb:{name:'Мусоровоз',horn:175,color:'#3f9f4a'}};
 const BEACONS=[['#ffb000','#ff7a00','оранжевая'],['#3aa0ff','#0b4fc4','синяя'],['#ff5a5a','#c41414','красная'],['#4be07a','#118a3a','зелёная']];
-const look=k=>({c:CAR[k].color,n:0,s:'',b:0,h:0,...store.look[k]});
-const PIECES=[
-  {x:953,b:GY,w:107,h:200,t:'win'},{x:1060,b:GY,w:107,h:200,t:'door'},{x:1167,b:GY,w:107,h:200,t:'win'},
-  {x:965,b:GY-200,w:190,h:125,t:'roofL'},{x:1155,b:GY-200,w:190,h:125,t:'roofR'}];
-const CELLS=47, CELL=20, ROAD0=-60;
+const look=k=>({c:CAR[k].color,n:0,s:'',b:0,h:0,g:0,...store.look[k]});
+/* ---------- Истории: что строим и в каком порядке ---------- */
+// shift сдвигает участок дороги вправо, pit это яма, pieces ставит кран по порядку, far дальняя граница крюка
+const HPIT={x:900,w:320,h:110,cols:3,rows:2};
+const STORIES={
+  house:{name:'Дом',what:'дом',plan:['dozer','exc','truck','mixer','crane','mill','paver','roller','garb'],shift:0,pit:HPIT,far:1290,people:1262,right:1510,pieces:[
+    {x:953,b:GY,w:107,h:200,t:'win'},{x:1060,b:GY,w:107,h:200,t:'door'},{x:1167,b:GY,w:107,h:200,t:'win'},
+    {x:965,b:GY-200,w:190,h:125,t:'roofL'},{x:1155,b:GY-200,w:190,h:125,t:'roofR'}],
+    done:'Ура! Дом готов! Андрюша, ты настоящий строитель!',
+    ask:{dozer:'Площадка вся в буграх. Кто её разровняет?',exc:'Площадка ровная! Кто выкопает яму для дома?',truck:'Выросла куча земли. Кто её увезёт?',mixer:'Яма пустая. Кто зальёт фундамент?',
+      crane:'Фундамент застыл. Кто поднимет стены и крышу?',mill:'Дом стоит, а дорога вся в трещинах! Кто срежет старый асфальт?',paver:'Старый асфальт убрали. Кто положит новый?',roller:'Новый асфальт мягкий. Кто его укатает?',garb:'Остался мусор. Кого позовём?'}},
+  bridge:{name:'Мост',what:'мост',plan:['exc','truck','mixer','crane','paver','roller','test'],shift:620,pit:HPIT,far:1290,people:1290,right:1530,pieces:[
+    {x:953,b:GY+34,w:107,h:26,t:'deck'},{x:1060,b:GY+34,w:107,h:26,t:'deck'},{x:1167,b:GY+34,w:107,h:26,t:'deck'},
+    {x:980,b:GY+8,w:160,h:120,t:'archL'},{x:1140,b:GY+8,w:160,h:120,t:'archR'}],
+    done:'Ура! Мост готов! Внизу речка, наверху дорога. Андрюша, ты настоящий мостостроитель!',
+    ask:{exc:'Тут потечёт речка, а над ней будет мост. Кто выкопает русло?',truck:'Русло готово, но мешает куча земли. Кто её увезёт?',mixer:'Мосту нужны крепкие опоры. Кто привезёт бетон?',
+      crane:'Опоры стоят, речка течёт! Кто положит на них балки?',paver:'Мост стоит, а дороги на нём нет. Кто положит асфальт?',roller:'Асфальт мягкий. Кто его укатает?',test:'Мост надо проверить тяжёлым грузом! Кто привезёт полный кузов камней?'}},
+  park:{name:'Стоянка',what:'стоянку',plan:['dozer','gravel','paver','roller','crane'],shift:620,pit:HPIT,far:1540,people:1575,right:1760,pieces:[
+    {x:900,b:GY-6,w:90,h:130,t:'booth'},{x:1110,b:GY-6,w:60,h:215,t:'lamp'},{x:1310,b:GY-6,w:60,h:215,t:'lamp'},{x:1530,b:GY-6,w:70,h:170,t:'psign'}],
+    done:'Ура! Стоянка готова! У каждой машины есть своё место.',
+    ask:{dozer:'Здесь будет стоянка для машин. Кто разровняет землю?',gravel:'Под асфальт нужен слой щебня. Кто его привезёт и рассыплет?',paver:'Щебень лежит. Кто положит на него асфальт?',roller:'Асфальт мягкий. Кто его укатает?',crane:'Стоянке нужны фонари и будка со шлагбаумом. Кто их поставит?'}},
+  play:{name:'Площадка',what:'детскую площадку',plan:['garb','dozer','exc','truck','crane'],shift:0,pit:{x:900,w:214,h:110,cols:2,rows:2},far:1520,people:1140,right:1680,pieces:[
+    {x:1007,b:GY,w:130,h:165,t:'grib'},{x:1222,b:GY-4,w:190,h:190,t:'slide'},{x:1388,b:GY-4,w:130,h:150,t:'swing'},{x:1510,b:GY-4,w:80,h:220,t:'zrocket'}],
+    done:'Ура! Детская площадка готова! Горка, качели, ракета и песочница. Ребята уже играют!',
+    ask:{garb:'Тут будет детская площадка, но сначала надо убрать мусор. Кого позовём?',dozer:'Чисто! Теперь землю надо разровнять. Кто это сделает?',exc:'Кто выкопает яму для песочницы?',truck:'Землю надо увезти, а песок привезти. Кто поможет?',crane:'Песок на месте! Кто поставит горку, качели и ракету?'}}};
+let PIT=HPIT, PIECES=STORIES.house.pieces, PLAN=STORIES.house.plan, SHIFT=0, ROAD0=-60;
+const CARID={test:'truck',gravel:'truck'}, carOf=w=>CARID[w]||w;    // самосвал приезжает на стройку и с другой работой
+const AT=w=>PLAN.indexOf(w), tale=()=>STORIES[store.story];
+const CELLS=47, CELL=20;
 
 let S, M, ptr={x:0,y:0,down:false}, time=0, parts=[], held={}, cam=745, fade=0, waiters=[], mode='', lastInput=0;
-let store={step:0,houses:[],mute:false,look:{},built:{},skin:{},signs:[]};
+let store={step:0,story:'house',done:{},houses:[],mute:false,look:{},built:{},skin:{},signs:[]};
 try{store=Object.assign(store,JSON.parse(localStorage.getItem('stroyka')||'{}'))}catch(e){}
 // До версии 1.4 этапов было шесть: переводим сохраненный номер в новый порядок
 if(store.v!==2){const s=store.step|0;store.step=s<1?0:s<5?s+1:s+3;store.v=2}
+if(!STORIES[store.story])store.story='house';
 const save=()=>{try{localStorage.setItem('stroyka',JSON.stringify(store))}catch(e){}};
 
 // Площадка в состоянии «выполнено n этапов»
 function setup(n){
+  const T0=tale(),st=store.story;PIT=T0.pit;PIECES=T0.pieces;PLAN=T0.plan;SHIFT=T0.shift;ROAD0=SHIFT-60;
   M={};ORDER.forEach(k=>M[k]={on:false,x:-300,tx:-300,dir:1,rot:0,honk:0});
-  const past=k=>n>AT(k);
-  S={step:n,dug:Array(PIT.cols).fill(past('exc')?PIT.rows:0),heap:n===AT('truck')?1:0,load:0,cargo:'#7d5130',angle:0,fill:0,
+  const past=k=>AT(k)>=0&&n>AT(k);
+  S={step:n,menu:false,cars:[],want:-1,hit:false,gate:0,water:past('mixer')&&st==='bridge'?1:0,sand:st==='play'&&past('truck')?1:0,sq:0,cut:0,dug:Array(PIT.cols).fill(past('exc')?PIT.rows:0),heap:n===AT('truck')?1:0,load:0,cargo:'#7d5130',angle:0,fill:0,
     mix:0,pour:past('mixer')?1:0,pouring:false,drum:0,placed:past('crane')?PIECES.length:0,
     land:Array.from({length:22},(_,i)=>past('dozer')?0:i<9?46*Math.sin(Math.PI*(i+.5)/9):i<15?-30*Math.sin(Math.PI*(i-8.5)/6):40*Math.sin(Math.PI*(i-14.5)/7)),carry:0,
-    surf:Array(CELLS).fill(past('paver')?2:past('mill')?1:0),road:Array.from({length:CELLS},()=>n===AT('roller')?rnd(.4,.55):0),spin:0,hop:0,
+    surf:Array(CELLS).fill(past('paver')||st==='play'?2:past('mill')||past('gravel')||st==='bridge'?1:st==='park'?3:0),road:Array.from({length:CELLS},()=>n===AT('roller')?rnd(.4,.55):0),spin:0,hop:0,
     signs:past('mill')&&n<=AT('roller')?[...store.signs]:[],
-    trash:[],bins:[],kind:null,picked:null,sel:null,up:0,miss:0,pressing:false,end:past('garb'),party:0,wall:WALLS[store.houses.length%WALLS.length],
+    trash:[],bins:[],kind:null,picked:null,sel:null,up:0,miss:0,pressing:false,end:n>=PLAN.length,party:0,wall:WALLS[store.houses.length%WALLS.length],
     arm:{x:EXC_X+250,y:330,tx:EXC_X+250,ty:330,f:1,full:false,curl:-.15,dump:0},
     hook:{x:650,y:260,tx:650,ty:260,held:false,sw:0,vs:0,deploy:0}};
   if(n===AT('truck'))Object.assign(M.exc,{on:true,x:EXC_X,tx:EXC_X});
@@ -221,15 +248,15 @@ function icon(k){
 }
 function choose(){
   return new Promise(ok=>{
-    let miss=0;const right=ORDER[S.step];
+    let miss=0;const right=carOf(PLAN[S.step]);
     dock.replaceChildren(...order.map(k=>{
       const b=document.createElement('button');b.className='card';b.id='car-'+k;b.append(icon(k),CAR[k].short||CAR[k].name);b.setAttribute('aria-label',CAR[k].name);
-      const done=ORDER.indexOf(k)<S.step;if(done)b.classList.add('done');
+      const done=k!==right&&PLAN.slice(0,S.step).some(w=>carOf(w)===k);if(done)b.classList.add('done');
       b.onclick=()=>{
         audio();
         if(k===right){horn(k);dock.replaceChildren();ok(k);return}
         b.classList.remove('no');void b.offsetWidth;b.classList.add('no');tone(180,0,.15,'triangle',.2);tone(140,.15,.2,'triangle',.2);
-        say(done?CAR[k].name+': моя работа уже сделана!':EARLY[k]());
+        say(done?CAR[k].name+': моя работа уже сделана!':early(k));
         if(++miss>1)$('car-'+right).classList.add('hint');
       };
       return b;
@@ -238,6 +265,7 @@ function choose(){
   });
 }
 const HOUSE1='Сначала построим дом, а потом займёмся дорогой!', before=k=>S.step<=AT(k);
+const early=k=>store.story==='house'?EARLY[k]():PLAN.slice(S.step).some(w=>carOf(w)===k)?CAR[k].name+': моя работа будет чуть позже. '+tale().ask[PLAN[S.step]]:CAR[k].name+' сейчас не нужен. '.replace('не нужен',/а$/.test(CAR[k].name)?'не нужна':'не нужен')+tale().ask[PLAN[S.step]];
 const EARLY={
   exc:()=>'Экскаватору нужна ровная площадка. Её делает другая машина!',
   truck:()=>'Самосвалу пока нечего возить. Сначала надо выкопать землю!',
@@ -270,10 +298,11 @@ function fullPhone(){
   if(!matchMedia('(pointer:coarse)').matches||document.fullscreenElement||!el.requestFullscreen)return;
   el.requestFullscreen({navigationUI:'hide'}).then(()=>screen.orientation?.lock?.('landscape')).catch(()=>{});
 }
+const shopButtons=cls=>[['to-garage','Собрать машину','build'],['to-shop','Раскрасить машины','paint']].map(([id,name,room])=>{const b=document.createElement('button');b.className='big alt '+cls;b.id=id;b.textContent=name;b.onclick=()=>openShop(room);return b});
 const button=(id,label)=>new Promise(ok=>{
   const b=document.createElement('button');b.className='big';b.id=id;b.textContent=label;b.onclick=()=>{audio();fullPhone();ok()};
-  const c=document.createElement('button');c.className='big alt';c.id='to-shop';c.textContent='Раскрасить машины';c.onclick=()=>openShop('paint');
-  const d=document.createElement('button');d.className='big alt';d.id='to-garage';d.textContent='Собрать машину';d.onclick=()=>openShop('build');const p=document.createElement('div');p.id='turn';p.textContent='Поверни телефон боком: машины станут крупнее!';dock.replaceChildren(p,b,d,c)});
+  const more=[];if(id==='go'){const o=document.createElement('button');o.className='big alt';o.id='other';o.textContent='Другая стройка';o.onclick=()=>{audio();menu()};more.push(o)}
+  const p=document.createElement('div');p.id='turn';p.textContent='Поверни телефон боком: машины станут крупнее!';dock.replaceChildren(p,b,...more,...shopButtons('half'))});
 
 const shuffle=a=>{const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
 const oops=()=>{tone(180,0,.15,'triangle',.2);tone(140,.15,.2,'triangle',.2)};
@@ -313,10 +342,10 @@ const WORK={
   },
   async exc(){
     await drive('exc',EXC_X);
-    say('Копай яму для дома! Веди ковш пальцем: набери землю и высыпь её в кучу.');note('Веди пальцем или мышкой: ковш едет следом');
+    say({house:'Копай яму для дома!',bridge:'Копай русло для речки!',play:'Копай яму для песочницы!'}[store.story]+' Веди ковш пальцем: набери землю и высыпь её в кучу.');note('Веди пальцем или мышкой: ковш едет следом');
     mode='dig';await until(()=>S.dug.every(d=>d===PIT.rows)&&!S.arm.full);mode='';
     S.arm.tx=EXC_X+250;S.arm.ty=330;
-    win();say('Яма готова! Стрела, рукоять и ковш поработали отлично!');
+    win();say((store.story==='bridge'?'Русло готово!':'Яма готова!')+' Стрела, рукоять и ковш поработали отлично!');
   },
   async truck(){
     Object.assign(M.truck,{x:-300,dir:-1});await drive('truck',210);
@@ -330,23 +359,31 @@ const WORK={
     win();say('Овраг засыпан! Теперь тут ровная полянка.');
     await until(()=>S.angle<=0);await sleep(1.2);await drive('truck',-4950);
     await fadeTo(1);M.truck.on=false;cam=745;await fadeTo(0);
+    if(store.story==='play'){
+      S.load=1;S.angle=0;S.cargo='#e0bd78';Object.assign(M.truck,{x:-450,dir:-1});note('Самосвал везёт песок');await drive('truck',PIT.x-168);
+      say('Теперь насыпь в яму чистый песок. Держи кнопку!');buttons(['sand','Сыпать песок']);
+      mode='sand';await until(()=>S.sand>=1);mode='';win();say('Песочница полная! Можно лепить куличи.');note('Кузов опускается');await until(()=>S.angle<=0);await sleep(1);await leave('truck');
+    }
   },
   async mixer(){
+    const br=store.story==='bridge';
     Object.assign(M.mixer,{x:-300,dir:-1});await drive('mixer',715);
     say('Сначала перемешай бетон, чтобы не застыл. Держи кнопку, крути барабан!');buttons(['spin','Крутить барабан']);
     mode='spin';await until(()=>S.mix>=1);
-    tone(880,0,.2,'triangle');say('Бетон готов! Теперь лей его в яму.');buttons(['pour','Лить бетон']);
+    tone(880,0,.2,'triangle');say(br?'Бетон готов! Лей его по лотку в опоры моста.':'Бетон готов! Теперь лей его в яму.');buttons(['pour','Лить бетон']);
     mode='pour';await until(()=>S.pour>=1);mode='';note('Бетон застывает');
-    win();say('Фундамент готов! Крепкий, ровный!');await sleep(2.2);await drive('mixer',-300);M.mixer.on=false;
+    win();say(br?'Две опоры готовы! Крепкие, как скала!':'Фундамент готов! Крепкий, ровный!');await sleep(2.2);await drive('mixer',-300);M.mixer.on=false;
+    if(br){say('Пускаем речку!');noise(2,900,.2);await until(()=>(S.water=Math.min(1,S.water+.008))>=1);await sleep(1)}
   },
   async crane(){
+    const st=store.story;
     await drive('crane',430);say('Кран выставляет опоры, чтобы не упасть.');note('Опоры на землю');
     await until(()=>S.hook.deploy>=1||!(S.hook.deploy+=.012));thud();
-    say('Подцепи крюком стену и поставь её на светлое место!');note('Веди пальцем или мышкой: крюк едет следом');
+    say({house:'Подцепи крюком стену',bridge:'Подцепи крюком балку',park:'Подцепи крюком будку',play:'Подцепи крюком грибок для песочницы'}[st]+' и поставь на светлое место!');note('Веди пальцем или мышкой: крюк едет следом');
     mode='crane';await until(()=>S.placed===PIECES.length);mode='';
-    win();say('Стены и крыша стоят! Вот это кран!');await sleep(2);
+    win();say({house:'Стены и крыша стоят! Вот это кран!',bridge:'Балки и арка на месте! Мост стоит крепко!',park:'Будка, фонари и знак стоят!',play:'Горка, качели и ракета на месте!'}[st]);await sleep(2);
     S.hook.tx=600;S.hook.ty=200;await until(()=>S.hook.deploy<=0||(S.hook.deploy-=.012)<=0);S.hook.deploy=0;
-    await drive('crane',-300);M.crane.on=false;
+    await drive('crane',-300);M.crane.on=false;if(st==='park')await parkCars();
   },
   async mill(){
     await placeSigns();
@@ -358,8 +395,8 @@ const WORK={
     win();say('Старый асфальт срезан! Его переработают и сделают новый.');await sleep(2.4);await leave('truck');await leave('mill');
   },
   async paver(){
-    Object.assign(M.paver,{x:-300,dir:-1});await drive('paver',770);
-    S.load=1;S.angle=S.hop=0;S.cargo='#30373d';Object.assign(M.truck,{x:-450,dir:-1});note('Самосвал везёт горячий асфальт');await drive('truck',475);
+    Object.assign(M.paver,{x:-300,dir:-1});await drive('paver',770+SHIFT);
+    S.load=1;S.angle=S.hop=0;S.cargo='#30373d';Object.assign(M.truck,{x:-450,dir:-1});note('Самосвал везёт горячий асфальт');await drive('truck',475+SHIFT);
     say('Сначала насыпь горячий асфальт в бункер. Держи кнопку!');buttons(['tip','Поднять кузов']);
     mode='tip';await until(()=>S.hop>=1);
     tone(880,0,.2,'triangle');say('Бункер полный! Теперь укладывай новый асфальт.');buttons(['pave','Класть асфальт']);
@@ -367,10 +404,10 @@ const WORK={
     win();say('Новый асфальт лежит! Плита его разгладила.');await until(()=>S.angle<=0);await sleep(1.6);await leave('truck');await leave('paver');
   },
   async roller(){
-    await drive('roller',20);
+    await drive('roller',20+SHIFT);
     say('Асфальт ещё горячий и мягкий. Укатай его катком!');buttons(['back','◀ Назад'],['fwd','Вперёд ▶']);
     mode='roll';await until(()=>S.road.every(h=>h<.06));mode='';S.road.fill(0);
-    win();say('Дорога гладкая! Открываем движение, знаки убираем.');note('Каток уезжает');await sleep(1.6);
+    win();say(store.story==='house'?'Дорога гладкая! Открываем движение, знаки убираем.':'Асфальт гладкий и твёрдый! Отличная работа!');note('Каток уезжает');await sleep(1.6);
     while(S.signs.length){S.signs.pop();tone(600,0,.1,'triangle',.15);await sleep(.5)}
     store.signs=[];await drive('roller',-300);M.roller.on=false;
   },
@@ -380,41 +417,89 @@ const WORK={
     say('Рассортируй мусор! Смотри на наклейки: бумага, пластик, стекло и остальное.');note('Перетащи мусор в бак с нужной наклейкой');
     S.miss=0;mode='sort';await until(()=>S.trash.every(t=>t.in>=1));mode='';
     win();say('Всё разложено правильно! Теперь баки заберут мусоровозы.');await sleep(3);
+    const full=new Set(shuffle(['paper','plastic','mixed']).slice(0,Math.random()<.5?1:2)); // эти мусоровозы приедут почти полными; стекло не прессуют
     for(const b of shuffle(S.bins)){
-      S.kind=b;Object.assign(M.garb,{x:-300,dir:-1});note('Едет мусоровоз '+b.ask);await drive('garb',270);
+      S.kind=b;S.sq=0;Object.assign(M.garb,{x:-300,dir:-1});note('Едет мусоровоз '+b.ask);await drive('garb',270);
       say('Этот мусоровоз приехал '+b.ask+'. Какой бак ему отдать?');note('Нажми на бак с такой же наклейкой');
       S.miss=0;S.picked=null;mode='pick';await until(()=>S.picked);mode='';thud();
       await until(()=>{b.x=Math.max(522,b.x-7);return b.x===522});
       say(b.name+'! Держи кнопку, поднимай бак.');buttons(['bin','Поднять бак']);
-      mode='bin';await until(()=>S.up>=1);mode='';note('Пресс сжимает мусор');S.pressing=true;await sleep(1.4);S.pressing=false;
+      mode='bin';await until(()=>S.up>=1);
+      if(full.has(b.id)){
+        say('Ой, кузов полный, мусор не помещается! Включи пресс, он всё сожмёт.');buttons(['press','Включить пресс']);
+        mode='press';await until(()=>S.sq>=1);S.pressing=false;thud();win();say('Готово! Мусор стал плоским, и в кузове снова есть место.');note('Пресс сжал мусор');await sleep(2.6);
+      }
+      mode='';note('Бак опускается');
       await until(()=>S.up<=0);const home=BINS.find(q=>q.id===b.id).x;await until(()=>{b.x=Math.min(home,b.x+7);return b.x===home});
       tone(784,0,.2,'triangle',.2);note('Мусоровоз уезжает');await leave('garb');
     }
     S.kind=null;win();say('Чисто! Из бумаги, пластика и стекла сделают новые вещи.');await sleep(3);S.bins=[];
+  },
+  async gravel(){
+    S.load=1;S.angle=0;S.cargo='#8d979d';Object.assign(M.truck,{x:-450,dir:-1});await drive('truck',1350);
+    say('Держи кнопку! Самосвал едет и сыплет щебень ровным слоем.');buttons(['gravel','Сыпать щебень']);
+    mode='gravel';await until(()=>S.surf.every(v=>v===1));mode='';S.load=0;
+    win();say('Щебень лежит! На нём асфальт не провалится.');note('Самосвал уезжает');await until(()=>S.angle<=0);await sleep(1);await leave('truck');
+  },
+  async test(){
+    S.load=1;S.angle=0;S.cargo='#8d979d';Object.assign(M.truck,{x:-450,dir:1});await drive('truck',640);
+    say('В кузове тяжёлые камни. Держи кнопку и веди самосвал через мост! Выдержит?');buttons(['go','Ехать по мосту']);
+    mode='test';await until(()=>M.truck.x>=1420);mode='';
+    win();say('Мост выдержал! Теперь по нему можно ездить всем.');note('Проверка пройдена');await sleep(2);await drive('truck',2300);M.truck.on=false;
   }};
-const ASK={dozer:'Площадка вся в буграх. Кто её разровняет?',exc:'Площадка ровная! Кто выкопает яму для дома?',truck:'Выросла куча земли. Кто её увезёт?',mixer:'Яма пустая. Кто зальёт фундамент?',
-  crane:'Фундамент застыл. Кто поднимет стены и крышу?',mill:'Дом стоит, а дорога вся в трещинах! Кто срежет старый асфальт?',paver:'Старый асфальт убрали. Кто положит новый?',roller:'Новый асфальт мягкий. Кто его укатает?',garb:'Остался мусор. Кого позовём?'};
+// Стоянка открыта: каждой машине нужно место с ее номером
+async function parkCars(){
+  const kinds=shuffle([0,1,2,0,1]),slots=shuffle([0,1,2,3,4]);S.cars=AUTOS.map(([c,name],i)=>({c,name,kind:kinds[i],slot:slots[i],x:-120,tx:-120,on:false}));
+  for(const c of shuffle(S.cars)){
+    c.on=true;c.x=420;c.tx=790;S.want=c.slot;S.miss=0;S.hit=false;mode='park';lastInput=time;
+    say(c.name+' машина. Её место номер '+NUMS[c.slot]+'. Нажми на него!');note('Нажми на место с таким же номером');
+    await until(()=>S.hit);S.want=-1;tone(784,0,.2,'triangle',.2);c.tx=SLOT(c.slot);await until(()=>c.x===c.tx);
+  }
+  mode='';win();say('Все машины на своих местах!');await sleep(2);
+}
 
 async function play(){
-  while(S.step<ORDER.length){
-    order.sort(()=>Math.random()-.5);say(ASK[ORDER[S.step]]);
+  while(S.step<PLAN.length){
+    order.sort(()=>Math.random()-.5);say(tale().ask[PLAN[S.step]]);
     const k=await choose();
     say(CAR[k].name+' едет!');note(CAR[k].name+' едет на стройку');
-    await WORK[k]();await sleep(2);
+    await WORK[PLAN[S.step]]();await sleep(2);
     S.step++;store.step=S.step;save();
   }
   finale();
 }
 async function finale(){
-  S.end=true;ORDER.forEach((k,i)=>Object.assign(M[k],{on:true,x:45+i*97,tx:45+i*97,dir:1}));
+  S.end=true;stand(10,store.story==='park'?838:880,[GY-6,GY+166]);
+  if(store.story==='park'&&!S.cars.length)S.cars=AUTOS.map(([c],i)=>({c,kind:i%3,slot:i,x:SLOT(i),tx:SLOT(i),on:true}));
   S.arm={x:0,y:0,f:1};win();sleep(.5).then(win);
-  say('Ура! Дом готов! Андрюша, ты настоящий строитель! Нажимай на машины, они посигналят.');
+  say(tale().done+' Нажимай на машины, они посигналят.');
   mode='end';
   await button('again','Новая стройка');newHouse();
 }
 function newHouse(){
-  if(S.end){store.houses.push(S.wall);if(store.houses.length>60)store.houses.splice(0,6)}
-  store.step=0;store.signs=[];save();begin(0);
+  if(S.end){if(store.story==='house'){store.houses.push(S.wall);if(store.houses.length>60)store.houses.splice(0,6)}store.done={...store.done,[store.story]:(store.done[store.story]|0)+1}}
+  store.step=0;store.signs=[];save();menu();
+}
+// Главная: все машины стоят на базе, ребенок выбирает, что строить
+async function menu(){
+  setup(0);S.menu=true;S.end=false;stand(20,1430,[GY+14,GY+228]);mode='menu';
+  say(WINTER?'С Новым годом, Андрюша! Что будем строить?':'Привет, Андрюша! Что будем строить?');
+  const id=await new Promise(ok=>{
+    dock.replaceChildren(...Object.entries(STORIES).map(([id,t])=>{
+      const b=document.createElement('button');b.className='card story';b.id='story-'+id;b.append(storyIcon(id),t.name+(store.done[id]?' ⭐':''));b.setAttribute('aria-label','Построить '+t.what);
+      b.onclick=()=>{audio();fullPhone();tone(660,0,.1,'triangle',.18);tone(880,.09,.14,'triangle',.18);ok(id)};return b}),...shopButtons('half'));
+  });
+  if(id!==store.story)store.step=0;                               // ту же стройку продолжаем с начатого места
+  store.story=id;save();begin(store.step);
+}
+function storyIcon(id){
+  const c=document.createElement('canvas');c.width=300;c.height=170;const old=g,keep=S.end;g=c.getContext('2d');S.end=false;const t=STORIES[id],ps=t.pieces,a=Math.min(...ps.map(p=>p.x-p.w/2)),b=Math.max(...ps.map(p=>p.x+p.w/2)),top=Math.min(...ps.map(p=>p.b-p.h)),z=Math.min(280/(b-a),145/(GY+20-top));
+  g.translate(150,160);g.scale(z,z);g.translate(-(a+b)/2,-GY-(id==='bridge'?30:0));
+  if(id==='bridge'){R(a,GY+40,b-a,26,4,'#5cb2d6',0);for(const x of [1007,1113])R(x-12,GY+30,24,34,1,'#aab1b5',2)}
+  if(id==='play'){R(900,GY-4,214,18,3,'#e0bd78',2)}
+  ps.forEach(p=>piece(p,p.x,p.b));if(id==='bridge')R(a,GY-7,b-a,16,0,'#3d464e',2);
+  if(id==='park')AUTOS.slice(0,4).forEach(([q],i)=>at(1010+i*140,GY-4,()=>auto(q,0,i%3),0,1.25,1.25));
+  g=old;S.end=keep;return c;
 }
 function begin(n){setup(n);play()}
 
@@ -428,6 +513,7 @@ const TABS={
   c:{name:'Краска',say:'Выбери краску и крась машину пальцем!',list:PALETTE.map(p=>[p[0],p[1]+' краска'])},
   n:{name:'Номер',say:'Какой номер будет у машины?',list:Array.from({length:10},(_,i)=>[i,i?'номер '+i:'без номера'])},
   s:{name:'Наклейка',say:'Выбери наклейку!',list:STICKERS},
+  g:{name:'Гирлянда',say:'Скоро праздник! Какую гирлянду повесим?',list:[[0,'Без гирлянды'],[1,'разноцветная гирлянда'],[2,'золотая гирлянда'],[3,'снежная гирлянда'],[4,'красно-зелёная гирлянда']]},
   b:{name:'Мигалка',say:'Какая будет мигалка?',list:BEACONS.map((b,i)=>[i,b[2]+' мигалка'])},
   h:{name:'Сигнал',say:'Послушай, как машина сигналит!',list:['Би-бип','Ту-туу','Весёлый','Сирена'].map((t,i)=>[i,t])}};
 const probe=document.createElement('canvas');probe.width=SHOP.w/10;probe.height=SHOP.h/10;
@@ -445,7 +531,7 @@ function openShop(room){
   if(shop)return;
   audio();ptr.down=false;S.drag=null;for(const k in held)held[k].down=false;
   if(ac)engGain.gain.setTargetAtTime(0,ac.currentTime,.05);
-  shop={k:ORDER[Math.min(S.step,ORDER.length-1)],room,tab:'c',held,sparks:[],want:null,undo:[],cells:[],total:0,honk:0,dock:[...dock.childNodes],text:$('say').textContent,last:null};
+  shop={k:carOf(PLAN[S.step])||ORDER[0],room,tab:'c',held,sparks:[],want:null,undo:[],cells:[],total:0,honk:0,dock:[...dock.childNodes],text:$('say').textContent,last:null};
   shop.want=look(shop.k).c==='#2b7fd4'?'#ef4b2b':'#2b7fd4';document.body.classList.add('shop');setRoom(room);
 }
 function setRoom(room){
@@ -472,8 +558,8 @@ function shopDock(){
     if(t==='c')b.style.background=v;
     else if(t==='n')b.textContent=v||'нет';
     else if(t==='h'){b.textContent=name;b.className='wide'}
-    else if(t==='s'&&!v)b.textContent='нет';
-    else{const c=document.createElement('canvas');c.width=c.height=100;const old=g;g=c.getContext('2d');g.translate(50,50);t==='s'?sticker(v,38):(R(-24,14,48,16,5,'#46535f'),O(0,0,24,BEACONS[v][0],5));g=old;b.append(c)}
+    else if((t==='s'||t==='g')&&!v)b.textContent='нет';
+    else{const c=document.createElement('canvas');c.width=c.height=100;const old=g;g=c.getContext('2d');g.translate(50,50);t==='s'?sticker(v,38):t==='g'?g.scale(1.5,1.5)||lights(v,[[-29,-16],[0,-16],[29,-16]],10,.28)||lights(v,[[-29,8],[0,8],[29,8]],10,.28):(R(-24,14,48,16,5,'#46535f'),O(0,0,24,BEACONS[v][0],5));g=old;b.append(c)}
     b.onclick=()=>pick(t,v,name);return b}));
   if(t==='c')opts.append(...[['undo','Отменить',undoPaint],['fill','Залить всё',fillAll]].map(([id,name,fn])=>{const b=document.createElement('button');b.id=id;b.className='wide';b.textContent=name;b.onclick=fn;if(id==='undo')b.disabled=!shop.undo.length;return b}));
   dock.replaceChildren(tabs,opts);
@@ -731,6 +817,16 @@ function updateMill(dt){
   dirt(m.x-244,GY-228,1,'#59636b',5,GY-165);if(Math.random()<.5)dirt(m.x+48,GY-4,1,'#8d98a1',90);if(Math.random()<.3)noise(.2,1500,.12);
   return true;
 }
+function updateGravel(dt){
+  if(!isHeld('gravel'))return false;
+  const m=M.truck,old=m.x;S.angle=Math.min(.55,S.angle+dt*.5);if(S.angle<.3)return true;
+  m.x=m.tx=Math.max(370,m.x-125*dt);m.rot+=old-m.x;S.surf=S.surf.map((v,i)=>v===1||ROAD0+(i+.5)*CELL>m.x+150?1:v);
+  S.load=Math.max(.08,1-S.surf.filter(v=>v===1).length/CELLS);dirt(m.x+165,GY-45,3,'#8d979d',20,GY-2);if(Math.random()<.3)noise(.2,1300,.13);return true;
+}
+function updateTest(dt){
+  const m=M.truck;if(!isHeld('go'))return false;const old=m.x;m.x=m.tx=Math.min(1420,m.x+120*dt);m.rot+=m.x-old;
+  if(m.x>900&&m.x<1220&&Math.random()<.04)tone(rnd(90,130),0,.25,'sawtooth',.04);return true;
+}
 function updatePave(dt){
   const m=M.paver,t=M.truck;
   if(mode==='tip'){
@@ -740,7 +836,7 @@ function updatePave(dt){
     return true;
   }
   if(!isHeld('pave'))return false;
-  const old=m.x;m.x=m.tx=Math.max(-170,m.x-105*dt);t.x=t.tx=m.x-295;m.rot+=old-m.x;t.rot+=old-m.x;
+  const old=m.x;m.x=m.tx=Math.max(-170+SHIFT,m.x-105*dt);t.x=t.tx=m.x-295;m.rot+=old-m.x;t.rot+=old-m.x;
   S.surf=S.surf.map((v,i)=>{if(v>1||ROAD0+(i+.5)*CELL<m.x+112)return v;S.road[i]=rnd(.4,.55);return 2});
   const done=S.surf.filter(v=>v>1).length/CELLS;S.load=Math.max(0,.5-done*.8);S.hop=done<.62?1:Math.max(.08,1-(done-.62)*2.4);
   if(Math.random()<.15)noise(.25,500,.08);
@@ -771,6 +867,8 @@ function updateBins(dt){
     else{t.y=Math.min(GY,t.y+dt*700);if(t.y===GY)t.x+=(t.hx-t.x)*Math.min(1,dt*6)}
   }
   if(mode==='bin'&&isHeld('bin')){const old=S.up;S.up=Math.min(1,S.up+dt/2.6);if(S.up>.62)dirt(452,GY-140,1,S.kind.c,5,GY-85);if(old<.62&&S.up>=.62)noise(.7,900,.4);return true}
+  if(mode==='press'){S.pressing=isHeld('press');if(S.pressing){S.sq=Math.min(1,S.sq+dt/3.6);if(Math.random()<.12)noise(.25,350,.2)}}
+  S.cut=clamp(S.cut+(mode==='press'||S.sq>=1&&S.up>.9?1:-1)*dt*3,0,1);
   if(mode===''&&!S.pressing)S.up=Math.max(0,S.up-dt/1.2);
   return S.pressing;
 }
@@ -791,11 +889,11 @@ function update(dt){
   if(ptr.down)lastInput=time;
   const arm=S.arm;
   if(M.exc.on&&!S.end)busy=updateArm(arm,dt)||busy;
-  if(mode==='lift'){
-    if(isHeld('lift')){S.angle=Math.min(.85,S.angle+dt*.35);busy=true}
-    if(S.angle>.4&&S.load>0){const d=dt*.45*(S.angle/.85);S.load=Math.max(0,S.load-d);S.fill=Math.min(1,S.fill+d*1.02);dirt(RAV.x+45,GY-50,2,'#8b5a32',10);if(Math.random()<.2)noise(.2,400,.12);
-      if(!S.load)S.fill=1}
-  }else if(S.angle>0&&mode!=='tip'&&!(mode==='pave'&&S.load>0))S.angle=Math.max(0,S.angle-dt*.45);
+  if(mode==='lift'||mode==='sand'){
+    const sand=mode==='sand';if(isHeld(mode)){S.angle=Math.min(.85,S.angle+dt*.35);busy=true}
+    if(S.angle>.4&&S.load>0){const d=dt*.45*(S.angle/.85);S.load=Math.max(0,S.load-d);const to=sand?'sand':'fill';S[to]=Math.min(1,S[to]+d*1.02);dirt((sand?PIT.x:RAV.x)+45,GY-50,2,sand?S.cargo:'#8b5a32',10);if(Math.random()<.2)noise(.2,400,.12);
+      if(!S.load)S[to]=1}
+  }else if(S.angle>0&&mode!=='tip'&&mode!=='gravel'&&!(mode==='pave'&&S.load>0))S.angle=Math.max(0,S.angle-dt*.45);
   S.pouring=false;
   if(mode==='spin'&&isHeld('spin')){S.mix=Math.min(1,S.mix+dt/4);S.drum+=dt*70;busy=true}
   else if(mode==='pour'&&isHeld('pour')){S.pour=Math.min(1,S.pour+dt/6);S.drum-=dt*70;S.pouring=true;busy=true;if(Math.random()<.2)noise(.25,900,.07)}
@@ -805,6 +903,9 @@ function update(dt){
   if(mode==='doze')busy=updateDozer(dt)||busy;
   if(mode==='mill')busy=updateMill(dt)||busy;
   if(mode==='tip'||mode==='pave')busy=updatePave(dt)||busy;
+  if(mode==='gravel')busy=updateGravel(dt)||busy;
+  if(mode==='test')busy=updateTest(dt)||busy;
+  if(S.cars.length&&!S.end)busy=updateAutos(dt)||busy;
   if(S.bins.length)busy=updateBins(dt)||busy;
   if(S.end&&!calm&&Math.random()<dt*22&&S.party<9){S.party+=dt;
     parts.push({x:rnd(100,1400),y:-60,vx:rnd(-40,40),vy:rnd(60,140),r:rnd(6,11),c:WALLS[Math.floor(rnd(0,6))],life:6,slow:true})}
@@ -848,18 +949,18 @@ function updateHook(dt){
   const h=S.hook,p=PIECES[S.placed];if(!p)return false;
   const off=p.h/2+40;
   if(ptr.down){h.tx=ptr.x;h.ty=ptr.y-off}
-  const tx=clamp(h.tx,600,1290),ty=clamp(h.ty,110,GY-p.h-40),sp=430*dt,dx=clamp(tx-h.x,-sp,sp),dy=clamp(ty-h.y,-sp,sp);
+  const tx=clamp(h.tx,600,tale().far),ty=clamp(h.ty,110,Math.max(GY,p.b)-p.h-40),sp=430*dt,dx=clamp(tx-h.x,-sp,sp),dy=clamp(ty-h.y,-sp,sp);
   h.x+=dx;h.y+=dy;
   h.vs+=(-h.sw*22-h.vs*2.2)*dt-dx*.006;h.sw=clamp(h.sw+h.vs*dt,-.35,.35);
   const near=(x,b,r)=>Math.hypot(h.x-x,h.y+40+p.h-b)<r;
   if(!h.held&&near(PALLET_X,GY,34)){h.held=true;tone(500,0,.08,'square',.08);tone(760,.08,.1,'square',.08)}
   else if(h.held&&near(p.x,p.b,40)){h.held=false;h.sw=h.vs=0;S.placed++;thud();dirt(p.x,p.b,10,'#d9d2c5',60);tone(784,.1,.25,'triangle',.2);
     h.ty=h.y-60;h.tx=h.x;
-    if(S.placed===3)say('Теперь крыша! Поднимай повыше.')}
+    const next={house:{3:'Теперь крыша! Поднимай повыше.'},bridge:{3:'Теперь арка! Она держит мост.'},park:{1:'Теперь фонарь!',3:'И знак стоянки!'},play:{1:'Теперь горка!',2:'А теперь качели!',3:'И ракета!'}}[store.story][S.placed];if(next)say(next)}
   return Math.abs(dx)+Math.abs(dy)>1;
 }
 function updateRoller(dt){
-  const m=M.roller,v=steer(m),old=m.x;m.x=m.tx=clamp(m.x+v*230*dt,15,800);m.rot+=m.x-old;
+  const m=M.roller,v=steer(m),old=m.x;m.x=m.tx=clamp(m.x+v*230*dt,15+SHIFT,800+SHIFT);m.rot+=m.x-old;
   if(v)S.road=S.road.map((h,i)=>{
     const x=ROAD0+(i+.5)*CELL;return [-78,78].some(d=>Math.abs(m.x+d-x)<24)?Math.max(0,h-dt*1.1):h});
   return m.x!==old;
@@ -1167,7 +1268,7 @@ const CARS={
       for(const x of [4,34,82,132,164]){pp([[x+3,-80],[x+13,-80],[x+3,-14],[x-7,-14]],mix(c,'#1a2430',.1),1.6);L(x+4,-78,x-5,-17,1.2,'rgba(255,255,255,.4)');L(x+14,-78,x+4.5,-15,2,'rgba(12,17,22,.35)')}
       for(let q=-16;q<186;q+=26)tape(q,-10,18,4,'#e9ecec','#c2281e');
       rr(-28,-90,222,9,3,mix(c,'#ffffff',.18));
-      plate('truck',58,-46,21,m.dir);decal('truck',107,-46,21,m.dir);
+      plate('truck',58,-46,21,m.dir);decal('truck',107,-46,21,m.dir);garland('truck',[[-24,-82],[30,-82],[84,-82],[138,-82],[190,-82]]);
       at(-26,-84,()=>{moved(shift(166,162),()=>rr(-6,0,9,72,2,d));O(0,0,5,'#aeb8c0',2)},Math.max(0,an-.25)*1.5);           // задний борт открывается сам
       O(0,2,6,'#aeb8c0',2);
     }),-an));
@@ -1251,7 +1352,7 @@ const CARS={
     part('wheels',()=>{for(const x of [-88,-20,118])wheel(x,33,m.rot)})},
   exc(m){drawExc(0,0,1,{x:215,y:-90},false,m)}};
 const WIDTH={dozer:150,truck:185,mixer:190,crane:200,mill:175,paver:160,roller:140,garb:195};
-for(const k in WIDTH){const body=CARS[k];CARS[k]=(m,ic)=>machine(()=>{contact(WIDTH[k]);body(m,ic)})}
+for(const k in WIDTH){const body=CARS[k];CARS[k]=(m,ic)=>machine(()=>{contact(WIDTH[k]);body(m,ic);garland(k,HANG[k]);if(k==='mixer')garland(k,[[-148,-70],[-98,-70],[-48,-70],[2,-70],[52,-70]])})}
 
 const craneTop=(...a)=>machine(()=>craneBody(...a));
 function craneBody(x,y,tip){ // поворотная часть и телескопическая стрела
@@ -1270,7 +1371,7 @@ function craneBody(x,y,tip){ // поворотная часть и телеск�
     L(2,8,Math.min(len,216),8,1.6,'rgba(20,35,50,.35)');L(0,-21,len,-13,2,INK);
     pp([[len-14,-11],[len+4,-13],[len+8,12],[len-8,10]],s);
   }),a);
-  O(px,py,9,'#aeb8c0',2);O(tip.x,tip.y,9,'#59646d',2);O(tip.x,tip.y,3,'#dfe5e9')});
+  garland('crane',[.12,.36,.6,.84].map(q=>[px+(tip.x-px)*q-Math.sin(a)*-12,py+(tip.y-py)*q-Math.cos(a)*12]));O(px,py,9,'#aeb8c0',2);O(tip.x,tip.y,9,'#59646d',2);O(tip.x,tip.y,3,'#dfe5e9')});
   part('tower',()=>still(()=>{
     g.beginPath();g.moveTo(x-22,y-90);g.lineTo(x-22,y-146);g.quadraticCurveTo(x-20,y-153,x-12,y-153);g.lineTo(x+16,y-153);g.lineTo(x+32,y-116);g.lineTo(x+30,y-90);g.closePath();fin(vol(c,y-153,y-88),T);
     glass([[x-14,y-106],[x-14,y-146],[x+13,y-146],[x+26,y-116],[x+25,y-106]]);
@@ -1341,6 +1442,7 @@ function excBody(x,y,f,t,full,m){
     const h=[[50,-42],[112,-58],[156,-54],[222,-29]].map(p=>on1(...p));g.beginPath();h.forEach((p,i)=>i?g.lineTo(...p):g.moveTo(...p));g.lineWidth=2.4;g.strokeStyle='rgba(255,255,255,.5)';g.stroke();
     pp([[104,-58],[122,-78],[134,-76],[140,-58]].map(p=>on1(...p)),d);O(...on1(138,-6),6,'#aeb8c0',2);O(px,py,10,'#aeb8c0',2)}));
   part('boom',()=>{const a=on1(60,-40),b=on1(150,-66),e=on1(262,-36);for(const k of [0,3])hose(a[0],a[1]+k,b[0],b[1]+k,-6),hose(b[0],b[1]+k,e[0],e[1]+k,-5)});
+  if(!only&&look('exc').g)lights(look('exc').g,[[10,-24],[74,-46],[138,-58],[206,-36],[280,-14]].map(p=>on1(...p)),15,.08);
   part('stick',()=>stick(()=>{
     pp([[-52,-8],[-44,-20],[-8,-27],[34,-27],[90,-20],[B2+4,-11],[B2+10,0],[B2+4,10],[90,14],[10,20],[-20,14],[-50,4]].map(p=>on2(...p)),vol(c,Math.min(ey,ty)-30,Math.max(ey,ty)));
     const w=[[-30,-6],[40,-8],[200,-1]].map(p=>on2(...p));g.beginPath();w.forEach((p,i)=>i?g.lineTo(...p):g.moveTo(...p));g.lineWidth=2;g.strokeStyle='rgba(20,30,40,.32)';g.stroke();
@@ -1361,9 +1463,38 @@ function excBody(x,y,f,t,full,m){
     rr(30,-222,12,11,3,m&&m.honk?'#fff':'#ffeaa0',1.8);rr(42,-94,12,12,3,m&&m.honk?'#fff':'#ffeaa0',1.8)},0,flip,1));
 }
 
+/* ---------- Новый год: гирлянды и зима ---------- */
+const WINTER=[11,0,1].includes(new Date().getMonth());             // с декабря по февраль в игре снег и ёлка, гирлянды доступны всегда
+const LIGHTS=[null,['#ff3b30','#ffd21f','#35d05a','#3aa0ff','#ff6ad5'],['#ffd76a','#fff0b8'],['#8fd8ff','#ffffff','#4a9dff'],['#ff3b30','#35d05a']];
+function lights(kind,pts,step=15,sag=.13){ // провод провисает между точками, лампочки мигают по очереди
+  const C=LIGHTS[kind];if(!C)return;let n=0;g.save();g.lineCap='round';
+  for(let i=1;i<pts.length;i++){const [ax,ay]=pts[i-1],[bx,by]=pts[i],len=Math.hypot(bx-ax,by-ay),mx=(ax+bx)/2,my=(ay+by)/2+len*sag*2,at2=t=>[(1-t)*(1-t)*ax+2*t*(1-t)*mx+t*t*bx,(1-t)*(1-t)*ay+2*t*(1-t)*my+t*t*by];
+    g.beginPath();g.moveTo(ax,ay);g.quadraticCurveTo(mx,my,bx,by);g.lineWidth=1.8;g.strokeStyle='#14452a';g.stroke();
+    const k=Math.max(2,Math.round(len/step));for(let j=0;j<k;j++,n++){const [x,y]=at2((j+.5)/k),on=calm||Math.sin(time*3.2+n*2.1)>-.35,c=C[n%C.length];
+      if(on){g.fillStyle=c;g.globalAlpha=.3;g.beginPath();g.arc(x,y+3,8,0,TAU);g.fill();g.globalAlpha=1}
+      g.fillStyle='#14452a';g.fillRect(x-1.6,y-1,3.2,3);g.beginPath();g.ellipse(x,y+4.6,3.1,4.2,0,0,TAU);g.fillStyle=on?c:mix(c,'#10171d',.55);g.fill();
+      if(on){g.fillStyle='rgba(255,255,255,.85)';g.beginPath();g.arc(x-.9,y+3.4,1.1,0,TAU);g.fill()}}}
+  g.restore()}
+const garland=(k,pts)=>{if(!only)lights(look(k).g,pts)};
+const HANG={dozer:[[-76,-140],[-52,-194],[6,-194],[24,-132],[92,-118]],truck:[[66,-175],[126,-172]],mixer:[[72,-175],[132,-172]],crane:[[-150,-84],[-90,-84],[-30,-84],[30,-84],[84,-84]],
+  mill:[[-154,-164],[-106,-166],[-58,-152],[32,-152],[80,-150],[116,-112]],paver:[[-78,-214],[-24,-214],[30,-214]],roller:[[-94,-212],[-42,-212],[10,-212]],garb:[[-108,-204],[-50,-206],[6,-206],[62,-202]]};
+function fir(x,y,s){at(x,y,()=>{ // новогодняя елка
+  R(-9,-24,18,24,2,'#7a5230',2);
+  for(const [w,b,t] of [[74,-18,-104],[60,-72,-150],[44,-122,-190]]){P([[-w,b],[0,t],[w,b],[w*.5,b-7],[0,b+3],[-w*.5,b-7]],vol('#2f7d46',t,b),2);if(WINTER)P([[-w*.4,b-(b-t)*.6],[0,t],[w*.4,b-(b-t)*.6],[w*.14,b-(b-t)*.52],[-w*.12,b-(b-t)*.66]],'#f3f8fb',0)}
+  lights(1,[[-58,-34],[8,-44],[54,-62]]);lights(1,[[-42,-88],[6,-98],[36,-112]]);lights(1,[[-26,-136],[4,-142],[20,-152]]);
+  for(const [x,y,c] of [[-34,-30,'#d6331f'],[24,-30,'#f0b51d'],[-10,-66,'#2467c9'],[30,-84,'#d6331f'],[-22,-116,'#f0b51d'],[8,-124,'#8a56c9']])O(x,y,6,c,1.4);
+  g.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,r=i%2?6:15;g.lineTo(Math.cos(a)*r,-194+Math.sin(a)*r)}g.closePath();fin('#ffd21f',2)},0,s,s)}
+function snowfall(x0,x1,y0){ // хлопья летят по кругу и не хранятся в памяти
+  if(!WINTER)return;g.fillStyle='rgba(255,255,255,.9)';g.beginPath();const w=x1-x0,h=GY-y0;
+  for(let i=0;i<70;i++){const v=calm?0:time*(34+i%5*9),x=x0+((i*137.5+Math.sin(time*.7+i)*18)%w+w)%w,y=y0+(i*71.3+v)%h,r=1.6+i%4*.8;g.moveTo(x+r,y);g.arc(x,y,r,0,TAU)}g.fill()}
+
 /* ---------- Дом и предметы ---------- */
 function piece(p,x,b,ghost){
-  const w=p.w,h=p.h;g.save();g.translate(x,b);
+  const w=p.w,h=p.h;
+  if(!/^(win|door|roof)/.test(p.t)){at(x,b,()=>{
+    if(ghost){g.globalAlpha=.4+.2*Math.sin(time*5);g.save();g.setLineDash([12,9]);g.lineWidth=5;g.strokeStyle='#fff';g.strokeRect(-w/2-7,-h-7,w+14,h+14);g.restore()}
+    machine(()=>newPiece(p));g.globalAlpha=1});return}
+  g.save();g.translate(x,b);
   if(ghost){g.globalAlpha=.55+.25*Math.sin(time*5);g.setLineDash([14,10])}
   const wall=ghost?'#fffbe0':S.wall,roof=ghost?'#fffbe0':'#d8452e';
   if(p.t[0]==='r'){
@@ -1381,30 +1512,126 @@ function piece(p,x,b,ghost){
   }
   g.restore();
 }
-function person(x,h,shirt,hair,k){const j=Math.abs(Math.sin(time*5+k))*10*(calm?0:1);at(x,GY-j,()=>{
+function person(x,h,shirt,hair,k,still){const j=still?0:Math.abs(Math.sin(time*5+k))*10*(calm?0:1);at(x,GY-j,()=>{
   L(-6,-h*.35,-7,-3,9,'#34506b');L(6,-h*.35,7,-3,9,'#34506b');R(-14,-h*.72,28,h*.42,9,shirt,3);
   L(-13,-h*.62,-28,-h*.9,7,'#ffd3ae');L(13,-h*.62,28,-h*.9,7,'#ffd3ae');O(0,-h*.86,h*.14+3,'#ffd3ae',3);O(-6,-h*.84,2.4,INK);O(6,-h*.84,2.4,INK);g.beginPath();g.arc(0,-h*.82,6,.3,Math.PI-.3);g.lineWidth=2.5;g.stroke();
   g.beginPath();g.arc(0,-h*.89,h*.14+4,Math.PI,0);fin(hair,3)})}
-function tree(x,s){at(x,GY,()=>{R(-9,-70,18,72,4,'#8a5a3a',0);O(0,-110,50,'#4fa64b');O(-30,-88,32,'#4fa64b');O(32,-86,30,'#3d8f41');O(-14,-124,24,'#74c062')},0,s,s)}
+function tree(x,s){at(x,GY,()=>{R(-9,-70,18,72,4,'#8a5a3a',0);O(0,-110,50,'#4fa64b');O(-30,-88,32,'#4fa64b');O(32,-86,30,'#3d8f41');O(-14,-124,24,'#74c062');if(WINTER){for(const [a,b,q] of [[0,-146,30],[-36,-108,20],[36,-104,19],[-14,-140,24]]){g.beginPath();g.ellipse(a,b,q,q*.5,0,0,TAU);g.fillStyle='#f8fcfe';g.fill()}}},0,s,s)}
+
+/* ---------- Мост, стоянка, детская площадка ---------- */
+const bar=(x1,y1,x2,y2,w,c)=>{L(x1,y1,x2,y2,w+2.4,EDGE);L(x1,y1,x2,y2,w,c)};
+function newPiece(p){
+  const w=p.w,h=p.h,t=p.t;
+  if(t==='deck'){rr(-w/2,-h,w,h,1,'#8d979d');rr(-w/2,-h,w,6,1,'#c3cacd');rr(-w/2,-6,w,6,1,'#aab3b8');for(let x=-w/2+14;x<w/2;x+=20)L(x,-h+7,x,-7,1.6,'#4b555c')}
+  else if(t==='archL'||t==='archR'){at(0,0,()=>{
+    const y=x=>-14-(h-18)*Math.sin((x+80)/160*Math.PI/2);
+    for(let x=-60;x<=76;x+=27)bar(x,y(x),x,-8,3,'#dfe5e8');
+    g.beginPath();for(let x=-80;x<=80;x+=8)x>-80?g.lineTo(x,y(x)):g.moveTo(x,y(x));g.lineCap='butt';g.lineWidth=16;g.strokeStyle='#14191d';g.stroke();g.lineWidth=13;g.strokeStyle='#b3341f';g.stroke();
+    g.save();g.translate(0,-3);g.lineWidth=3.4;g.strokeStyle='rgba(255,190,160,.75)';g.stroke();g.restore();
+    for(let x=-70;x<78;x+=12)O(x,y(x)+3,1.3,'#6b1c10');rr(-80,-14,160,8,1,'#b3341f')},0,t==='archR'?-1:1,1)}
+  else if(t==='booth'){
+    pp([[-44,0],[-44,-108],[34,-108],[34,0]],'#e9edee');pp([[-52,-108],[-46,-124],[36,-124],[42,-108]],'#2467c9');glass([[-36,-98],[-36,-56],[26,-56],[26,-98]]);
+    rr(-44,-14,78,14,1,'#59636b');L(-5,-98,-5,-56,2.4,'#14191d');L(-40,-48,30,-48,1,'rgba(12,17,22,.4)');
+    rr(40,-52,14,52,2,'#f0b51d');at(47,-46,()=>{rr(0,-4,86,8,2,'#f4f6f7');for(let i=6;i<80;i+=22)rr(i,-4,11,8,0,'#d6281c',.6);O(0,0,5,'#59636b',1)},-(S.gate||0)*1.35)}
+  else if(t==='lamp'){rr(-11,-10,22,10,2,'#4a545c');pp([[-4,-8],[-2.4,-h+8],[2.4,-h+8],[4,-8]],'#9aa5ac');bar(-26,-h+6,26,-h+6,3,'#9aa5ac');
+    for(const s of [-1,1]){pp([[s*14,-h+2],[s*32,-h+4],[s*32,-h+12],[s*14,-h+10]],'#39434a');rr(s*23-7,-h+10,14,4,1,S.end?'#fff3a8':'#dfe9ee',.7);if(S.end)O(s*23,-h+14,22,'rgba(255,240,160,.25)')}}
+  else if(t==='psign'){rr(-18,-8,36,8,2,'#4a545c');rr(-3,-h+20,6,h-26,1,'#aab4ba');rr(-32,-h,64,64,7,'#1f5fc0');g.lineWidth=2.4;g.strokeStyle='#fff';g.beginPath();g.roundRect(-28,-h+4,56,56,5);g.stroke();
+    g.fillStyle='#fff';g.font='800 46px Rubik,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('Р',0,-h+34)}
+  else if(t==='grib'){pp([[-7,0],[-5,-120],[5,-120],[7,0]],'#e7dcc2');g.beginPath();g.moveTo(-64,-112);g.bezierCurveTo(-56,-182,56,-182,64,-112);g.quadraticCurveTo(0,-128,-64,-112);g.closePath();fin(vol('#d6331f',-168,-108),T);
+    for(const [x,y,r] of [[-34,-132,8],[0,-148,10],[32,-130,7],[-10,-126,5]])O(x,y,r,'#f7f2e6',1)}
+  else if(t==='slide'){
+    for(const x of [-82,-40])bar(x,0,x,-132,6,'#2b7fd4');for(let y=-16;y>-120;y-=19)bar(-96,y,-82,y,3,'#cfd6db');bar(-98,0,-98,-150,4,'#cfd6db');
+    rr(-90,-120,60,9,1,'#a9713f');pp([[-94,-158],[-61,-190],[-28,-158]],'#3f9f4a');bar(-86,-120,-86,-158,4,'#2b7fd4');bar(-36,-120,-36,-158,4,'#2b7fd4');
+    const c=o=>{g.beginPath();g.moveTo(-32,-116+o);g.bezierCurveTo(10,-104+o,28,-22+o,94,-14+o);g.lineCap='round'};
+    c(0);g.lineWidth=15;g.strokeStyle='#14191d';g.stroke();g.lineWidth=12;g.strokeStyle='#e0a010';g.stroke();c(-3);g.lineWidth=4;g.strokeStyle='#ffe28a';g.stroke();bar(34,-38,34,0,5,'#2b7fd4')}
+  else if(t==='swing'){for(const s of [-1,1]){bar(s*60,0,s*44,-h+6,6,'#d6331f');bar(s*32,0,s*44,-h+6,5,'#a92716')}bar(-50,-h+6,50,-h+6,7,'#2b7fd4');
+    at(0,-h+8,()=>{for(const x of [-16,16])L(x,0,x,108,2,'#59636b');rr(-22,106,44,7,2,'#f0b51d');if(S.end)at(0,-GY+106,()=>person(0,66,'#3f9f4a','#6b4226',0,true))},S.end&&!calm?Math.sin(time*2.2)*.42:0)}
+  else{ // ракета для лазанья
+    pp([[-20,-34],[-40,0],[-22,0],[-12,-20]],'#d6331f');pp([[20,-34],[40,0],[22,0],[12,-20]],'#d6331f');
+    g.beginPath();g.moveTo(-22,-12);g.lineTo(-24,-140);g.quadraticCurveTo(-22,-186,0,-h);g.quadraticCurveTo(22,-186,24,-140);g.lineTo(22,-12);g.closePath();const q=g.createLinearGradient(-24,0,24,0);q.addColorStop(0,'#9fa9af');q.addColorStop(.35,'#fbfcfc');q.addColorStop(1,'#7e898f');fin(q,T);
+    pp([[-20,-166],[0,-h],[20,-166]],'#d6331f');for(const y of [-136,-94]){O(0,y,12,'#c9a13b',1.4);O(0,y,8.5,'#5b8aa3')}for(let y=-62;y<-16;y+=13)bar(-14,y,14,y,3,'#2b7fd4')}
+}
+const AUTOS=[['#d6331f','Красная'],['#2467c9','Синяя'],['#2f9b4a','Зелёная'],['#f0b51d','Жёлтая'],['#e9edee','Белая']], SLOT=i=>1060+i*100, NUMS=['один','два','три','четыре','пять'];
+const auto=(c,rot,kind=0)=>machine(()=>{ // легковая машина, смотрит вправо
+  contact(52);const r=kind===1?-56:kind===2?-46:-49;
+  g.beginPath();g.moveTo(-45,-12);g.lineTo(-46,-28);g.quadraticCurveTo(-44,-33,-36,-34);if(kind===1){g.lineTo(-34,r);g.lineTo(12,r)}else{g.quadraticCurveTo(-28,r,-16,r);g.lineTo(6,r)}
+  g.quadraticCurveTo(14,r+1,22,-34);g.quadraticCurveTo(42,-32,46,-25);g.lineTo(47,-12);g.closePath();fin(vol(c,r,-10),T);
+  glass([[kind===1?-29:-26,-34],[kind===1?-29:-17,r+4],[-5,r+4],[-5,-34]]);glass([[-1,-34],[-1,r+4],[6,r+4],[16,-34]]);
+  L(-3,-32,-3,-13,.8,EDGE);L(-14,-29,-8,-29,1.8,'#20272c');rr(-46,-14,93,5,2,'#2b3238',1);rr(41,-27,6,6,2,'#fff3c4',1);rr(-47,-28,5,7,1,'#d6281c',1);for(const x of [-28,28])wheel(x,12,rot)});
+function drawAutos(){
+  if(!S.cars.length)return;
+  for(let i=0;i<5;i++)at(SLOT(i),GY-6,()=>{L(0,0,0,-86,4,'#8d979d');R(-19,-116,38,34,6,S.want===i&&S.miss>1&&mode==='park'?'#ffd21f':'#1f5fc0',2.5);g.fillStyle='#fff';g.font='800 25px Rubik,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(i+1,0,-98)});
+  for(const c of [...S.cars].reverse()){if(!c.on)continue;at(c.x,GY-6,()=>auto(c.c,c.x,c.kind));
+    if(mode==='park'&&c.slot===S.want)at(c.x,GY-104,()=>{P([[-9,20],[9,20],[0,34]],'#fff',3);R(-27,-25,54,48,13,'#fff',3);g.fillStyle=INK;g.font='800 34px Rubik,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(c.slot+1,0,0)})}
+}
+function updateAutos(dt){let go=false;for(const c of S.cars)if(c.on&&c.x!==c.tx){const d=c.tx-c.x;c.x=Math.abs(d)<2?c.tx:c.x+Math.min(Math.abs(d),dt*clamp(Math.abs(d)*2,60,300))*Math.sign(d);go=true}
+  S.gate=clamp(S.gate+(go?1:-1)*dt*2.5,0,1);return go}
+const slotAt=(x,y)=>y>GY-150&&y<GY+60?[0,1,2,3,4].find(i=>Math.abs(SLOT(i)-x)<50):undefined;
+function pickSlot(i){lastInput=time;if(i===S.want){S.hit=true;return}S.miss++;oops();say('Это место номер '+NUMS[i]+'. А нужно место номер '+NUMS[S.want]+'!')}
+
+function river(){ // опоры в опалубке и вода между берегами
+  const top=GY+34,bed=GY+PIT.h,ready=S.pour>=1;
+  if(AT('mixer')<=S.step||ready)[1007,1113].forEach((x,i)=>{const f=clamp(S.pour*2-i,0,1),y=bed-(bed-top)*f;
+    if(f>0)machine(()=>{rr(x-15,y,30,bed-y+6,1,vol('#aab1b5',top,bed));if(ready)rr(x-22,top-2,44,9,1,'#c3cacd')});
+    if(!ready)for(const s of [-1,1]){R(x+s*20-4,top-6,8,bed-top+6,1,'#c98f4a',2);for(let q=top+10;q<bed;q+=24)L(x+s*20-4,q,x+s*20+4,q,2,'#7a5230')}});
+  if(S.water>0){const y=lerp(bed,GY+48,S.water);g.save();g.beginPath();g.rect(PIT.x,GY,PIT.w,PIT.h);g.clip();
+    const q=g.createLinearGradient(0,y,0,bed);q.addColorStop(0,'rgba(92,178,214,.86)');q.addColorStop(1,'rgba(18,74,112,.92)');g.fillStyle=q;g.beginPath();g.moveTo(PIT.x,bed);for(let x=PIT.x;x<=PIT.x+PIT.w;x+=8)g.lineTo(x,y+Math.sin(x*.05+time*2)*2.4);g.lineTo(PIT.x+PIT.w,bed);g.fill();
+    for(let i=0;i<6;i++){const x=PIT.x+((i*67+time*22)%PIT.w);L(x,y+9+i%3*11,x+22,y+9+i%3*11,1.6,'rgba(255,255,255,.4)')}
+    for(let i=0;i<2;i++){const x=PIT.x+PIT.w-((time*26+i*170)%(PIT.w+60))+30;at(x,bed-14-i*12,()=>{P([[10,0],[19,-6],[19,6]],'#f28415',1);g.beginPath();g.ellipse(0,0,12,6,0,0,TAU);fin('#f28415',1.4);O(-6,-1,1.4,INK)})}
+    if(S.end)at(PIT.x+53+Math.sin(time*.5)*14,y+4,()=>{person2(0);pp([[-34,-12],[34,-12],[24,6],[-24,6]],'#a9713f');L(-34,-12,34,-12,3,'#e8c48e')},Math.sin(time*1.5)*.04);
+    g.restore()}
+}
+const person2=x=>at(x,-GY+2,()=>person(0,44,'#d6331f','#6b4226',0,true));
+function chuteFlow(){ // длинный лоток ведет бетон к опоре
+  if(mode!=='pour'||store.story!=='bridge')return;const i=S.pour<.5?0:1,x=[1007,1113][i],y=GY-22,top=lerp(GY+PIT.h,GY+34,clamp(S.pour*2-i,0,1));
+  L(930,GY-88,x+2,y,17,INK);L(930,GY-88,x+2,y,12,'#8a959d');L(930,GY-91,x+2,y-3,4,'#c3cbd0');
+  if(S.pouring){L(x,y,x,top,15+Math.sin(time*30)*2,'#b9bfc4');O(x,top,14,'#d5dade')}
+}
+// Машины в два ряда: ширина ряда делится по настоящим размерам, поэтому они стоят плотно и крупно
+const SPAN={exc:[145,280],crane:[205,240],mixer:[225,165],garb:[212,165],dozer:[130,160],mill:[165,280],paver:[165,175],roller:[122,122],truck:[172,170]};
+const ROWS=[['mixer','exc','crane','garb'],['dozer','truck','roller','paver','mill']];
+function stand(a,b,ys){
+  const z=Math.min(...ROWS.map(r=>(b-a-12*(r.length-1))/r.reduce((s,k)=>s+SPAN[k][0]+SPAN[k][1],0)));
+  ROWS.forEach((r,i)=>{const free=(b-a-r.reduce((s,k)=>s+(SPAN[k][0]+SPAN[k][1])*z,0))/(r.length-1);let x=a;
+    for(const k of r){x+=SPAN[k][0]*z;Object.assign(M[k],{on:true,x,tx:x,y:ys[i],z,dir:1});x+=SPAN[k][1]*z+free}});
+}
+const drawStand=()=>ROWS.flat().forEach(k=>{const m=M[k],z=m.z*(1+m.honk*.12);at(m.x,m.y,()=>{k==='exc'?drawExc(0,0,1,{x:200,y:-120},false,m):CARS[k](Object.assign({},m,{rot:0}),true)},0,z,z)});
+const carAt=(x,y)=>[...ROWS.flat()].reverse().find(k=>{const m=M[k],[l,r]=SPAN[k];return x>m.x-l*m.z&&x<m.x+r*m.z&&y>m.y-235*m.z&&y<m.y+14});
+function yardScene(x0,x1,y0,y1){ // база: все машины на стоянке
+  sky(x0,x1,y0);town();tree(x0+40,.8);tree(1420,.9);
+  at(850,GY-24,()=>{P([[-250,0],[-250,-190],[0,-245],[250,-190],[250,0]],vol('#8fa3b0',-245,0),3);for(let x=-230;x<250;x+=20)L(x,-186,x,0,1.2,'rgba(20,35,50,.18)');
+    for(const x of [-210,-65,80]){R(x,-128,130,128,2,'#5d6d78',3);for(let y=-114;y<0;y+=16)L(x+3,y,x+127,y,1.6,'rgba(255,255,255,.2)')}
+    R(-105,-196,210,42,6,'#0f5fae',3);g.fillStyle='#fff';g.font='800 26px Rubik,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('БАЗА АНДРЮШИ',0,-174);
+    if(WINTER){P([[-262,-190],[0,-256],[262,-190],[250,-184],[0,-240],[-250,-184]],'#f8fcfe',2);lights(1,[[-250,-182],[-125,-212],[0,-240],[125,-212],[250,-182]],17,.05);lights(2,[[-105,-154],[0,-154],[105,-154]],15,.06)}});
+  if(WINTER)fir(1330,GY-22,1.25);
+  const q=g.createLinearGradient(0,GY-24,0,y1);q.addColorStop(0,'#77828a');q.addColorStop(1,'#4a545c');g.fillStyle=WINTER?'#f8fcfe':'#63b445';g.fillRect(x0,GY-34,x1-x0,14);g.fillStyle=q;g.fillRect(x0,GY-24,x1-x0,y1-GY+24);
+  for(const y of [GY+22,GY+236]){g.fillStyle='rgba(255,255,255,.75)';g.fillRect(x0,y,x1-x0,5)}
+  drawStand();
+}
 
 /* ---------- Сцена ---------- */
 let view={w:0,h:0,s:1,ox:0,oy:0,f:null,cam:0};
 // Что показывать крупно на каждом этапе: слева, справа, верх, низ
 const WIDE=[-5,1495,60,700], FRAMES={doze:[560,1440,235,690],dig:[335,1265,100,710],load:[55,1000,60,680],lift:[-4410,-3560,150,730],spin:[490,1260,215,700],pour:[490,1260,215,700],
-  crane:[235,1290,0,660],signs:[-60,800,210,650],roll:[-70,910,240,650],sort:[0,920,240,640],pick:[60,920,240,640],bin:[60,920,215,715],end:[0,1450,130,650],paint:[330,1160,90,700],build:[5,1485,150,690]};
+  crane:[235,1290,0,660],signs:[-60,800,210,650],roll:[-70,910,240,650],sort:[0,920,240,640],menu:[0,1450,GY-330,GY+250],press:[75,705,232,640],sand:[455,1395,215,700],test:[560,1500,225,700],park:[680,1590,260,660],pick:[60,920,240,640],bin:[60,920,215,715],end:[0,1450,130,650],paint:[330,1160,90,700],build:[5,1485,150,690]};
 function frameNow(){
   if(shop)return FRAMES[shop.room];
+  const right=tale().right;
+  if(mode==='end')return [0,right,130,750];
+  if(mode==='crane')return [235,Math.max(1290,tale().far+30),0,660];
+  if(mode==='roll')return [-70+SHIFT,910+SHIFT,240,650];
+  if(mode==='gravel')return [M.truck.x-420,M.truck.x+420,215,715];
   // За фрезой и укладчиком камера едет следом
   if(mode==='mill'||mode==='tip'||mode==='pave'){const c=M[mode==='mill'?'mill':'paver'].x-165;return [c-420,c+420,215,715]}
   return FRAMES[mode]||(cam<-2000?[cam-745,cam+745,60,700]:WIDE);
 }
 function sky(x0,x1,y0){
-  const q=clamp(S.step/ORDER.length,0,1),gr=g.createLinearGradient(0,Math.min(y0,0),0,GY);
+  const q=clamp(S.end?1:S.step/PLAN.length,0,1),gr=g.createLinearGradient(0,Math.min(y0,0),0,GY);
   gr.addColorStop(0,q>.7?'#ff9f6b':'#4db5ee');gr.addColorStop(1,q>.7?'#ffe3a1':'#d6f2fb');
   g.fillStyle=gr;g.fillRect(x0,y0,x1-x0,GY-y0);
   const c=(x0+x1)/2;O(c-560,110+q*160,58,'#fff0a0');O(c-560,110+q*160,44,'#ffd84a');
   for(const [i,y,s] of [[0,90,1],[620,150,.8],[1180,70,1.15]]){const x=x0+((i+time*9)%(x1-x0+400))-200;at(x,y,()=>{g.fillStyle='rgba(255,255,255,.9)';g.beginPath();g.arc(-46,6,28,0,TAU);g.arc(0,-12,42,0,TAU);g.arc(48,4,30,0,TAU);g.fill()},0,s,s)}
-  g.fillStyle='#a9d7c4';g.beginPath();g.moveTo(x0,GY);for(let x=x0;x<=x1+40;x+=40)g.lineTo(x,430+Math.sin(x*.004)*46);g.lineTo(x1,GY);g.fill();
+  g.fillStyle=WINTER?'#e6f1f7':'#a9d7c4';g.beginPath();g.moveTo(x0,GY);for(let x=x0;x<=x1+40;x+=40)g.lineTo(x,430+Math.sin(x*.004)*46);g.lineTo(x1,GY);g.fill();snowfall(x0,x1,y0);
 }
 function town(){ // дома, построенные в прошлых играх
   store.houses.slice(-9).forEach((c,i)=>{const x=60+i*165;at(x,492+Math.sin(x*.0062+.4)*18,()=>{R(-34,-46,68,60,2,c,2);P([[-44,-46],[0,-84],[44,-46]],'#d8452e',2);R(-20,-32,15,17,1,'#fff3b0',2);R(6,-28,14,42,1,'#2f6fb5',2)})})}
@@ -1413,18 +1640,20 @@ function soil(x0,x1,y1){
   g.fillStyle='#8b5630';g.fillRect(x0,GY+150,x1-x0,y1);
   for(let x=Math.floor(x0/170)*170;x<x1;x+=170){O(x+40,GY+54+(x/170%3+3)%3*26,9,'#c58a55');O(x+110,GY+190,14,'#a56c42')}
 }
-const grass=(a,b)=>{g.fillStyle='#63b445';g.fillRect(a,GY-4,b-a,16);g.fillStyle='#8bd15e';g.fillRect(a,GY-6,b-a,6)};
+const grass=(a,b)=>{if(WINTER){g.fillStyle='#cfe0ea';g.fillRect(a,GY-5,b-a,17);g.fillStyle='#f8fcfe';g.fillRect(a,GY-9,b-a,10);return}g.fillStyle='#63b445';g.fillRect(a,GY-4,b-a,16);g.fillStyle='#8bd15e';g.fillRect(a,GY-6,b-a,6)};
 
 function drawRoad(x0){
   const top=['#7b868f','#5a4f45','#3d464e'];
-  g.fillStyle=top[S.surf[0]===1?0:S.surf[0]];g.fillRect(x0,GY-7,ROAD0-x0,18);
+  g.fillStyle=top[S.surf[0]===2?2:0];g.fillRect(x0,GY-7,ROAD0-x0,18);
   S.surf.forEach((v,i)=>{const x=ROAD0+i*CELL;
+    if(store.story==='bridge'&&x>=PIT.x&&x<PIT.x+PIT.w&&S.dug[colAt(x+10)]&&S.placed<=colAt(x+10))return; // над речкой дорога лежит только на балках
+    if(v===3){g.fillStyle='#8b5a32';g.fillRect(x,GY-6,CELL+1,18);g.fillStyle='#a5713f';g.fillRect(x,GY-6,CELL+1,5);return}
     if(v===0){g.fillStyle=top[0];g.fillRect(x,GY-7,CELL+1,18);
       if(i%5===2){g.fillStyle='#4f473f';g.beginPath();g.ellipse(x+10,GY-5,15,5,0,0,Math.PI);g.fill()}
       else if(i%3===0){const q=i%2?1:-1;L(x+10-6*q,GY-6,x+10+3*q,GY,2,'#4c565e');L(x+10+3*q,GY,x+10-2*q,GY+4,2,'#4c565e');L(x+10-2*q,GY+4,x+10+7*q,GY+10,2,'#4c565e')}}
     else if(v===1){g.fillStyle=top[1];g.fillRect(x,GY+1,CELL+1,10);for(let j=0;j<4;j++)L(x+3+j*5,GY+2,x+1+j*5,GY+7,1.6,'#7c6e60')}
     else{const h=S.road[i],y=GY-7-h*(20+9*Math.sin(i*2.3));P([[x,GY+11],[x,y],[x+CELL+1,y+h*5],[x+CELL+1,GY+11]],top[2],0)}});
-  if(S.surf.every(v=>v>1)&&S.road.every(h=>!h))for(let x=x0;x<ROAD0+CELLS*CELL-30;x+=70){g.fillStyle='#fff';g.fillRect(x,GY-2,34,5)}
+  if(S.surf.every(v=>v>1)&&S.road.every(h=>!h))for(let x=x0;x<(store.story==='park'?880:ROAD0+CELLS*CELL-30);x+=70){g.fillStyle='#fff';g.fillRect(x,GY-2,34,5)}
 }
 function drawLand(){ // бугры и ямы до бульдозера, перед отвалом едет вал земли
   const n=S.land.length,x1=LAND0+n*CELL,line=()=>{g.beginPath();g.moveTo(LAND0,GY-6);for(let x=LAND0;x<=x1;x+=10)g.lineTo(x,GY-6-Math.max(0,landAt(x)));g.lineTo(x1,GY-6)};
@@ -1434,46 +1663,64 @@ function drawLand(){ // бугры и ямы до бульдозера, пере
 }
 
 function mainScene(x0,x1,y0,y1){
-  sky(x0,x1,y0);town();tree(1390,1.15);tree(1500,.8);tree(x0+20,.9);
+  const br=store.story==='bridge',far=store.story==='house'?0:230;
+  sky(x0,x1,y0);town();tree(1390+far,1.15);tree(1500+far,.8);tree(x0+20,.9);
   soil(x0,x1,y1);
-  at(620,GY+178,()=>{L(-46,0,46,0,13,'#f4ecd8');for(const [a,b] of [[-50,-8],[-50,8],[50,-8],[50,8]])O(a,b,11,'#f4ecd8')},-.12); // косточка динозавра
+  if(S.end)lane(x0);else at(620,GY+178,()=>{L(-46,0,46,0,13,'#f4ecd8');for(const [a,b] of [[-50,-8],[-50,8],[50,-8],[50,8]])O(a,b,11,'#f4ecd8')},-.12); // косточка динозавра
   const cw=PIT.w/PIT.cols,rh=PIT.h/PIT.rows,LAND1=LAND0+S.land.length*CELL;
-  const lot=(a,b)=>{if(S.end){grass(a,b);return}g.fillStyle='#8b5a32';g.fillRect(a,GY-6,b-a,16);g.fillStyle='#a5713f';g.fillRect(a,GY-6,b-a,5)}; // до конца стройки тут голая земля
-  drawRoad(x0);lot(ROAD0+CELLS*CELL,PIT.x);lot(PIT.x+PIT.w,LAND1);grass(LAND1,x1);
-  S.dug.forEach((d,i)=>{const x=PIT.x+i*cw;
+  const lot=(a,b)=>{if(SHIFT||b<=a)return;if(S.end){grass(a,b);return}g.fillStyle='#8b5a32';g.fillRect(a,GY-6,b-a,16);g.fillStyle='#a5713f';g.fillRect(a,GY-6,b-a,5)}; // до конца стройки тут голая земля
+  if(!br)drawRoad(x0);lot(ROAD0+CELLS*CELL,PIT.x);lot(PIT.x+PIT.w,LAND1);grass(Math.max(LAND1,ROAD0+CELLS*CELL),x1);
+  if(AT('exc')>=0)S.dug.forEach((d,i)=>{const x=PIT.x+i*cw;
     if(d){g.fillStyle='#6d4224';g.fillRect(x,GY,cw+1,d*rh)}else lot(x,x+cw+1);
     if(mode==='dig'&&!S.arm.full&&d<PIT.rows){g.save();g.setLineDash([12,9]);g.lineDashOffset=-time*30;g.lineWidth=5;g.strokeStyle='#fff6b8';g.strokeRect(x+8,GY+d*rh+6,cw-16,rh-12);g.restore()}});
-  if(S.pour>0){const h=(PIT.h+4)*S.pour;g.fillStyle='#b9bfc4';g.fillRect(PIT.x,GY+PIT.h-h,PIT.w,h);g.fillStyle='#d5dade';g.fillRect(PIT.x,GY+PIT.h-h,PIT.w,8)}
-  if(S.step===AT('dozer'))drawLand();
+  if(br){river();drawRoad(x0)}
+  if(S.sand>0){const h=PIT.h*S.sand,y=GY+PIT.h-h;g.fillStyle='#e0bd78';g.fillRect(PIT.x,y,PIT.w,h);g.fillStyle='#f0d59c';g.fillRect(PIT.x,y,PIT.w,6);for(let i=0;i<40;i++)if(i*2.6<h-8)O(PIT.x+8+i*53%(PIT.w-16),GY+PIT.h-4-i*2.6,1.8,'#b98f4c')}
+  if(S.sand>=1)for(const x of [PIT.x-4,PIT.x+PIT.w-6])R(x,GY-16,10,24,2,'#a9713f',2);
+  if(S.pour>0&&!br){const h=(PIT.h+4)*S.pour;g.fillStyle='#b9bfc4';g.fillRect(PIT.x,GY+PIT.h-h,PIT.w,h);g.fillStyle='#d5dade';g.fillRect(PIT.x,GY+PIT.h-h,PIT.w,8)}
+  if(S.step<=AT('dozer'))drawLand();
   S.signs.forEach((id,i)=>post(id,SIGN_X[i]));
   if(mode==='signs'&&S.signs.length<SIGN_X.length){const x=SIGN_X[S.signs.length];g.save();g.setLineDash([14,10]);g.lineDashOffset=-time*30;g.lineWidth=5;g.strokeStyle='#fff';g.beginPath();g.arc(x,GY-196,42,0,TAU);g.moveTo(x,GY-154);g.lineTo(x,GY-8);g.stroke();g.restore()}
   if(S.heap>0){g.beginPath();g.moveTo(360,GY);for(let x=360;x<=590;x+=10)g.lineTo(x,heapTop(x));g.closePath();fin('#8b5a32',4);O(450,GY-18,7,'#a86d3d');O(505,GY-26,6,'#a86d3d')}
   // дом
   PIECES.slice(0,S.placed).forEach(p=>piece(p,p.x,p.b));
-  if(S.end){for(let i=0;i<3;i++){const q=(time*.35+i/3)%1;O(1188+q*50,GY-312-q*90,10+q*20,`rgba(255,255,255,${.7*(1-q)})`)}
-    person(1262,120,'#2b7fd4','#6b4226',0);person(1306,112,'#ff7a9c','#c9772b',1);person(1346,76,'#ffd21f','#6b4226',2)}
+  if(S.end){const p=tale().people;
+    if(store.story==='house')for(let i=0;i<3;i++){const q=(time*.35+i/3)%1;O(1188+q*50,GY-312-q*90,10+q*20,`rgba(255,255,255,${.7*(1-q)})`)}
+    if(store.story==='play'){person(1060,58,'#ff7a9c','#c9772b',1);const q=calm?.6:(time*.35)%1,u=1-q;                  // малыш в песочнице и малыш на горке
+      const bx=u*u*u*-32+3*u*u*q*10+3*u*q*q*28+q*q*q*94,by=u*u*u*-116+3*u*u*q*-104+3*u*q*q*-22+q*q*q*-14;at(1222+bx,by-14,()=>person(0,54,'#2b7fd4','#6b4226',0,true))}
+    else{person(p,120,'#2b7fd4','#6b4226',0);person(p+44,112,'#ff7a9c','#c9772b',1);if(store.story!=='park')person(p+84,76,'#ffd21f','#6b4226',2)}
+    if(br&&!calm){const x=1210-((time*70)%700)+500;if(x>880&&x<1700)at(x,GY-6,()=>auto('#f0b51d',-x,2),0,-1,1)}}
+  if(S.end&&WINTER)fir(tale().right-30,GY-4,1);
+  drawAutos();
   if(mode==='crane'&&S.placed<PIECES.length){const p=PIECES[S.placed];
     R(PALLET_X-60,GY-8,120,9,2,'#c98f4a',3);
     if(S.hook.held)piece(p,p.x,p.b,true);else piece(p,PALLET_X,GY)}
-  for(const k of ORDER){const m=M[k];if(!m.on)continue;
-    if(S.end){at(m.x,GY-6,()=>{k==='exc'?drawExc(0,0,1,{x:200,y:-120},false,m):CARS[k](Object.assign({},m,{rot:0}),true)},0,.27+m.honk*.07,.27+m.honk*.07);continue}
+  if(S.end)drawStand();else for(const k of ORDER){const m=M[k];if(!m.on)continue;
     if(k==='exc')drawExc(m.x,GY-4,S.arm.f,{x:S.arm.x+m.x-EXC_X,y:S.arm.y,curl:S.arm.curl},S.arm.full,m);
-    else if(k==='dozer'&&S.step===AT('dozer')){const h=x=>landAt(m.x+x);at(m.x,GY-(h(-50)+h(0)+h(50))/3,()=>CARS.dozer(m),Math.atan((h(-50)-h(50))/130))}
+    else if(k==='dozer'){const h=x=>landAt(m.x+x);at(m.x,GY-(h(-50)+h(0)+h(50))/3,()=>CARS.dozer(m),Math.atan((h(-50)-h(50))/130))}
     else at(0,k==='paver'||k==='truck'&&M.paver.on?9:0,()=>drawCar(k,m))}                       // по срезанной дороге едут ниже
   if(M.crane.on&&!S.end){const h=S.hook,d=h.deploy,b=M.crane.x,e=d*d*(3-2*d);
     const tip={x:lerp(b+165,h.x,e),y:lerp(GY-205,Math.min(h.y-90,150),e)},hx=tip.x,hy=lerp(tip.y+26,h.y,e);
     L(hx,tip.y,hx,hy-12,4,INK);craneTop(b,GY,tip);
     at(hx,hy,()=>{R(-11,-24,22,22,5,'#ffd21f',3);g.beginPath();g.arc(0,8,10,-Math.PI/2,Math.PI*.9);g.lineWidth=6;g.strokeStyle=INK;g.stroke()});
     if(h.held){const p=PIECES[S.placed];at(hx,hy,()=>{const f=p.t[0]==='r';L(0,14,f?(p.t==='roofL'?-20:20):-p.w/2+8,f?80:40,4,INK);L(0,14,f?(p.t==='roofL'?p.w/2-4:-p.w/2+4):p.w/2-8,40,4,INK);piece(p,0,p.h+40)},h.sw)}}
-  if(S.pouring){const top=GY+PIT.h-(PIT.h+4)*S.pour;g.beginPath();g.moveTo(938,GY-86);g.quadraticCurveTo(966,GY-70,966,top);g.lineWidth=20+Math.sin(time*30)*3;g.strokeStyle='#b9bfc4';g.lineCap='round';g.stroke();O(966,top,20+Math.sin(time*20)*4,'#d5dade')}
-  if(!S.end&&S.step>=AT('paver')&&S.step<=AT('roller'))for(let i=0;i<6;i++){const q=(time*.4+i*.37)%1,x=40+i*150;if(S.road[Math.floor((x-ROAD0)/CELL)]>.2)O(x,GY-30-q*70,7+q*14,`rgba(255,255,255,${.55*(1-q)})`)}
+  chuteFlow();if(S.cut>0)drawPress();
+  if(S.pouring&&!br){const top=GY+PIT.h-(PIT.h+4)*S.pour;g.beginPath();g.moveTo(938,GY-86);g.quadraticCurveTo(966,GY-70,966,top);g.lineWidth=20+Math.sin(time*30)*3;g.strokeStyle='#b9bfc4';g.lineCap='round';g.stroke();O(966,top,20+Math.sin(time*20)*4,'#d5dade')}
+  if(!S.end&&S.step>=AT('paver')&&S.step<=AT('roller'))for(let i=0;i<6;i++){const q=(time*.4+i*.37)%1,x=40+SHIFT+i*150;if(S.road[Math.floor((x-ROAD0)/CELL)]>.2)O(x,GY-30-q*70,7+q*14,`rgba(255,255,255,${.55*(1-q)})`)}
   for(const b of S.bins){const p=S.picked===b;                     // подъемник мусоровоза берет бак за бортик
     if(p&&S.up>0){const y=GY-60-Math.min(1,S.up*2)*40;L(462,GY-66,478,y,9,INK);L(462,GY-66,478,y,5,'#aeb8c0')}
     drawBin(b,b.x,GY-(p?Math.min(1,S.up*2)*40:0),p?-Math.max(0,S.up-.5)*4:0)}
   if(S.sel)O(S.sel.x,S.sel.y-30,46,'rgba(255,225,74,.6)');
   S.trash.forEach(t=>{if(t.in<1&&t!==S.drag)trashItem(t)});if(S.drag)trashItem(S.drag);
-  if(mode==='spin')meter(715,S.mix,'#ff7a1c');if(mode==='tip')meter(M.paver.x+95,S.hop,'#4c565e');
+  if(mode==='press')meter(270,S.sq,'#3f9f4a');if(mode==='spin')meter(715,S.mix,'#ff7a1c');if(mode==='tip')meter(M.paver.x+95,S.hop,'#4c565e');
 }
+function lane(x0){ // вторая полоса дороги для парада машин
+  g.fillStyle=WINTER?'#f8fcfe':'#63b445';g.beginPath();g.roundRect(x0-20,GY+92,906-x0,96,16);g.fill();g.fillStyle='#3d464e';g.beginPath();g.roundRect(x0-20,GY+100,900-x0,78,12);g.fill();
+  for(let x=x0;x<840;x+=70){g.fillStyle='#fff';g.fillRect(x,GY+170,34,4)}}
+function drawPress(){ // разрез кузова: плита прижимает мусор к передней стенке
+  at(M.garb.x,GY,()=>{g.globalAlpha=S.cut;R(-106,-200,164,110,8,'#1b2127',3);g.save();g.beginPath();g.roundRect(-104,-198,160,106,7);g.clip();
+    const w=lerp(150,72,S.sq),x0=54-w,items=ITEMS.filter(t=>t[2]===S.kind.id);
+    for(let i=0;i<32;i++){const c=i%8,l=Math.floor(i/8);at(54-(c+.5)*w/8,-94-l*25+c%2*4,()=>trashItem({t:items[(i*5+l)%2][0],x:0,y:0}),(i%3-1)*.35,lerp(.62,.34,S.sq),.6)}
+    machine(()=>{cyl(-100,-146,x0-10,-146,1.5);rr(x0-12,-196,11,104,2,'#aab3b8');for(const y of [-180,-146,-112])O(x0-6.5,y,2.4,'#4b555c')});g.restore();g.globalAlpha=1},0,M.garb.dir,1)}
 function meter(x,v,c){R(x-110,250,220,34,17,'#fff');if(v>.05){g.beginPath();g.roundRect(x-104,256,208*v,22,11);g.fillStyle=c;g.fill()}}
 function ravineScene(x0,x1,y0,y1){
   sky(x0,x1,y0);tree(-4640,1);tree(-3480,1.2);tree(-3390,.85);soil(x0,x1,y1);grass(x0,RAV.x);grass(RAV.x+RAV.w,x1);
@@ -1486,12 +1733,13 @@ function ravineScene(x0,x1,y0,y1){
 }
 // Подсказка: стрелка от «взять» к «положить», пока ребенок не двигает
 function hint(){
-  if(time-lastInput<(mode==='sort'||mode==='pick'?S.miss>1?2:7:2.5))return;let a,b;
+  if(time-lastInput<(/sort|pick|park/.test(mode)?S.miss>1?2:7:2.5))return;let a,b;
   const hp=()=>[475,heapTop(475)];
   if(mode==='dig'){const i=S.dug.findIndex(d=>d<PIT.rows);const p=[PIT.x+(i+.5)*PIT.w/PIT.cols,GY+30];[a,b]=S.arm.full?[[S.arm.x,S.arm.y],[475,GY-140]]:[[S.arm.x,S.arm.y],p]}
   else if(mode==='load')[a,b]=S.arm.full?[hp(),[270,GY-190]]:[[S.arm.x,S.arm.y],hp()];
   else if(mode==='crane'&&S.placed<PIECES.length){const p=PIECES[S.placed];[a,b]=S.hook.held?[[S.hook.x,S.hook.y+60],[p.x,p.b-p.h/2]]:[[S.hook.x,S.hook.y],[PALLET_X,GY-p.h/2]]}
   else if(mode==='sort'){const t=S.trash.find(t=>!t.fly);if(!t)return;a=[t.x,GY-25];b=[BINS.find(q=>q.id===t.bin).x,GY-110]}
+  else if(mode==='park'&&S.want>=0){const c=S.cars.find(c=>c.slot===S.want);a=[c.x,GY-40];b=[SLOT(S.want),GY-100]}
   else if(mode==='pick'){const q=S.bins.find(q=>q.id===S.kind.id);a=b=[q.x,GY-60]}
   else return;
   const q=calm?1:Math.min(1,(time*.7%1)*1.3),x=lerp(a[0],b[0],q),y=lerp(a[1],b[1],q)-Math.sin(q*Math.PI)*60;
@@ -1505,7 +1753,7 @@ function draw(){
   view.ox=x0;view.oy=y0;
   g.setTransform(1,0,0,1,0,0);g.setTransform(s,0,0,s,-x0*s,-y0*s);
   if(shop){drawShop(x0-2,x0+vw+2,y0-2,y0+vh+2);return}
-  (cam<-2000?ravineScene:mainScene)(x0-2,x0+vw+2,y0-2,y0+vh+2);
+  (S.menu?yardScene:cam<-2000?ravineScene:mainScene)(x0-2,x0+vw+2,y0-2,y0+vh+2);
   for(const p of parts){if(p.slow)at(p.x,p.y,()=>{g.fillStyle=p.c;g.fillRect(-p.r,-p.r/2,p.r*2,p.r)},p.life*3);else O(p.x,p.y,p.r,p.c)}
   hint();
   if(fade>0){g.fillStyle=`rgba(15,95,174,${fade})`;g.fillRect(x0-2,y0-2,vw+4,vh+4)}
@@ -1528,7 +1776,8 @@ cv.onpointerdown=e=>{
     else{const b=binAt(ptr.x,ptr.y);if(b&&S.sel)dropTrash(S.sel,b);else if(b)talk(b.name)}
     return}
   if(mode==='pick'){const b=binAt(ptr.x,ptr.y);if(b)pickBin(b);return}
-  if(S.end){const k=[...ORDER].sort((a,b)=>Math.abs(M[a].x-ptr.x)-Math.abs(M[b].x-ptr.x))[0];if(Math.abs(M[k].x-ptr.x)<60&&ptr.y>GY-110&&ptr.y<GY+30){horn(k);talk(CAR[k].name)}return}
+  if(mode==='park'){const i=slotAt(ptr.x,ptr.y);if(i!==undefined&&S.want>=0)pickSlot(i);return}
+  if(S.end||S.menu){const k=carAt(ptr.x,ptr.y);if(k){horn(k);talk(CAR[k].name)}return}
   const i=S.signs.findIndex((s,i)=>Math.hypot(SIGN_X[i]-ptr.x,GY-196-ptr.y)<48);if(i>=0)talk(SIGNS[S.signs[i]].name);
 };
 cv.onpointermove=e=>{if(ptr.down&&e.pointerId===ptr.id)point(e)};
@@ -1549,7 +1798,7 @@ addEventListener('keydown',e=>{
   e.preventDefault();lastInput=time;
   if((mode==='roll'||mode==='doze')&&v[0]){const h=held[v[0]>0?'fwd':'back'];h.till=time+.25}
   const t=mode==='crane'?S.hook:mode==='dig'||mode==='load'?S.arm:null;
-  if(t){t.tx=clamp(t.tx+v[0]*45,200,1290);t.ty=clamp(t.ty+v[1]*45,100,640)}
+  if(t){t.tx=clamp(t.tx+v[0]*45,200,1540);t.ty=clamp(t.ty+v[1]*45,100,640)}
 });
 $('say').onclick=()=>{audio();talk($('say').textContent)};
 const showMute=()=>{$('mute').setAttribute('aria-pressed',store.mute);$('mute').setAttribute('aria-label',store.mute?'Включить звук':'Выключить звук')};
@@ -1565,15 +1814,16 @@ function frame(t){const dt=Math.min(.05,(t-last)/1000||0);last=t;
   slow=clamp(slow+(dt>.03?1:-1),0,60);if(slow===60&&view.d>1){sharp=Math.max(1,Math.min(sharp,view.d)-.5);slow=0;resize()}
   update(dt);draw();requestAnimationFrame(frame)}
 async function start(data){
-  if(data?.v===2&&Number.isInteger(data.step))store.step=data.step;
+  if(data?.v===2&&Number.isInteger(data.step)){store.step=data.step;if(STORIES[data.story])store.story=data.story;PLAN=tale().plan}
   await loadSkins();
-  const n=clamp(store.step|0,0,ORDER.length);showMute();setup(n);resize();ro.observe($('stage'));requestAnimationFrame(frame);
-  if(n===ORDER.length){finale();return}                          // дом уже достроен: сразу праздник
-  await button('go',n?'Строим дальше!':'Строим дом!');play();
+  const n=clamp(store.step|0,0,tale().plan.length);showMute();setup(n);resize();ro.observe($('stage'));requestAnimationFrame(frame);
+  if(!n){menu();return}
+  if(n===PLAN.length){finale();return}                          // дом уже достроен: сразу праздник
+  say('Мы строим '+tale().what+'. Продолжим?');await button('go','Строим дальше!');play();
 }
-window.stroyka={get state(){return {S,M,mode,view,time,shop,store}},begin,update,draw};   // для проверки из консоли
+window.stroyka={get state(){return {S,M,mode,view,time,shop,store}},begin,menu,update,draw};   // для проверки из консоли
 const hot=window.claude?.hot;
-hot?.snapshot?.(()=>({step:store.step,v:2}));
+hot?.snapshot?.(()=>({step:store.step,story:store.story,v:2}));
 hot?.ready?hot.ready(start):start();
 }
 </script>
