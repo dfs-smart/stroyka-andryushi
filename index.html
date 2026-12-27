@@ -73,6 +73,9 @@ canvas{display:block}
   .tabs{flex-wrap:wrap;gap:4px}.tabs button{min-height:36px;padding:0 8px;font-size:14px}.opts{gap:6px}.opts button{width:50px;height:42px;font-size:20px}.opts button.wide{padding:0 8px;font-size:15px}.opts canvas{width:34px;height:34px}
   #prev,#next{width:52px;height:64px}#ready,#room{height:46px;padding:0 14px;font-size:17px}
   .build #prev,.build #next{width:46px;height:46px}.build #next{left:66px}.build #room{left:118px}.opts.parts{gap:4px}.opts.parts button{height:44px;padding:0 8px;font-size:14px}}
+#voices{position:fixed;inset:0;z-index:9;overflow:auto;background:var(--blue);padding:16px max(16px,calc(50vw - 320px))}
+#voices h2{margin:0;font-size:22px}#voices p{margin:14px 0 8px}#voices div{display:flex;flex-wrap:wrap;gap:8px}
+#voices div button{min-height:48px;padding:0 16px;border-radius:14px;background:#fff}#voices div button[aria-pressed=true]{background:#ffd21f}#voices .big{margin-top:20px;height:60px}
 #turn{display:none;width:100%;text-align:center;font-size:17px}
 @media(max-width:620px) and (orientation:portrait){#turn{display:block}}
 /* Телефон боком: во время работы картинка на весь экран, кнопки поверх нее */
@@ -87,7 +90,7 @@ canvas{display:block}
 </head>
 <body>
 <header>
-  <h1>Андрюша и его строительная техника<small>версия 1.6</small></h1>
+  <h1>Андрюша и его строительная техника<small>версия 1.7</small></h1>
   <button id="say" aria-live="polite" title="Повторить">Привет! Что будем строить?</button>
   <button id="paint" class="tool" aria-label="Мастерская" title="Раскрасить или собрать машину"><svg viewBox="0 0 24 24"><path d="M4 4h13v6H4zM17 7h3v5h-8v3M10.5 15h3v6h-3z"/></svg></button>
   <button id="restart" class="tool" aria-label="Начать сначала" title="Начать сначала"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v5h5"/></svg></button>
@@ -217,13 +220,45 @@ const synth=window.speechSynthesis;
 const voiceRank=v=>{const n=v.name+' '+v.voiceURI;return (/natural|neural|enhanced|premium|siri|улучш|высок/i.test(n)?8:0)+(/google/i.test(n)?5:0)
   +(/milena|katya|svetlana|dariy?a|irina|al[yi]ona|tatyana|vi[ck]toria|милена|катя|светлана|дарья|ирина|алёна|алена|татьяна|female/i.test(n)?4:0)
   -(/yuri|pavel|dmitr|maxim|ale(ks|x)and|artemiy|юрий|павел|дмитрий|максим|\bmale/i.test(n)?12:0)-(/compact|espeak|eloquence/i.test(n)?6:0)};
-const pickVoice=()=>{voice=synth.getVoices().filter(v=>/^ru/i.test(v.lang)).sort((a,b)=>voiceRank(b)-voiceRank(a))[0]||null};
+const ruVoices=()=>synth?synth.getVoices().filter(v=>/^ru/i.test(v.lang)).sort((a,b)=>voiceRank(b)-voiceRank(a)):[];
+const pickVoice=()=>{const all=ruVoices();voice=all.find(v=>v.voiceURI===store.voice)||all[0]||null};
 if(synth){pickVoice();synth.addEventListener?.('voiceschanged',pickVoice)}
+// Ударения: заглавная буква ударная. Новую фразу проверяет stroyka.unstressed() в консоли
+const STRESS=Object.fromEntries(`автокрАн автокрАна автомобИлей андрЮша андрЮши Арка асфАльт асфальтоуклАдчик бАза бАки бАлки бАлку банАновая бАнка барабАн барабАна бЕлая берИ бетОн бетономешАлка
+бетономешАлки бирюзОвая блестИт бОком бугрАх бугрЫ бУдем бУдет бУдка бУдку бульдОзер бульдОзера бумАга бумАги бумАгой бУнкер бУнкера бутЫлка валЕц вальцЫ ведИ велосипЕдах
+велосипЕде вЕщи висИт включИ включИть внизУ внутрИ водИтель водИтеля возИть ворОнка ворОнку въезжАть выберИ выглАживающая выдвигАется вЫдвинуть вЫдержал вЫдержит
+вЫключить вЫкопает вЫкопать вЫросла выставлЯет вЫсыпь газЕта гидроцилИндр гидроцилИндры гирлЯнда гирлЯнду гирлЯнды глАвный глАдить глАдкая глАдкий гОдом гОрка гОрку
+горЯчий готОв готОва готОво готОвы грибОк грузовикАм грузовЫх грУзом гудЕть гУсеницах гУсеницы дАже дАльше двИгателем двИгатель двИгают движЕние дЕлает дЕле дЕржат держИ
+дЕржит детАли дЕтская дЕтскую дОлго дОма дОму дорОга дорОги дорОгой дорОгу дорОжная другАя другОй егО Едет Едут Ездит Ездить емУ Ехать заберУт завестИ заводИ зАдний
+закОнчится залИть запрещенА запрещенО застывАет застЫл засЫпал засЫпан засыпАют звездА звуковОго землИ зЕмлю знАки золотАя зУбьями игрАют Или ищИ кабИна кабИной кабИны
+кАждой какАя какОй какУю камнЕй кАмни канИстра картОнная каткА каткОм каткУ катОк кАтятся качЕли кнОпку ковшОм когдА когО кожурА конвЕйер концЕ копАй копнУть корОбка
+корОна кОрпус кОрпусе кОрпусом кОрпусу крАну крАска крАску крАсная крАсно красотА крЕпится крЕпкие крЕпкий крЕпко крупнЕе крутИ крУтится крутИть крЫша крЫшу крюкОм кудА
+кУзов кУзове кУзову куличИ кУча кУчи кУчу лАпа лежИт лЕнта лЕнту лепИть лИшние лИшний лИшняя лоткУ лотОк малЫш машИн машИна машИнам машИну машИны местАх мЕсте мЕсто
+мехАник мешАет мигАлка минУтку мОжно мОлния мостА мостостроИтель мостУ мотОр моЯ мУсор мусоровОз мусоровОзы мУсором мЫшкой мЯгкий наберИ наверхУ нАдо нажимАй нажмИ назАд
+наклЕйка наклЕйки наклЕйкой наклЕйку напрАво настоЯщий насЫпь начАть негО нельзЯ немУ нЕчего нОвая нОвые нОвый нОвым нОмер нОмера нОмером нУжен нужнА нУжно нУжной нужнЫ
+обгОн обгонЯть оврАг оврАгу огОнь огрЫзок одИн онА онИ опОрами опОры опускАется орАнжевая орАнжевый остАлся остальнОе остальнЫм останАвливаться остановИться останОвка
+отвАл отвАлом отдАть открывАем отлИчная отлИчно отменИть пАльцем перЕдний перемешАй перерабАтывают перерабОтают перерабОтка перетащИ песОк песОчница песОчницы пешехОдам
+пешехОдов плАстик плАстика плАстиковая плАстиком платфОрма платфОрме плитА плОским площАдка площАдку повернИ повЕсим поворАчивать поворОт поворОтная поворОтной повЫше
+погрузИ погрУзит подАча поднимАет поднимАется поднимАй поднИмет поднЯть подцепИ подъезжАет пОзже покА пОлная пОлный полОжит полЯнка помещАется помОжет порабОтали
+посигнАлят послУшай постАвим постАвит постАвь пострОим пострОить потОм прАвильно прАздник привезтИ привЕт приЕдет приЕхал провАлится провЕрить провЕрка провЕрь продОлжим
+прОйдена прЯчется пускАем пустАя рабОта рабОтает разворАчиваться разворОт разглАдила разлОжено разноцвЕтная разровнЯет разровнЯй разровнЯть ракЕта ракЕту рАма рАме рАму
+рАно раскрАсить рассортирУй рассЫплет ребЯта резцАми ремонтИровать ремонтИруют рЕчка рЕчки рЕчку рОвная рОвный рОвным рОзовая рукоЯти рукоЯть рУсло рыхлИтель рЯдом сАмом
+самосвАл самосвАла самосвАлу свЕтлое своИх сдЕлает сдЕлана сдЕлают сейчАс сЕрый сжимАет сзАди сигнАл сигнАла сигнАлит сидИт сИний сИняя сирЕна скалА скОро слЕдом
+слЕдующая слОем слУшаются смотрИ сначАла снЕжная снОва соберИ сОбрано сОбраны собрАть спЕреди срЕжет срЕзал срЕзан срЕзать стАвится стАвить стАнут стАрый стеклА стеклО
+стеклОм стеклЯнная стЕну стЕны стоИт стоЯнка стоЯнке стоЯнки стоЯнку стоЯт стоЯть стрелА стрелЕ стрелУ стрОим строИтель стрОить стрОйка стрОйку сЫпать сЫплет сюдА такИм
+такОй телефОн тепЕрь тЕхника толкАй трЕщинах тУу убирАем убрАли убрАть увезтИ увОзит уезжАет ужЕ укатАет укатАй укАтывать уклАдчик уклАдывай упАсть урА фиолЕтовая фонарИ
+фонАрь фрезА фундАмент ходИть чЕрез четЫре чИсто чИстый чтОбы чужИм шлагбАумом щЕбень щЕбня экскавАтор экскавАтора экскавАтору Это Этот Эту Яма Ямах Яму Ямы`.split(/\s+/).map(w=>[w.toLowerCase(),w.search(/[А-Я]/)]));
+// Голоса понимают разные знаки, поэтому нужный вариант выбирают на слух в настройке голоса
+const MARKS=[w=>w,(w,i)=>w.slice(0,i+1)+'\u0301'+w.slice(i+1),(w,i)=>w.slice(0,i+1)+"'"+w.slice(i+1),(w,i)=>w.slice(0,i)+'+'+w.slice(i)];
+const stressed=(text,kind=store.mark??1)=>text.replace(/[а-яё]+/gi,w=>{const i=STRESS[w.toLowerCase()];return i===undefined?w:MARKS[kind](w,i)});
+const unstressed=text=>(text.match(/[а-яё]+/gi)||[]).filter(w=>!/ё/i.test(w)&&w.match(/[аеиоуыэюя]/gi)?.length>1&&!(w.toLowerCase() in STRESS));
+const asked=new Set();             // все, что голос уже говорил: для проверки словаря
 function talk(text){
+  asked.add(text);
   if(!synth||store.mute)return;
   synth.cancel();
   // Каждая фраза отдельно: так голос делает паузы и не бубнит
-  for(const t of text.match(/[^.!?]+[.!?]*/g)||[]){const u=new SpeechSynthesisUtterance(t.trim());u.lang='ru-RU';if(voice)u.voice=voice;u.rate=.98;u.pitch=1.03;synth.speak(u)}
+  for(const t of text.match(/[^.!?]+[.!?]*/g)||[]){const u=new SpeechSynthesisUtterance(stressed(t.trim()));u.lang='ru-RU';if(voice)u.voice=voice;u.rate=.98;u.pitch=1.03;synth.speak(u)}
 }
 function say(text){$('say').textContent=text;talk(text)}
 
@@ -1793,6 +1828,7 @@ cv.onpointerup=cv.onpointercancel=cv.onlostpointercapture=e=>{
 document.addEventListener('visibilitychange',()=>{
   if(document.hidden){for(const k in held)held[k].down=false;if(shop)endStroke();ptr.down=false;S.drag=null;if(shop?.b)shop.b.drag=null;synth?.cancel();ac?.suspend()}else ac?.resume()});
 addEventListener('keydown',e=>{
+  if($('voices')){if(e.key==='Escape')$('voices').remove();return}
   if(shop){if(e.key==='Escape')closeShop();return}
   const v={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(!v)return;
   e.preventDefault();lastInput=time;
@@ -1808,6 +1844,26 @@ $('paint').onclick=()=>openShop('paint');$('room').onclick=()=>setRoom(shop.room
 let sure=0;
 $('restart').onclick=()=>{audio();if(time<sure){sure=0;newHouse()}else{sure=time+4;say('Начать стройку сначала? Нажми ещё раз.')}};
 
+/* ---------- Настройка голоса для взрослых: удержать название игры ---------- */
+const TRY='Кабина. Рукоять. Мигалка. Щебень. Самосвал.';
+function voicePanel(){
+  $('voices')?.remove();audio();
+  const box=document.createElement('div'),add=(tag,text,to=box)=>{const e=document.createElement(tag);e.textContent=text;to.append(e);return e};
+  box.id='voices';box.setAttribute('role','dialog');box.setAttribute('aria-label','Настройка голоса');
+  add('h2','Настройка голоса');
+  const list=(title,items,cur,pick)=>{add('p',title);const row=add('div','');items.forEach(([v,name])=>{const b=add('button',name,row);b.setAttribute('aria-pressed',v===cur());
+    b.onclick=()=>{if(store.mute)$('mute').click();pick(v);save();for(const x of row.children)x.setAttribute('aria-pressed',x===b);talk(TRY)}})};
+  const all=ruVoices();
+  if(!all.length)add('p','Русский голос на этом устройстве не найден. Его можно добавить в настройках телефона, в разделе синтеза речи.');
+  else list('Голос:',all.map(v=>[v.voiceURI,v.name.replace(/^Microsoft |- Russian.*$/g,'')]),()=>voice?.voiceURI,v=>{store.voice=v;pickVoice()});
+  list('Послушайте варианты и оставьте тот, где правильно звучит «кабИна, рукоЯть, мигАлка»:',[[1,'Вариант 1'],[2,'Вариант 2'],[3,'Вариант 3'],[0,'Без ударений']],()=>store.mark??1,v=>{store.mark=v});
+  const ok=add('button','Готово');ok.className='big';ok.onclick=()=>{synth?.cancel();box.remove()};
+  document.body.append(box);ok.focus({preventScroll:true});
+}
+let holdTitle=0;const title=document.querySelector('h1');
+title.onpointerdown=()=>{clearTimeout(holdTitle);holdTitle=setTimeout(voicePanel,1200)};
+title.onpointerup=title.onpointerleave=title.onpointercancel=()=>clearTimeout(holdTitle);title.oncontextmenu=e=>e.preventDefault();
+
 /* ---------- Запуск ---------- */
 let last=0;
 function frame(t){const dt=Math.min(.05,(t-last)/1000||0);last=t;
@@ -1821,7 +1877,7 @@ async function start(data){
   if(n===PLAN.length){finale();return}                          // дом уже достроен: сразу праздник
   say('Мы строим '+tale().what+'. Продолжим?');await button('go','Строим дальше!');play();
 }
-window.stroyka={get state(){return {S,M,mode,view,time,shop,store}},begin,menu,update,draw};   // для проверки из консоли
+window.stroyka={get state(){return {S,M,mode,view,time,shop,store}},begin,menu,update,draw,stressed,voicePanel,unstressed:()=>[...new Set([...asked].flatMap(unstressed))]};   // для проверки из консоли
 const hot=window.claude?.hot;
 hot?.snapshot?.(()=>({step:store.step,story:store.story,v:2}));
 hot?.ready?hot.ready(start):start();
