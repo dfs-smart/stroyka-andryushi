@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Андрюша">
 <meta name="theme-color" content="#0f5fae">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;800&display=swap" media="print" onload="this.media='all'">
 <style>
 :root{color-scheme:light;--blue:#0f5fae;--deep:#0a4680;--ink:#14263a;--hot:#ff5a1f}
 *{box-sizing:border-box;min-width:0}
@@ -61,15 +61,15 @@ canvas{display:block}
 .wait{font-size:20px;text-align:center}
 @keyframes hop{to{transform:translateY(-8px)}}
 @keyframes no{25%{transform:translateX(-9px)}75%{transform:translateX(9px)}}
-@media(max-width:620px){#dock{flex-wrap:wrap;gap:12px 8px}.card{flex:1 1 30%;height:96px}.card:is(.sign,.story){flex:1 1 45%}.big{height:76px}.big.half{flex:1 1 40%;height:52px;font-size:15px;padding:0 6px}h1{font-size:12.5px;width:104px}header{gap:8px;padding:8px 16px}#restart{display:none}
+@media(max-width:620px){#dock{flex-wrap:wrap;gap:12px 8px}.card{flex:1 1 30%;height:96px}.card:is(.sign,.story){flex:1 1 45%}.big{height:76px}.big.half{flex:1 1 40%;height:46px;font-size:14px;padding:0 6px}.card.story{flex:1 1 30%;height:88px;font-size:13px}h1{font-size:12.5px;width:104px}header{gap:8px;padding:8px 16px}#restart{display:none}
   .tabs{gap:4px;flex-wrap:wrap}.tabs button{padding:0 4px;font-size:14px;flex:1 1 30%;min-height:38px}.opts button{width:56px;height:52px}.opts button.wide{padding:0 8px;font-size:16px}#prev,#next{width:56px;height:72px}#ready,#room{padding:0 14px;font-size:17px}
   .parts{gap:6px}.opts.parts button{height:44px;font-size:15px}}
 @media(max-height:480px) and (orientation:landscape){
   body{grid-template:"h h" auto "s d" minmax(0,1fr)/minmax(0,1fr) 290px}
   header{padding:4px 12px}h1{font-size:13px;width:124px}h1 small{font-size:11px;margin-top:1px}#say{min-height:44px;padding:4px 12px;font-size:16px}.tool{width:44px;height:44px}
   #dock{flex-wrap:wrap;gap:8px;padding:6px 10px;min-height:0;align-content:center}.card{flex:1 1 30%;height:calc((100vh - 96px)/3);min-height:56px;font-size:10.5px;letter-spacing:-.4px;padding:2px}.card.sign{flex:1 1 45%;height:calc((100vh - 80px)/2)}
-  .card.story{flex:1 1 45%;height:calc((100vh - 140px)/2);font-size:15px;letter-spacing:0}
-  .big{min-width:0;width:100%;padding:0 8px;height:84px;font-size:20px}.big.half{width:auto;flex:1 1 45%;height:50px;font-size:14px;padding:0 4px}
+  .card.story{flex:1 1 45%;height:calc((100vh - 200px)/2);font-size:12px;letter-spacing:-.2px}.card.story{flex-basis:30%}.big.light{min-width:180px}
+  .big{min-width:0;width:100%;padding:0 8px;height:72px;font-size:20px}.big.half{width:auto;flex:1 1 45%;height:46px;font-size:14px;padding:0 4px}
   .tabs{flex-wrap:wrap;gap:4px}.tabs button{min-height:36px;padding:0 8px;font-size:14px}.opts{gap:6px}.opts button{width:50px;height:42px;font-size:20px}.opts button.wide{padding:0 8px;font-size:15px}.opts canvas{width:34px;height:34px}
   #prev,#next{width:52px;height:64px}#ready,#room{height:46px;padding:0 14px;font-size:17px}
   .build #prev,.build #next{width:46px;height:46px}.build #next{left:66px}.build #room{left:118px}.opts.parts{gap:4px}.opts.parts button{height:44px;padding:0 8px;font-size:14px}}
@@ -90,7 +90,7 @@ canvas{display:block}
 </head>
 <body>
 <header>
-  <h1>Андрюша и его строительная техника<small>версия 1.7</small></h1>
+  <h1>Андрюша и его строительная техника<small>версия 1.8</small></h1>
   <button id="say" aria-live="polite" title="Повторить">Привет! Что будем строить?</button>
   <button id="paint" class="tool" aria-label="Мастерская" title="Раскрасить или собрать машину"><svg viewBox="0 0 24 24"><path d="M4 4h13v6H4zM17 7h3v5h-8v3M10.5 15h3v6h-3z"/></svg></button>
   <button id="restart" class="tool" aria-label="Начать сначала" title="Начать сначала"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v5h5"/></svg></button>
@@ -150,13 +150,23 @@ const STORIES={
     {x:1007,b:GY,w:130,h:165,t:'grib'},{x:1222,b:GY-4,w:190,h:190,t:'slide'},{x:1388,b:GY-4,w:130,h:150,t:'swing'},{x:1510,b:GY-4,w:80,h:220,t:'zrocket'}],
     done:'Ура! Детская площадка готова! Горка, качели, ракета и песочница. Ребята уже играют!',
     ask:{garb:'Тут будет детская площадка, но сначала надо убрать мусор. Кого позовём?',dozer:'Чисто! Теперь землю надо разровнять. Кто это сделает?',exc:'Кто выкопает яму для песочницы?',truck:'Землю надо увезти, а песок привезти. Кто поможет?',crane:'Песок на месте! Кто поставит горку, качели и ракету?'}}};
+STORIES.road={name:'Дорога',what:'длинную дорогу',plan:['mill','dozer','gravel','paver','roller','crane','signs'],shift:0,cells:94,pit:HPIT,far:1580,people:1360,right:1660,fir:1250,signX:[60,230,400,570,740],pieces:[
+    {x:890,b:GY-6,w:40,h:200,t:'tlight'},{x:1290,b:GY-6,w:60,h:215,t:'lamp'},{x:1430,b:GY-6,w:156,h:130,t:'bus'},{x:1570,b:GY-6,w:60,h:215,t:'lamp'}],
+    done:'Ура! Длинная дорога готова! Есть перекрёсток, светофор и остановка.',
+    ask:{mill:'Старая дорога разбита, а дальше её вообще нет. Кто срежет старый асфальт?',dozer:'Дальше бугры и ямы. Кто разровняет путь для новой дороги?',gravel:'Под дорогу нужен щебень. Кто его рассыплет?',paver:'Щебень лежит. Кто положит асфальт на всю длинную дорогу?',roller:'Асфальт мягкий. Кто его укатает?',
+      crane:'Тут будет перекрёсток! Кто поставит светофор, фонари и остановку?',signs:'Дороге нужны знаки. Кто их привезёт?'}};
+STORIES.wash={name:'Автомойка',what:'автомойку',plan:['dozer','exc','truck','mixer','crane','first'],shift:0,pit:HPIT,far:1310,people:1380,right:1560,pieces:[
+    {x:1060,b:GY-4,w:320,h:232,t:'wback'},{x:935,b:GY-4,w:54,h:200,t:'wbrush'},{x:1185,b:GY-4,w:54,h:200,t:'wbrush'},{x:1060,b:GY-234,w:344,h:50,t:'wroof'},{x:1290,b:GY-4,w:70,h:190,t:'wtank'}],
+    done:'Ура! Автомойка готова! Теперь она стоит на базе рядом с гаражом, и там можно мыть машины.',
+    ask:{dozer:'Построим автомойку! Кто разровняет для неё площадку?',exc:'Кто выкопает яму под фундамент?',truck:'Куча земли мешает. Кто её увезёт?',mixer:'Кто зальёт крепкий пол для мойки?',crane:'Пол готов! Кто поставит стену, щётки и крышу?',first:'Автомойка готова! Каток приехал весь в грязи. Кого помоем первым?'}};
+let CELLS=47, EXT=0;               // длина дороги в клетках; EXT: насколько она длиннее обычной
 let PIT=HPIT, PIECES=STORIES.house.pieces, PLAN=STORIES.house.plan, SHIFT=0, ROAD0=-60;
-const CARID={test:'truck',gravel:'truck'}, carOf=w=>CARID[w]||w;    // самосвал приезжает на стройку и с другой работой
+const CARID={test:'truck',gravel:'truck',signs:'truck',first:'roller'}, carOf=w=>CARID[w]||w;    // самосвал приезжает на стройку и с другой работой
 const AT=w=>PLAN.indexOf(w), tale=()=>STORIES[store.story];
-const CELLS=47, CELL=20;
+const CELL=20;
 
 let S, M, ptr={x:0,y:0,down:false}, time=0, parts=[], held={}, cam=745, fade=0, waiters=[], mode='', lastInput=0;
-let store={step:0,story:'house',done:{},houses:[],mute:false,look:{},built:{},skin:{},signs:[]};
+let store={step:0,story:'house',done:{},houses:[],mute:false,look:{},built:{},skin:{},signs:[],dirt:{},rust:{truck:1,exc:1}};
 try{store=Object.assign(store,JSON.parse(localStorage.getItem('stroyka')||'{}'))}catch(e){}
 // До версии 1.4 этапов было шесть: переводим сохраненный номер в новый порядок
 if(store.v!==2){const s=store.step|0;store.step=s<1?0:s<5?s+1:s+3;store.v=2}
@@ -165,14 +175,14 @@ const save=()=>{try{localStorage.setItem('stroyka',JSON.stringify(store))}catch(
 
 // Площадка в состоянии «выполнено n этапов»
 function setup(n){
-  const T0=tale(),st=store.story;PIT=T0.pit;PIECES=T0.pieces;PLAN=T0.plan;SHIFT=T0.shift;ROAD0=SHIFT-60;
+  const T0=tale(),st=store.story;PIT=T0.pit;PIECES=T0.pieces;PLAN=T0.plan;SHIFT=T0.shift;ROAD0=SHIFT-60;CELLS=T0.cells||47;EXT=(CELLS-47)*CELL;
   M={};ORDER.forEach(k=>M[k]={on:false,x:-300,tx:-300,dir:1,rot:0,honk:0});
   const past=k=>AT(k)>=0&&n>AT(k);
   S={step:n,menu:false,cars:[],want:-1,hit:false,gate:0,water:past('mixer')&&st==='bridge'?1:0,sand:st==='play'&&past('truck')?1:0,sq:0,cut:0,dug:Array(PIT.cols).fill(past('exc')?PIT.rows:0),heap:n===AT('truck')?1:0,load:0,cargo:'#7d5130',angle:0,fill:0,
     mix:0,pour:past('mixer')?1:0,pouring:false,drum:0,placed:past('crane')?PIECES.length:0,
     land:Array.from({length:22},(_,i)=>past('dozer')?0:i<9?46*Math.sin(Math.PI*(i+.5)/9):i<15?-30*Math.sin(Math.PI*(i-8.5)/6):40*Math.sin(Math.PI*(i-14.5)/7)),carry:0,
-    surf:Array(CELLS).fill(past('paver')||st==='play'?2:past('mill')||past('gravel')||st==='bridge'?1:st==='park'?3:0),road:Array.from({length:CELLS},()=>n===AT('roller')?rnd(.4,.55):0),spin:0,hop:0,
-    signs:past('mill')&&n<=AT('roller')?[...store.signs]:[],
+    surf:Array.from({length:CELLS},(_,i)=>past('paver')||st==='play'||st==='wash'?2:past('gravel')||st==='bridge'?1:st==='park'||st==='road'&&i>=30?3:past('mill')?1:0),light:'red',tr:null,muck:0,brush:0,road:Array.from({length:CELLS},()=>n===AT('roller')?rnd(.4,.55):0),spin:0,hop:0,
+    signs:st==='house'&&past('mill')&&n<=AT('roller')||st==='road'&&past('signs')?[...store.signs]:[],
     trash:[],bins:[],kind:null,picked:null,sel:null,up:0,miss:0,pressing:false,end:n>=PLAN.length,party:0,wall:WALLS[store.houses.length%WALLS.length],
     arm:{x:EXC_X+250,y:330,tx:EXC_X+250,ty:330,f:1,full:false,curl:-.15,dump:0},
     hook:{x:650,y:260,tx:650,ty:260,held:false,sw:0,vs:0,deploy:0}};
@@ -224,30 +234,36 @@ const ruVoices=()=>synth?synth.getVoices().filter(v=>/^ru/i.test(v.lang)).sort((
 const pickVoice=()=>{const all=ruVoices();voice=all.find(v=>v.voiceURI===store.voice)||all[0]||null};
 if(synth){pickVoice();synth.addEventListener?.('voiceschanged',pickVoice)}
 // Ударения: заглавная буква ударная. Новую фразу проверяет stroyka.unstressed() в консоли
-const STRESS=Object.fromEntries(`автокрАн автокрАна автомобИлей андрЮша андрЮши Арка асфАльт асфальтоуклАдчик бАза бАки бАлки бАлку банАновая бАнка барабАн барабАна бЕлая берИ бетОн бетономешАлка
-бетономешАлки бирюзОвая блестИт бОком бугрАх бугрЫ бУдем бУдет бУдка бУдку бульдОзер бульдОзера бумАга бумАги бумАгой бУнкер бУнкера бутЫлка валЕц вальцЫ ведИ велосипЕдах
-велосипЕде вЕщи висИт включИ включИть внизУ внутрИ водИтель водИтеля возИть ворОнка ворОнку въезжАть выберИ выглАживающая выдвигАется вЫдвинуть вЫдержал вЫдержит
-вЫключить вЫкопает вЫкопать вЫросла выставлЯет вЫсыпь газЕта гидроцилИндр гидроцилИндры гирлЯнда гирлЯнду гирлЯнды глАвный глАдить глАдкая глАдкий гОдом гОрка гОрку
-горЯчий готОв готОва готОво готОвы грибОк грузовикАм грузовЫх грУзом гудЕть гУсеницах гУсеницы дАже дАльше двИгателем двИгатель двИгают движЕние дЕлает дЕле дЕржат держИ
-дЕржит детАли дЕтская дЕтскую дОлго дОма дОму дорОга дорОги дорОгой дорОгу дорОжная другАя другОй егО Едет Едут Ездит Ездить емУ Ехать заберУт завестИ заводИ зАдний
-закОнчится залИть запрещенА запрещенО застывАет застЫл засЫпал засЫпан засыпАют звездА звуковОго землИ зЕмлю знАки золотАя зУбьями игрАют Или ищИ кабИна кабИной кабИны
-кАждой какАя какОй какУю камнЕй кАмни канИстра картОнная каткА каткОм каткУ катОк кАтятся качЕли кнОпку ковшОм когдА когО кожурА конвЕйер концЕ копАй копнУть корОбка
-корОна кОрпус кОрпусе кОрпусом кОрпусу крАну крАска крАску крАсная крАсно красотА крЕпится крЕпкие крЕпкий крЕпко крупнЕе крутИ крУтится крутИть крЫша крЫшу крюкОм кудА
-кУзов кУзове кУзову куличИ кУча кУчи кУчу лАпа лежИт лЕнта лЕнту лепИть лИшние лИшний лИшняя лоткУ лотОк малЫш машИн машИна машИнам машИну машИны местАх мЕсте мЕсто
-мехАник мешАет мигАлка минУтку мОжно мОлния мостА мостостроИтель мостУ мотОр моЯ мУсор мусоровОз мусоровОзы мУсором мЫшкой мЯгкий наберИ наверхУ нАдо нажимАй нажмИ назАд
-наклЕйка наклЕйки наклЕйкой наклЕйку напрАво настоЯщий насЫпь начАть негО нельзЯ немУ нЕчего нОвая нОвые нОвый нОвым нОмер нОмера нОмером нУжен нужнА нУжно нУжной нужнЫ
-обгОн обгонЯть оврАг оврАгу огОнь огрЫзок одИн онА онИ опОрами опОры опускАется орАнжевая орАнжевый остАлся остальнОе остальнЫм останАвливаться остановИться останОвка
-отвАл отвАлом отдАть открывАем отлИчная отлИчно отменИть пАльцем перЕдний перемешАй перерабАтывают перерабОтают перерабОтка перетащИ песОк песОчница песОчницы пешехОдам
-пешехОдов плАстик плАстика плАстиковая плАстиком платфОрма платфОрме плитА плОским площАдка площАдку повернИ повЕсим поворАчивать поворОт поворОтная поворОтной повЫше
-погрузИ погрУзит подАча поднимАет поднимАется поднимАй поднИмет поднЯть подцепИ подъезжАет пОзже покА пОлная пОлный полОжит полЯнка помещАется помОжет порабОтали
-посигнАлят послУшай постАвим постАвит постАвь пострОим пострОить потОм прАвильно прАздник привезтИ привЕт приЕдет приЕхал провАлится провЕрить провЕрка провЕрь продОлжим
-прОйдена прЯчется пускАем пустАя рабОта рабОтает разворАчиваться разворОт разглАдила разлОжено разноцвЕтная разровнЯет разровнЯй разровнЯть ракЕта ракЕту рАма рАме рАму
-рАно раскрАсить рассортирУй рассЫплет ребЯта резцАми ремонтИровать ремонтИруют рЕчка рЕчки рЕчку рОвная рОвный рОвным рОзовая рукоЯти рукоЯть рУсло рыхлИтель рЯдом сАмом
-самосвАл самосвАла самосвАлу свЕтлое своИх сдЕлает сдЕлана сдЕлают сейчАс сЕрый сжимАет сзАди сигнАл сигнАла сигнАлит сидИт сИний сИняя сирЕна скалА скОро слЕдом
-слЕдующая слОем слУшаются смотрИ сначАла снЕжная снОва соберИ сОбрано сОбраны собрАть спЕреди срЕжет срЕзал срЕзан срЕзать стАвится стАвить стАнут стАрый стеклА стеклО
-стеклОм стеклЯнная стЕну стЕны стоИт стоЯнка стоЯнке стоЯнки стоЯнку стоЯт стоЯть стрелА стрелЕ стрелУ стрОим строИтель стрОить стрОйка стрОйку сЫпать сЫплет сюдА такИм
-такОй телефОн тепЕрь тЕхника толкАй трЕщинах тУу убирАем убрАли убрАть увезтИ увОзит уезжАет ужЕ укатАет укатАй укАтывать уклАдчик уклАдывай упАсть урА фиолЕтовая фонарИ
-фонАрь фрезА фундАмент ходИть чЕрез четЫре чИсто чИстый чтОбы чужИм шлагбАумом щЕбень щЕбня экскавАтор экскавАтора экскавАтору Это Этот Эту Яма Ямах Яму Ямы`.split(/\s+/).map(w=>[w.toLowerCase(),w.search(/[А-Я]/)]));
+const STRESS=Object.fromEntries(`автокрАн автокрАна автомобИлей автомОйка автомОйку андрЮша андрЮши Арка асфАльт асфальтоуклАдчик бАза бАзе бАки бАлки бАлку банАновая бАнка барабАн барабАна безопАсно
+бЕлая берИ бетОн бетономешАлка бетономешАлки бирюзОвая блестИт бОком бОльше бугрАх бугрЫ бУдем бУдет бУдка бУдку бульдОзер бульдОзера бумАга бумАги бумАгой бУнкер бУнкера
+бутЫлка быстрЕе вАжная валЕц вальцЫ вариАнт вариАнты ведИ велосипЕдах велосипЕде вернУлась вЕщи висИт включИ включИть внизУ внутрИ водА водИ водИтель водИтеля водОй
+вОздух вОздухом возИть вообщЕ ворОнка ворОнку впередИ вторАя въезжАть вЫбежать выберИ выглАживающая выгружАем выдвигАется вЫдвинуть вЫдержал вЫдержит вЫключить вЫкопает
+вЫкопать вЫросла выставлЯет вЫсушить вЫсыпь газЕта гаражОм гидроцилИндр гидроцилИндры гирлЯнда гирлЯнду гирлЯнды глАвная глАвный глАдить глАдкая глАдкий гОдом гОлос
+голосА горИт гОрка гОрку горЯчий готОв готОва готОво готОвы грибОк грузовикАм грузовЫх грУзом грУнтом грязИ гудЕть гУсеницах гУсеницы дАже дАльше двИгателем двИгатель
+двИгают движЕние дЕлает дЕле дЕржат держИ дЕржит детАли дЕти дЕтская дЕтскую длИнная длИнную добАвить дОлго дОма дОму дорОга дорОге дорОги дорОгой дорОгу дорОжная
+дорОжные другАя другИе другОй егО Едет Едут Ездит Ездить емУ Если Ехать желЕзной заберУт завестИ заводИ зАдний закОнчится закрАсь залИть запрещенА запрещенО застывАет
+застЫл засЫпал засЫпан засыпАют звездА звуковОго звучИт зЕбре землИ зЕмлю знАки золотАя зУбьями игрАют Или испАчкались ищИ кабИна кабИной кабИны кАждая кАждой какАя какОй
+какУю камнЕй кАмни канИстра кАпли картОнная каткА каткОм каткУ катОк кАтятся качЕли кнОпку ковшОм когдА когО кожурА конвЕйер концЕ копАй копнУть корОбка корОна кОрпус
+кОрпусе кОрпусом кОрпусу крАну крАска крАску крАсная крАсно крАсный красотА крЕпится крЕпкие крЕпкий крЕпко крупнЕе крутИ крУтится крутИть крУтятся крЫша крЫшу крюкОм
+кудА кУзов кУзове кУзову куличИ кУча кУчи кУчу лАпа лежИт лЕнта лЕнту лепИть летИт лИшние лИшний лИшняя лоткУ лотОк лЮди малЫш машИн машИна машИнам машИне машИну машИны
+местАх мЕсте мЕсто метАлл мехАник мешАет мигАлка минУтку мОгут мОжно мОйка мОйки мОйку мОлния молодЕц мостА мостостроИтель мостУ мотОр моЯ мУсор мусоровОз мусоровОзы
+мУсором мЫшкой мЯгкий наберИ наверхУ нАдо нажимАй нажмИ назАд нАйден наклЕйка наклЕйки наклЕйкой наклЕйку намЫль напрАво настоЯщий настрОйка настрОйках насЫпь начАть негО
+нельзЯ немУ нЕчего нОвая нОвой нОвые нОвый нОвым нОмер нОмера нОмером нУжен нужнА нУжно нУжной нужнЫ обгОн обгонЯть обязАтельно оврАг оврАгу огОнь огрЫзок одИн онА онИ
+опАсно опОрами опОры опускАется орАнжевая орАнжевый остАвьте остАлось остАлся остальнОе остальнЫм останАвливается останАвливаться остановИться останОвка останОвки
+останОвку осторОжно отвАл отвАлом отдАть открывАем отлИчная отлИчно отменИть пАльцем пЕна пЕной пЕну пЕрвым пЕрвыми перЕдний перейтИ переключАется перемешАй
+перерабАтывают перерабОтают перерабОтка перетащИ перехОд переходИть перехОдят перешлИ песОк песОчница песОчницы пешехОдам пешехОдный пешехОдов плАстик плАстика
+плАстиковая плАстиком платфОрма платфОрме плитА плОским площАдка площАдку повернИ повЕсим поворАчивать поворОт поворОтная поворОтной повЫше погрузИ погрУзит подАча
+поднимАет поднимАется поднимАй поднИмет поднЯть подцепИ подъезжАет подъЕхала пОзже покА пОлная пОлный полОжит полЯнка помещАется помогИ помОем помОжет помЫть порабОтали
+порЯдке посигнАлят послУшай послУшайте постАвим постАвит постАвь пострОим пострОить пострОй потОм поЯвится прАвильно прАздник привезтИ привЕт приЕдет приЕхал провАлится
+провЕрена провЕрить провЕрка провЕрь продОлжим проЕхали прОйдена пропустИть прЯчется пускАем пустАя пЯтна рабОта рабОтает рабОты рабОчие разбИта разворАчиваться разворОт
+разглАдила раздЕле разлОжено разноцвЕтная разровнЯет разровнЯй разровнЯть ракЕта ракЕту рАма рАме рАму рАно раскрАсить рассортирУй расстАвим рассЫплет ребЯта ребЯтам
+резцАми ремОнт ремонтИровать ремонтИруют рЕчи рЕчка рЕчки рЕчку ржАвчина ржАвчину ржАвчины рОвная рОвный рОвным рОзовая рукоЯти рукоЯть рУсло рУсский рЫжие рыхлИтель
+рЯдом сАмая сАмом самосвАл самосвАла самосвАлу свЕтлое светофОр своИх сдЕлает сдЕлана сдЕлают сейчАс сЕрый сЕрым сжимАет сзАди сигнАл сигнАла сигнАлит сидИт сИний синтЕза
+сИняя сирЕна скалА скОро скОрость слЕдом слЕдующая слОем слУшаются смотрИ сначАла снЕжная снОва соберИ сОбрано сОбраны собрАть сорокА сотрИ спЕреди срЕжет срЕзал срЕзан
+срЕзать стАвится стАвить стАнут стАрая стАрый стеклА стеклО стеклОм стеклЯнная стенА стЕну стЕны стоИт стоЯнка стоЯнке стоЯнки стоЯнку стоЯт стоЯть стрелА стрелЕ стрелУ
+стрОим строИтель стрОить стрОйка стрОйку сЫпать сЫплет сюдА такИм такОй телефОн телефОна тепЕрь тЕхника толкАй трЕщинах тУу убирАем убрАли убрАть увезтИ увОзит ударЕний
+уезжАет ужЕ укатАет укатАй укАтывать уклАдчик уклАдывай упАсть урА устрОйстве уступИ фиолЕтовая фонарИ фонАрь фрезА фундАмент ходИть хотЯт чЕрез четЫре чИнят чИстая чИсто
+чИстый чтОбы чужИм шкОла шлагбАумом щЕбень щЕбня экскавАтор экскавАтора экскавАтору Эта Это Этом Этот Эту Яма Ямах Яму Ямы`.split(/\s+/).map(w=>[w.toLowerCase(),w.search(/[А-Я]/)]));
 // Голоса понимают разные знаки, поэтому нужный вариант выбирают на слух в настройке голоса
 const MARKS=[w=>w,(w,i)=>w.slice(0,i+1)+'\u0301'+w.slice(i+1),(w,i)=>w.slice(0,i+1)+"'"+w.slice(i+1),(w,i)=>w.slice(0,i)+'+'+w.slice(i)];
 const stressed=(text,kind=store.mark??1)=>text.replace(/[а-яё]+/gi,w=>{const i=STRESS[w.toLowerCase()];return i===undefined?w:MARKS[kind](w,i)});
@@ -333,7 +349,10 @@ function fullPhone(){
   if(!matchMedia('(pointer:coarse)').matches||document.fullscreenElement||!el.requestFullscreen)return;
   el.requestFullscreen({navigationUI:'hide'}).then(()=>screen.orientation?.lock?.('landscape')).catch(()=>{});
 }
-const shopButtons=cls=>[['to-garage','Собрать машину','build'],['to-shop','Раскрасить машины','paint']].map(([id,name,room])=>{const b=document.createElement('button');b.className='big alt '+cls;b.id=id;b.textContent=name;b.onclick=()=>openShop(room);return b});
+const shopButtons=cls=>[['to-garage','Собрать машину','build'],['to-shop','Раскрасить машины','paint'],['to-wash','Помыть машины','wash'],['to-rust','Убрать ржавчину','rust']].map(([id,name,room])=>{const b=document.createElement('button');b.className='big alt '+cls;b.id=id;b.textContent=name;b.onclick=()=>openRoom(room);return b});
+function openRoom(room){ // мойка откроется, когда ее построят
+  if(room==='wash'&&!washReady()){audio();oops();say('Сначала построй автомойку! Она появится на базе рядом с гаражом.');$('story-wash')?.classList.add('hint');return}
+  openShop(room)}
 const button=(id,label)=>new Promise(ok=>{
   const b=document.createElement('button');b.className='big';b.id=id;b.textContent=label;b.onclick=()=>{audio();fullPhone();ok()};
   const more=[];if(id==='go'){const o=document.createElement('button');o.className='big alt';o.id='other';o.textContent='Другая стройка';o.onclick=()=>{audio();menu()};more.push(o)}
@@ -344,8 +363,8 @@ const oops=()=>{tone(180,0,.15,'triangle',.2);tone(140,.15,.2,'triangle',.2)};
 // Вопрос про знак: ребенок выбирает из четырех
 function askSign(id){
   return new Promise(ok=>{
-    const twin={stop:'park',park:'stop',entry:'truck',truck:'entry'}[id]; // эти знаки по смыслу слишком близки
-    const list=shuffle([id,...shuffle(Object.keys(SIGNS).filter(s=>s!==id&&s!==twin)).slice(0,3)]);let miss=0;
+    const twin={stop:'park',park:'stop',entry:'truck',truck:'entry',give:'halt',halt:'give',zebra:'kids',kids:'zebra'}[id]; // эти знаки по смыслу слишком близки
+    const list=shuffle([id,...shuffle(signPool().filter(s=>s!==id&&s!==twin)).slice(0,3)]);let miss=0;
     dock.replaceChildren(...list.map(s=>{
       const b=document.createElement('button');b.className='card sign';b.id='sign-'+s;b.setAttribute('aria-label',SIGNS[s].name);
       const c=document.createElement('canvas');c.width=c.height=200;const old=g;g=c.getContext('2d');g.translate(100,100);sign(s,94);g=old;b.append(c);
@@ -358,9 +377,10 @@ function askSign(id){
 }
 async function placeSigns(){
   S.signs=[];mode='signs';
-  for(const id of shuffle(Object.keys(SIGNS)).slice(0,SIGN_X.length)){
+  const skip=Math.random()<.5?['main']:['give','halt'];          // главная дорога и «уступи» на одной дороге не стоят
+  for(const id of shuffle(signPool().filter(id=>!skip.includes(id))).slice(0,signX().length)){
     say(SIGNS[id].ask);await askSign(id);
-    S.signs.push(id);thud();dirt(SIGN_X[S.signs.length-1],GY-4,8,'#8d98a1',60);say('Правильно! Знак «'+SIGNS[id].name+'».');note('Знак на месте');await sleep(2.6);
+    S.signs.push(id);thud();dirt(signX()[S.signs.length-1],GY-4,8,'#8d98a1',60);say('Правильно! Знак «'+SIGNS[id].name+'».');note('Знак на месте');await sleep(2.6);
   }
   mode='';store.signs=S.signs;save();
 }
@@ -377,7 +397,7 @@ const WORK={
   },
   async exc(){
     await drive('exc',EXC_X);
-    say({house:'Копай яму для дома!',bridge:'Копай русло для речки!',play:'Копай яму для песочницы!'}[store.story]+' Веди ковш пальцем: набери землю и высыпь её в кучу.');note('Веди пальцем или мышкой: ковш едет следом');
+    say({house:'Копай яму для дома!',bridge:'Копай русло для речки!',play:'Копай яму для песочницы!',wash:'Копай яму под фундамент!'}[store.story]+' Веди ковш пальцем: набери землю и высыпь её в кучу.');note('Веди пальцем или мышкой: ковш едет следом');
     mode='dig';await until(()=>S.dug.every(d=>d===PIT.rows)&&!S.arm.full);mode='';
     S.arm.tx=EXC_X+250;S.arm.ty=330;
     win();say((store.story==='bridge'?'Русло готово!':'Яма готова!')+' Стрела, рукоять и ковш поработали отлично!');
@@ -414,24 +434,25 @@ const WORK={
     const st=store.story;
     await drive('crane',430);say('Кран выставляет опоры, чтобы не упасть.');note('Опоры на землю');
     await until(()=>S.hook.deploy>=1||!(S.hook.deploy+=.012));thud();
-    say({house:'Подцепи крюком стену',bridge:'Подцепи крюком балку',park:'Подцепи крюком будку',play:'Подцепи крюком грибок для песочницы'}[st]+' и поставь на светлое место!');note('Веди пальцем или мышкой: крюк едет следом');
+    say({house:'Подцепи крюком стену',bridge:'Подцепи крюком балку',park:'Подцепи крюком будку',play:'Подцепи крюком грибок для песочницы',road:'Подцепи крюком светофор',wash:'Подцепи крюком стену'}[st]+' и поставь на светлое место!');note('Веди пальцем или мышкой: крюк едет следом');
     mode='crane';await until(()=>S.placed===PIECES.length);mode='';
-    win();say({house:'Стены и крыша стоят! Вот это кран!',bridge:'Балки и арка на месте! Мост стоит крепко!',park:'Будка, фонари и знак стоят!',play:'Горка, качели и ракета на месте!'}[st]);await sleep(2);
+    win();say({house:'Стены и крыша стоят! Вот это кран!',bridge:'Балки и арка на месте! Мост стоит крепко!',park:'Будка, фонари и знак стоят!',play:'Горка, качели и ракета на месте!',road:'Светофор, фонари и остановка стоят!',wash:'Стена, щётки и крыша на месте!'}[st]);await sleep(2);
     S.hook.tx=600;S.hook.ty=200;await until(()=>S.hook.deploy<=0||(S.hook.deploy-=.012)<=0);S.hook.deploy=0;
     await drive('crane',-300);M.crane.on=false;if(st==='park')await parkCars();
   },
   async mill(){
-    await placeSigns();
-    say('Знаки стоят! Теперь можно ремонтировать дорогу.');note('Дорожная фреза едет');
-    Object.assign(M.mill,{x:-300,dir:-1});await drive('mill',820);
-    S.load=S.angle=0;S.cargo='#59636b';Object.assign(M.truck,{x:-450,dir:-1});note('Самосвал подъезжает под ленту');await drive('truck',520);
+    if(store.story==='house'){await placeSigns();say('Знаки стоят! Теперь можно ремонтировать дорогу.')}
+    const from=ROAD0+S.surf.filter(v=>!v).length*CELL-60;                                  // правый край старого асфальта
+    note('Дорожная фреза едет');
+    Object.assign(M.mill,{x:-300,dir:-1});await drive('mill',from);
+    S.load=S.angle=0;S.cargo='#59636b';Object.assign(M.truck,{x:-450,dir:-1});note('Самосвал подъезжает под ленту');await drive('truck',from-300);
     say('Держи кнопку! Барабан с зубьями срежет старый асфальт, а лента погрузит его в самосвал.');buttons(['cut','Срезать асфальт']);
     mode='mill';await until(()=>S.surf.every(v=>v>0));mode='';note('Самосвал увозит старый асфальт');
     win();say('Старый асфальт срезан! Его переработают и сделают новый.');await sleep(2.4);await leave('truck');await leave('mill');
   },
   async paver(){
-    Object.assign(M.paver,{x:-300,dir:-1});await drive('paver',770+SHIFT);
-    S.load=1;S.angle=S.hop=0;S.cargo='#30373d';Object.assign(M.truck,{x:-450,dir:-1});note('Самосвал везёт горячий асфальт');await drive('truck',475+SHIFT);
+    Object.assign(M.paver,{x:-300,dir:-1});await drive('paver',770+SHIFT+EXT);
+    S.load=1;S.angle=S.hop=0;S.cargo='#30373d';Object.assign(M.truck,{x:-450,dir:-1});note('Самосвал везёт горячий асфальт');await drive('truck',475+SHIFT+EXT);
     say('Сначала насыпь горячий асфальт в бункер. Держи кнопку!');buttons(['tip','Поднять кузов']);
     mode='tip';await until(()=>S.hop>=1);
     tone(880,0,.2,'triangle');say('Бункер полный! Теперь укладывай новый асфальт.');buttons(['pave','Класть асфальт']);
@@ -471,7 +492,7 @@ const WORK={
     S.kind=null;win();say('Чисто! Из бумаги, пластика и стекла сделают новые вещи.');await sleep(3);S.bins=[];
   },
   async gravel(){
-    S.load=1;S.angle=0;S.cargo='#8d979d';Object.assign(M.truck,{x:-450,dir:-1});await drive('truck',1350);
+    S.load=1;S.angle=0;S.cargo='#8d979d';Object.assign(M.truck,{x:-450,dir:-1});await drive('truck',ROAD0+CELLS*CELL-150);
     say('Держи кнопку! Самосвал едет и сыплет щебень ровным слоем.');buttons(['gravel','Сыпать щебень']);
     mode='gravel';await until(()=>S.surf.every(v=>v===1));mode='';S.load=0;
     win();say('Щебень лежит! На нём асфальт не провалится.');note('Самосвал уезжает');await until(()=>S.angle<=0);await sleep(1);await leave('truck');
@@ -481,7 +502,30 @@ const WORK={
     say('В кузове тяжёлые камни. Держи кнопку и веди самосвал через мост! Выдержит?');buttons(['go','Ехать по мосту']);
     mode='test';await until(()=>M.truck.x>=1420);mode='';
     win();say('Мост выдержал! Теперь по нему можно ездить всем.');note('Проверка пройдена');await sleep(2);await drive('truck',2300);M.truck.on=false;
+  },
+  async first(){
+    S.muck=1;S.brush=0;Object.assign(M.roller,{x:-300,dir:1});await drive('roller',1060);
+    say('Каток весь в грязи! Держи кнопку: щётки крутятся, пена летит!');buttons(['suds','Включить мойку']);
+    mode='suds';await until(()=>S.muck<=0);mode='';win();say('Каток чистый и блестит! Автомойка работает.');note('Мойка проверена');await sleep(2.4);await drive('roller',1900);M.roller.on=false;
+  },
+  async signs(){
+    Object.assign(M.truck,{x:-450,dir:1});S.load=0;await drive('truck',330);say('Самосвал привёз знаки. Расставим их вдоль дороги!');note('Выгружаем знаки');await sleep(2.6);await leave('truck');
+    await placeSigns();await crossGame();
   }};
+// Перекресток: ребенок включает машинам нужный свет
+async function crossGame(){
+  say('Дорога готова, светофор работает! Помоги машинам и ребятам на перекрёстке.');note('Открываем перекрёсток');await sleep(4);
+  for(const k of ['car','walk',...shuffle(['car','walk','car','walk'])]){
+    const need=k==='car'?'green':'red',a=AUTOS[Math.floor(rnd(0,AUTOS.length))];S.light=k==='car'?'red':'green';
+    S.tr=k==='car'?{k,x:430,tx:825,c:a[0],kind:Math.floor(rnd(0,3))}:{k,q:0,go:false};mode='cross';lastInput=time;
+    const ask=k==='car'?'Подъехала машина, ей надо ехать. Какой свет ей включить?':'Ребята хотят перейти дорогу. Какой свет включить машинам?';say(ask);
+    await new Promise(ok=>{dock.replaceChildren(...[['red','Красный','#e0281c'],['green','Зелёный','#1f9a45']].map(([id,name,c])=>{const b=document.createElement('button');b.className='big light';b.id='light-'+id;b.textContent=name;b.style.background=c;
+      b.onclick=()=>{audio();lastInput=time;if(id===need){dock.replaceChildren();ok();return}oops();say((k==='car'?'На красный машины стоят. ':'Если машинам зелёный, переходить опасно! ')+ask)};return b}))});
+    note('Светофор переключается');S.light='yellow';tone(660,0,.12,'triangle',.18);await sleep(.8);S.light=need;tone(880,0,.2,'triangle',.18);
+    if(k==='car'){S.tr.tx=2000;await until(()=>S.tr.x>1500)}else{S.tr.go=true;await until(()=>S.tr.q>=1.34)}
+  }
+  S.tr=null;mode='';win();say('Молодец! Все проехали и перешли дорогу безопасно.');note('Перекрёсток работает');await sleep(3);
+}
 // Стоянка открыта: каждой машине нужно место с ее номером
 async function parkCars(){
   const kinds=shuffle([0,1,2,0,1]),slots=shuffle([0,1,2,3,4]);S.cars=AUTOS.map(([c,name],i)=>({c,name,kind:kinds[i],slot:slots[i],x:-120,tx:-120,on:false}));
@@ -501,13 +545,13 @@ async function play(){
     await WORK[PLAN[S.step]]();await sleep(2);
     S.step++;store.step=S.step;save();
   }
-  finale();
+  soilCars();finale();
 }
 async function finale(){
   S.end=true;stand(10,store.story==='park'?838:880,[GY-6,GY+166]);
   if(store.story==='park'&&!S.cars.length)S.cars=AUTOS.map(([c],i)=>({c,kind:i%3,slot:i,x:SLOT(i),tx:SLOT(i),on:true}));
   S.arm={x:0,y:0,f:1};win();sleep(.5).then(win);
-  say(tale().done+' Нажимай на машины, они посигналят.');
+  say(tale().done+(washReady()&&store.story!=='wash'?' Машины испачкались, их можно помыть!':' Нажимай на машины, они посигналят.'));
   mode='end';
   await button('again','Новая стройка');newHouse();
 }
@@ -532,6 +576,7 @@ function storyIcon(id){
   g.translate(150,160);g.scale(z,z);g.translate(-(a+b)/2,-GY-(id==='bridge'?30:0));
   if(id==='bridge'){R(a,GY+40,b-a,26,4,'#5cb2d6',0);for(const x of [1007,1113])R(x-12,GY+30,24,34,1,'#aab1b5',2)}
   if(id==='play'){R(900,GY-4,214,18,3,'#e0bd78',2)}
+  if(id==='road')R(a,GY-8,b-a,18,0,'#3d464e',2);
   ps.forEach(p=>piece(p,p.x,p.b));if(id==='bridge')R(a,GY-7,b-a,16,0,'#3d464e',2);
   if(id==='park')AUTOS.slice(0,4).forEach(([q],i)=>at(1010+i*140,GY-4,()=>auto(q,0,i%3),0,1.25,1.25));
   g=old;S.end=keep;return c;
@@ -571,12 +616,12 @@ function openShop(room){
 }
 function setRoom(room){
   endStroke();shop.room=room;document.body.classList.toggle('build',room==='build');
-  $('room').textContent=room==='build'?'Раскрасить':'Собрать';
+  $('room').textContent=room==='paint'?'Собрать':'Раскрасить';shop.sparks=[];
   if(ac)engGain.gain.setTargetAtTime(0,ac.currentTime,.05);
-  if(room==='build')startBuild();else{countCells();showTab('c')}
+  if(room==='build')startBuild();else if(caring())startJob(true);else{countCells();showTab('c')}
 }
 function closeShop(){
-  endStroke();const {dock:nodes,text}=shop;held=shop.held;shop=null;ptr.down=false;document.body.classList.remove('shop','build');
+  endStroke();const {dock:nodes,text}=shop;held=shop.held;shop=null;for(const k in shots)delete shots[k];ptr.down=false;document.body.classList.remove('shop','build');
   if(ac)engGain.gain.setTargetAtTime(0,ac.currentTime,.05);
   dock.replaceChildren(...nodes);
   for(const b of dock.querySelectorAll('[id^=car-]'))b.querySelector('canvas').replaceWith(icon(b.id.slice(4)));
@@ -641,11 +686,13 @@ function endStroke(){
 }
 function turn(d){
   const n=ORDER.length;endStroke();shop.k=ORDER[(ORDER.indexOf(shop.k)+d+n)%n];shop.undo=[];if(shop.room==='build'){startBuild();return}
+  if(caring()){startJob();return}
   countCells();shopDock();$('say').textContent=CAR[shop.k].name;talk(CAR[shop.k].name);
 }
 function updateShop(dt){
   shop.honk=Math.max(0,shop.honk-dt);
   if(shop.room==='build'){updateBuild(dt);return}
+  if(caring()){updateJob(dt);return}
   if(!shop.stroke)return;
   lastInput=time;brush();if(Math.random()<.35)noise(.14,4200,.07);
 }
@@ -656,10 +703,12 @@ function drawShop(x0,x1,y0,y1){
   g.fillStyle='#7fb4d6';g.fillRect(x0,F-120,x1-x0,120);
   g.fillStyle='#5f7282';g.fillRect(x0,F,x1-x0,y1-F);g.fillStyle='#728798';g.fillRect(x0,F,x1-x0,14);
   for(const x of [345,745,1145]){L(x,y0,x,Math.min(60,y0+70),6,INK);const ly=Math.min(60,y0+70);P([[x-20,ly],[x+20,ly],[x+52,ly+36],[x-52,ly+36]],'#f3f6f8');g.beginPath();g.ellipse(x,ly+38,44,9,0,0,TAU);fin('#fff3a8',0)}
+  if(shop.room==='wash'){for(let x=Math.floor(x0/60)*60;x<x1;x+=60)L(x,y0,x,F-120,1.5,'rgba(255,255,255,.55)');for(let y=F-180;y>y0;y-=60)L(x0,y,x1,y,1.5,'rgba(255,255,255,.55)');for(const x of [250,1240])at(x,F,()=>machine(()=>washPiece({t:'wbrush',w:90,h:420,x})))}
   // полка с красками и инструменты
-  if(shop.room!=='build')for(const sx of [90,1210]){R(sx-10,330,240,14,3,'#9a6a40');PALETTE.slice(sx<500?0:5,sx<500?5:10).forEach((p,i)=>{const x=sx+i*45;R(x,288,34,42,4,'#e9eef2',3);g.fillStyle=p[0];g.fillRect(x+3,300,28,16);R(x-2,284,38,8,3,p[0],3)})}
+  if(shop.room==='paint'||shop.room==='rust')for(const sx of [90,1210]){R(sx-10,330,240,14,3,'#9a6a40');PALETTE.slice(sx<500?0:5,sx<500?5:10).forEach((p,i)=>{const x=sx+i*45;R(x,288,34,42,4,'#e9eef2',3);g.fillStyle=p[0];g.fillRect(x+3,300,28,16);R(x-2,284,38,8,3,p[0],3)})}
   R(SHOP.x-430,F-4,860,26,6,'#3f4d59');for(let x=SHOP.x-400;x<SHOP.x+400;x+=60)P([[x,F+2],[x+24,F+2],[x+12,F+16],[x-12,F+16]],'#ffd21f',0);
   if(shop.room==='build'){drawBuild();return}
+  if(caring()){drawJob();return}
   const z=zoom();
   g.save();g.translate(SHOP.x,SHOP.y-4);g.scale(z,z);shopCar();g.restore();
   if(shop.tab!=='c')return;
@@ -667,6 +716,125 @@ function drawShop(x0,x1,y0,y1){
   else if(time-lastInput>1.2){const q=calm?.5:time*.45%1;gun(lerp(480,1040,q)+70,470+Math.sin(q*14)*70+30)}
 }
 function gun(x,y){at(x,y,()=>{P([[-14,-6],[60,-16],[66,14],[34,18],[46,70],[20,74],[8,20],[-14,14]],'#5b6975');R(22,-54,34,38,6,shop.want);R(-24,-4,12,16,3,'#e9eef2',3)})}
+
+/* ---------- Мойка и ремонт: грязь и ржавчина лежат слоем поверх машины ---------- */
+const ROOMS={
+  wash:{chips:['Пена','Вода','Воздух'],gun:['#f4fbff','#5cb2d6','#dfe9ee'],
+    say:['Намыль машину пеной! Води пальцем по всей машине.','Теперь смой пену и грязь водой!','Осталось высушить капли тёплым воздухом!'],done:'Чистая, аж блестит!'},
+  rust:{chips:['Щётка','Грунт','Краска'],gun:['#8d979d','#aeb6ba','#ffc20e'],
+    say:['Тут ржавчина! Сотри рыжие пятна железной щёткой.','Металл чистый! Закрась пятна серым грунтом, чтобы ржавчина не вернулась.','Теперь краска! Закрась грунт.'],done:'Ржавчины больше нет, машина как новая!'}};
+const caring=()=>shop&&shop.room in ROOMS, needs=room=>ORDER.filter(k=>store[room==='wash'?'dirt':'rust'][k]);
+const washReady=()=>!!store.done.wash||store.story==='wash'&&S.end;
+const seeded=n=>()=>(n=n*16807%2147483647)/2147483647;            // одни и те же пятна при каждом запуске
+const layer=()=>newSkin(), onLayer=(c,fn,op='source-over')=>{const old=g;g=c.getContext('2d');g.setTransform(SKIN,0,0,SKIN,SHOP.ox*SKIN,SHOP.oy*SKIN);g.globalCompositeOperation=op;fn();g.globalCompositeOperation='source-over';g=old};
+const stamp=(c,img,op)=>onLayer(c,()=>g.drawImage(img,-SHOP.ox,-SHOP.oy,SHOP.w,SHOP.h),op);
+const carPose=(k,m)=>k==='exc'?drawExc(0,0,1,{x:215,y:-130},false,m):CARS[k](m,true);
+const shapes={}, muds={}, spots={}, rusts={};
+function shape(k){ // силуэт машины без тени и гирлянд
+  if(shapes[k])return shapes[k];
+  const c=layer();onLayer(c,()=>{only={has:()=>true};carPose(k,{x:0,dir:1,rot:0,honk:0});only=null});return shapes[k]=c}
+function mud(k){
+  if(muds[k])return muds[k];
+  const c=layer(),r=seeded(99+ORDER.indexOf(k)*7919);
+  onLayer(c,()=>{
+    const q=g.createLinearGradient(0,-110,0,0);q.addColorStop(0,'rgba(104,74,44,0)');q.addColorStop(1,'rgba(92,64,38,.85)');g.fillStyle=q;g.fillRect(-240,-110,520,112);
+    for(let i=0;i<46;i++){const x=-225+r()*490,y=-8-Math.pow(r(),1.6)*235,R0=7+r()*17;g.fillStyle=['rgba(96,66,38,.9)','rgba(116,82,50,.86)','rgba(78,54,32,.88)'][i%3];g.beginPath();
+      for(let j=0;j<7;j++){const a=r()*TAU,d=R0*.6*r(),s=R0*(.45+r()*.5);g.moveTo(x+Math.cos(a)*d+s,y+Math.sin(a)*d);g.arc(x+Math.cos(a)*d,y+Math.sin(a)*d,s,0,TAU)}
+      for(let j=0;j<6;j++){const a=r()*TAU,d=R0*(1.3+r()*1.2),s=1+r()*2.4;g.moveTo(x+Math.cos(a)*d+s,y+Math.sin(a)*d);g.arc(x+Math.cos(a)*d,y+Math.sin(a)*d,s,0,TAU)}
+      if(r()<.5)g.rect(x-2,y,3.5,R0+r()*26);g.fill()}});
+  stamp(c,shape(k),'destination-in');return muds[k]=c}
+function rustSpots(k){ // пять мест на кузове, не на колесах
+  if(spots[k])return spots[k];
+  const r=seeded(501+ORDER.indexOf(k)*104729),metal=layer();metalOnly=true;try{onLayer(metal,()=>{only={has:()=>true};carPose(k,{x:0,dir:1,rot:0,honk:0});only=null})}finally{metalOnly=false;only=null}
+  const d=metal.getContext('2d').getImageData(0,0,SHOP.w*SKIN,SHOP.h*SKIN),out=[];
+  const solidAt=(x,y)=>d.data[(Math.round((y+SHOP.oy)*SKIN)*d.width+Math.round((x+SHOP.ox)*SKIN))*4+3]>200;
+  for(let n=0;n<4000&&out.length<5;n++){const x=-210+r()*440,y=-85-r()*(n<2500?140:240);
+    if([[0,0],[16,0],[-16,0],[0,13],[0,-13]].every(([a,b])=>solidAt(x+a,y+b))&&out.every(p=>Math.hypot(p.x-x,p.y-y)>56))out.push({x,y,r:17+r()*8,seed:Math.floor(r()*1e6)+1,p:0})}
+  return spots[k]=out}
+function patch(p,cols,grow=1){const r=seeded(p.seed);for(const [c,s,a] of cols){g.fillStyle=c;g.beginPath();for(let j=0;j<9;j++){const t=j/9*TAU+r(),d=p.r*.62*s*r(),q=p.r*s*(.4+r()*.32)*grow;g.moveTo(p.x+Math.cos(t)*d+q,p.y+Math.sin(t)*d);g.arc(p.x+Math.cos(t)*d,p.y+Math.sin(t)*d,q,0,TAU)}const old=g.globalAlpha;g.globalAlpha=old*a;g.fill();g.globalAlpha=old}}
+const METAL=[['#8b969c',1.25,1],['#c9d1d5',.95,1],['#eef2f4',.5,.9]], PRIMER=[['#8f989c',1.28,1],['#a5adb0',1,1]];
+function rot(p){ // рыхлое пятно ржавчины с потеками
+  const r=seeded(p.seed),old=g.globalAlpha,dot=(d,q,c,a)=>{const t=r()*TAU,l=p.r*d*Math.sqrt(r());g.globalAlpha=old*a;g.fillStyle=c;g.beginPath();g.ellipse(p.x+Math.cos(t)*l*1.25,p.y+Math.sin(t)*l*.85,q*(.7+r()*.7),q*(.5+r()*.6),t,0,TAU);g.fill()};
+  for(let i=0;i<16;i++)dot(1.15,p.r*.34,'#c9793f',.28);
+  for(let i=0;i<3;i++){const x=p.x+(r()-.5)*p.r*1.3,l=p.r*(.9+r()*.8),q=g.createLinearGradient(0,p.y,0,p.y+l);q.addColorStop(0,'rgba(150,66,22,.75)');q.addColorStop(1,'rgba(150,66,22,0)');g.globalAlpha=old;g.fillStyle=q;g.fillRect(x-1.6,p.y,2.4+r()*2,l)}
+  for(let i=0;i<22;i++)dot(.85,p.r*.26,['#8c3f17','#a84d1b','#6e2f12','#bd6226'][i%4],.8);
+  for(let i=0;i<14;i++)dot(.6,p.r*.11,i%2?'#3f1a0b':'#d98a45',.9);
+  for(let i=0;i<12;i++)dot(1.5,1.3,'#7a3614',.8);
+  g.globalAlpha=old}
+function rustLayer(k,stage=0){
+  const c=layer();onLayer(c,()=>{for(const p of rustSpots(k)){const q=clamp(p.p,0,1);
+    if(stage===0){if(q>0)patch(p,METAL);g.globalAlpha=1-q;rot(p)}
+    else if(stage===1){patch(p,METAL);g.globalAlpha=q;patch(p,PRIMER)}
+    else{g.globalAlpha=1-q;patch(p,PRIMER)}
+    g.globalAlpha=1}});
+  stamp(c,shape(k),'destination-in');return c}
+function drawStains(k){ // грязь и ржавчина на машине, которая стоит на базе
+  const put=c=>g.drawImage(c,-SHOP.ox,-SHOP.oy,SHOP.w,SHOP.h);
+  if(store.rust[k]){if(!rusts[k]){rustSpots(k).forEach(p=>p.p=0);rusts[k]=rustLayer(k)}put(rusts[k])}
+  if(store.dirt[k])put(mud(k))}
+// После стройки машины грязные, а на одной появляется ржавчина
+function soilCars(){
+  const used=[...new Set(PLAN.filter(w=>w!=='first').map(carOf))];if(PLAN.includes('first'))delete store.dirt.roller;for(const k of used)store.dirt[k]=1;
+  const k=shuffle(used.filter(k=>!store.rust[k]))[0];if(k)store.rust[k]=1;save()}
+
+function startJob(first){
+  const room=shop.room,list=needs(room);if(first&&list.length&&!list.includes(shop.k))shop.k=list[0];
+  const k=shop.k,need=list.includes(k);held={};ptr.down=false;rustSpots(k).forEach(p=>p.p=0);
+  shop.job={stage:need||room==='wash'?0:3,last:null,shine:0,cells:[],total:0};
+  if(room==='wash'){const j=shop.job;j.mud=layer();if(need)stamp(j.mud,mud(k));j.foam=layer();j.drops=layer()}
+  else shop.job.rust=rustLayer(k,need?0:2),need||onLayer(shop.job.rust,()=>g.clearRect(-SHOP.ox,-SHOP.oy,SHOP.w,SHOP.h));
+  if(shop.job.stage===3){say(CAR[k].name+': ржавчины нет, всё в порядке!');jobDock();return}
+  jobCells();say((room==='wash'&&!need?'Эта машина чистая, но помыть её можно ещё раз. ':'')+ROOMS[room].say[0]);jobDock()}
+function jobCells(){countCells();shop.job.cells=shop.cells;shop.job.total=shop.total}
+function jobDock(){
+  const R0=ROOMS[shop.room],j=shop.job,box=document.createElement('div');box.className='opts parts';
+  box.append(...R0.chips.map((t,i)=>{const e=document.createElement('button');e.className='wide'+(i<j.stage?' on':'');e.id='stage-'+i;e.textContent=(i+1)+'. '+t;e.setAttribute('aria-pressed',i===j.stage);e.onclick=()=>{audio();if(j.stage<3)talk(R0.say[j.stage])};return e}));
+  dock.replaceChildren(box);if(j.stage<3)return;
+  const more=needs(shop.room).filter(k=>k!==shop.k),b=document.createElement('button');b.className='big';b.id='job-next';
+  b.textContent=more.length?'Следующая машина':'Все машины готовы!';b.onclick=()=>{audio();if(more.length){shop.k=more[0];startJob()}else closeShop()};dock.append(b)}
+function nextStage(){
+  const j=shop.job,k=shop.k,room=shop.room;j.stage++;j.last=null;win();
+  if(j.stage<3){
+    if(room==='wash'){jobCells();
+      if(j.stage===2)onLayer(j.drops,()=>{const r=seeded(31);for(let i=0;i<420;i++){const x=-230+r()*500,y=-r()*330,q=1.5+r()*3;g.beginPath();g.ellipse(x,y,q,q*1.35,0,0,TAU);g.fillStyle='rgba(190,228,246,.75)';g.fill();g.beginPath();g.arc(x-q*.3,y-q*.4,q*.35,0,TAU);g.fillStyle='#fff';g.fill()}}),stamp(j.drops,shape(k),'destination-in')}
+    else rustSpots(k).forEach(p=>p.p=0);
+    say(ROOMS[room].say[j.stage]);
+  }else{
+    if(room==='wash')delete store.dirt[k];else{delete store.rust[k];delete rusts[k]}
+    save();j.shine=3;say(CAR[k].name+'. '+ROOMS[room].done+(needs(room).length?'':' Все машины в порядке!'));
+  }
+  jobDock()}
+function updateJob(dt){
+  const j=shop.job;j.shine=Math.max(0,j.shine-dt);
+  for(const p of shop.sparks){p.life-=dt;p.vy+=600*dt;p.x+=p.vx*dt;p.y+=p.vy*dt}shop.sparks=shop.sparks.filter(p=>p.life>0);
+  if(!ptr.down||j.stage>2){j.last=null;return}
+  lastInput=time;const z=zoom(),x=(ptr.x-SHOP.x)/z,y=(ptr.y-SHOP.y+4)/z,p=j.last||[x,y],r=46/z,k=shop.k;j.last=[x,y];
+  const stroke=()=>{g.lineCap='round';g.lineWidth=r*2;g.strokeStyle='#000';g.beginPath();g.moveTo(p[0],p[1]);g.lineTo(x+.01,y);g.stroke()};
+  if(shop.room==='rust'){
+    let hit=false;for(const s of rustSpots(k))if(s.p<1&&Math.hypot(s.x-x,s.y-y)<s.r+24/z){s.p=Math.min(1,s.p+dt*1.15);hit=true;if(s.p>=1)tone(784,0,.1,'triangle',.15)}
+    if(!hit)return;j.rust=rustLayer(k,j.stage);
+    if(Math.random()<.4)noise(.12,j.stage?4200:2600,.1);if(!j.stage)for(let i=0;i<2;i++)shop.sparks.push({x:ptr.x,y:ptr.y,vx:rnd(-160,160),vy:rnd(-160,40),life:rnd(.2,.45)});
+    if(rustSpots(k).every(s=>s.p>=1))nextStage();return}
+  if(j.stage===0){onLayer(j.foam,()=>{const n=Math.max(2,Math.ceil(Math.hypot(x-p[0],y-p[1])/14));
+      for(let i=0;i<n*7;i++){const t=Math.random(),a=rnd(0,TAU),d=r*Math.sqrt(Math.random()),q=rnd(3,11);g.beginPath();g.arc(lerp(p[0],x,t)+Math.cos(a)*d,lerp(p[1],y,t)+Math.sin(a)*d,q,0,TAU);g.fillStyle='rgba(250,253,255,.86)';g.fill();g.lineWidth=.8;g.strokeStyle='rgba(120,170,200,.45)';g.stroke()}});
+    stamp(j.foam,shape(k),'destination-in')}
+  else if(j.stage===1){onLayer(j.foam,stroke,'destination-out');onLayer(j.mud,stroke,'destination-out');for(let i=0;i<2;i++)shop.sparks.push({x:ptr.x+rnd(-20,20),y:ptr.y,vx:rnd(-180,180),vy:rnd(-120,60),life:rnd(.25,.5),c:'#9fd6ee'})}
+  else onLayer(j.drops,stroke,'destination-out');
+  if(Math.random()<.3)noise(.18,[1800,3200,900][j.stage],.08);
+  const vx=x-p[0],vy=y-p[1],len=vx*vx+vy*vy||1;
+  j.cells=j.cells.filter(q=>{const u=clamp(((q[0]-p[0])*vx+(q[1]-p[1])*vy)/len,0,1);return Math.hypot(q[0]-p[0]-u*vx,q[1]-p[1]-u*vy)>r});
+  if(j.cells.length<j.total*.06){if(j.stage===1)for(const c of [j.foam,j.mud])onLayer(c,()=>g.clearRect(-SHOP.ox,-SHOP.oy,SHOP.w,SHOP.h));nextStage()}}
+function drawJob(){
+  const j=shop.job,z=zoom(),k=shop.k,put=c=>g.drawImage(c,-SHOP.ox,-SHOP.oy,SHOP.w,SHOP.h);
+  g.save();g.translate(SHOP.x,SHOP.y-4);g.scale(z,z);shopCar();
+  if(shop.room==='wash'){put(j.mud);put(j.foam);if(j.stage===2)put(j.drops)}else if(j.stage<3)put(j.rust);
+  if(shop.room==='rust'&&j.stage<3)for(const p of rustSpots(k))if(p.p<1){g.beginPath();g.arc(p.x,p.y,p.r+11+(calm?0:Math.sin(time*5)*2),0,TAU);g.lineWidth=2.6;g.strokeStyle='rgba(255,255,255,.9)';g.setLineDash([7,6]);g.stroke();g.setLineDash([])}
+  if(j.shine>0){const r=seeded(7);for(let i=0;i<9;i++){const x=-170+r()*360,y=-30-r()*190,s=Math.max(0,Math.sin(time*4+i*1.7))*13;g.beginPath();for(let q=0;q<8;q++){const a=q*Math.PI/4,d=q%2?s*.28:s;g.lineTo(x+Math.cos(a)*d,y+Math.sin(a)*d)}g.closePath();g.fillStyle='#fff';g.fill()}}
+  g.restore();
+  for(const p of shop.sparks)O(p.x,p.y,4,p.c||(p.life>.2?'#fff3a8':'#ff9f1c'));
+  if(j.stage>2)return;shop.want=shop.room==='rust'&&j.stage===2?look(k).c:ROOMS[shop.room].gun[j.stage];
+  if(ptr.down)gun(ptr.x+50,ptr.y+20);
+  else if(time-lastInput>1.2){const q=calm?.5:time*.45%1,s=shop.room==='rust'?rustSpots(k).find(p=>p.p<1):null;s?gun(SHOP.x+s.x*z+50+Math.sin(time*5)*12,SHOP.y-4+s.y*z+20):gun(lerp(480,1040,q)+50,470+Math.sin(q*14)*70+20)}}
 
 /* ---------- Сборка: машина из деталей, запуск и проверка ---------- */
 // [деталь, название, что должно стоять до нее, подсказка]
@@ -847,15 +1015,15 @@ function updateDozer(dt){
 }
 function updateMill(dt){
   if(!isHeld('cut'))return false;
-  const m=M.mill,t=M.truck,old=m.x;m.x=m.tx=Math.max(-110,m.x-105*dt);t.x=t.tx=m.x-300;m.rot+=old-m.x;t.rot+=old-m.x;S.spin+=dt*9;
-  S.surf=S.surf.map((v,i)=>ROAD0+(i+.5)*CELL>m.x+45?1:v);S.load=S.surf.filter(Boolean).length/CELLS;
+  const m=M.mill,t=M.truck,old=m.x;m.x=m.tx=Math.max(-110,m.x-(EXT?150:105)*dt);t.x=t.tx=m.x-300;m.rot+=old-m.x;t.rot+=old-m.x;S.spin+=dt*9;
+  S.surf=S.surf.map((v,i)=>!v&&ROAD0+(i+.5)*CELL>m.x+45?1:v);S.load=S.surf.filter(v=>v===1).length/S.surf.filter(v=>v<3).length;
   dirt(m.x-244,GY-228,1,'#59636b',5,GY-165);if(Math.random()<.5)dirt(m.x+48,GY-4,1,'#8d98a1',90);if(Math.random()<.3)noise(.2,1500,.12);
   return true;
 }
 function updateGravel(dt){
   if(!isHeld('gravel'))return false;
   const m=M.truck,old=m.x;S.angle=Math.min(.55,S.angle+dt*.5);if(S.angle<.3)return true;
-  m.x=m.tx=Math.max(370,m.x-125*dt);m.rot+=old-m.x;S.surf=S.surf.map((v,i)=>v===1||ROAD0+(i+.5)*CELL>m.x+150?1:v);
+  m.x=m.tx=Math.max(ROAD0-190,m.x-(EXT?190:125)*dt);m.rot+=old-m.x;S.surf=S.surf.map((v,i)=>v===1||ROAD0+(i+.5)*CELL>m.x+150?1:v);
   S.load=Math.max(.08,1-S.surf.filter(v=>v===1).length/CELLS);dirt(m.x+165,GY-45,3,'#8d979d',20,GY-2);if(Math.random()<.3)noise(.2,1300,.13);return true;
 }
 function updateTest(dt){
@@ -871,7 +1039,7 @@ function updatePave(dt){
     return true;
   }
   if(!isHeld('pave'))return false;
-  const old=m.x;m.x=m.tx=Math.max(-170+SHIFT,m.x-105*dt);t.x=t.tx=m.x-295;m.rot+=old-m.x;t.rot+=old-m.x;
+  const old=m.x;m.x=m.tx=Math.max(-170+SHIFT,m.x-(EXT?170:105)*dt);t.x=t.tx=m.x-295;m.rot+=old-m.x;t.rot+=old-m.x;
   S.surf=S.surf.map((v,i)=>{if(v>1||ROAD0+(i+.5)*CELL<m.x+112)return v;S.road[i]=rnd(.4,.55);return 2});
   const done=S.surf.filter(v=>v>1).length/CELLS;S.load=Math.max(0,.5-done*.8);S.hop=done<.62?1:Math.max(.08,1-(done-.62)*2.4);
   if(Math.random()<.15)noise(.25,500,.08);
@@ -940,6 +1108,8 @@ function update(dt){
   if(mode==='tip'||mode==='pave')busy=updatePave(dt)||busy;
   if(mode==='gravel')busy=updateGravel(dt)||busy;
   if(mode==='test')busy=updateTest(dt)||busy;
+  if(S.tr)busy=updateCross(dt)||busy;
+  if(mode==='suds'&&isHeld('suds')){S.muck-=dt/5;S.brush+=dt*9;busy=true;if(Math.random()<.3)noise(.25,2200,.1);if(Math.random()<.5)dirt(1060,GY-20,1,'#8b6a45',40,GY-2)}
   if(S.cars.length&&!S.end)busy=updateAutos(dt)||busy;
   if(S.bins.length)busy=updateBins(dt)||busy;
   if(S.end&&!calm&&Math.random()<dt*22&&S.party<9){S.party+=dt;
@@ -991,13 +1161,13 @@ function updateHook(dt){
   if(!h.held&&near(PALLET_X,GY,34)){h.held=true;tone(500,0,.08,'square',.08);tone(760,.08,.1,'square',.08)}
   else if(h.held&&near(p.x,p.b,40)){h.held=false;h.sw=h.vs=0;S.placed++;thud();dirt(p.x,p.b,10,'#d9d2c5',60);tone(784,.1,.25,'triangle',.2);
     h.ty=h.y-60;h.tx=h.x;
-    const next={house:{3:'Теперь крыша! Поднимай повыше.'},bridge:{3:'Теперь арка! Она держит мост.'},park:{1:'Теперь фонарь!',3:'И знак стоянки!'},play:{1:'Теперь горка!',2:'А теперь качели!',3:'И ракета!'}}[store.story][S.placed];if(next)say(next)}
+    const next={house:{3:'Теперь крыша! Поднимай повыше.'},bridge:{3:'Теперь арка! Она держит мост.'},park:{1:'Теперь фонарь!',3:'И знак стоянки!'},play:{1:'Теперь горка!',2:'А теперь качели!',3:'И ракета!'},road:{1:'Теперь фонарь!',2:'А теперь остановка!',3:'И ещё один фонарь!'},wash:{1:'Теперь щётка!',2:'И вторая щётка!',3:'Теперь крыша! Поднимай повыше.',4:'И бак с водой!'}}[store.story][S.placed];if(next)say(next)}
   return Math.abs(dx)+Math.abs(dy)>1;
 }
 function updateRoller(dt){
-  const m=M.roller,v=steer(m),old=m.x;m.x=m.tx=clamp(m.x+v*230*dt,15+SHIFT,800+SHIFT);m.rot+=m.x-old;
+  const m=M.roller,v=steer(m),old=m.x;m.x=m.tx=clamp(m.x+v*(EXT?400:230)*dt,15+SHIFT,800+SHIFT+EXT);m.rot+=m.x-old;
   if(v)S.road=S.road.map((h,i)=>{
-    const x=ROAD0+(i+.5)*CELL;return [-78,78].some(d=>Math.abs(m.x+d-x)<24)?Math.max(0,h-dt*1.1):h});
+    const x=ROAD0+(i+.5)*CELL;return [-78,78].some(d=>Math.abs(m.x+d-x)<24)?Math.max(0,h-dt*(EXT?2.2:1.1)):h});
   return m.x!==old;
 }
 /* ---------- Краска ---------- */
@@ -1068,10 +1238,13 @@ const vol=(c,y0,y1)=>{const q=g.createLinearGradient(0,y0,0,y1),W='#ffffff',K='#
   return on?new Paint(c.img,c.fill,[...c.over,q]):new Paint(null,q)};
 const DARK='#363f47', T=2.4;       // T: толщина контура у машин
 const pp=(a,f,s=T)=>P(a,f,s), rr=(x,y,w,h,r,f,s=T)=>R(x,y,w,h,r,f,s);
+let metalOnly=false;                // стекла и водитель вырезаны: так ищем место для ржавчины
 const glass=a=>{ // темное стекло: отражение неба сверху, резиновый уплотнитель
   const xs=a.map(p=>p[0]),x0=Math.min(...xs),x1=Math.max(...xs),[y0,y1]=span(a),q=g.createLinearGradient(x0,y0,x0+(x1-x0)*.3,y1);
   q.addColorStop(0,'#b7cdd8');q.addColorStop(.28,'#7d97a4');q.addColorStop(.55,'#40545f');q.addColorStop(1,'#1d2a32');
-  g.beginPath();a.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.closePath();g.fillStyle=q;g.fill();
+  g.beginPath();a.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.closePath();
+  if(metalOnly){g.globalCompositeOperation='destination-out';g.fill();g.globalCompositeOperation='source-over';return}
+  g.fillStyle=q;g.fill();
   g.save();g.clip();const w=x1-x0;g.fillStyle='rgba(255,255,255,.17)';g.beginPath();g.moveTo(x0+w*.5,y0);g.lineTo(x0+w*.86,y0);g.lineTo(x0+w*.36,y1);g.lineTo(x0,y1);g.fill();
   g.fillStyle='rgba(255,255,255,.1)';g.beginPath();g.moveTo(x0+w*.95,y0);g.lineTo(x0+w*1.05,y0);g.lineTo(x0+w*.55,y1);g.lineTo(x0+w*.45,y1);g.fill();g.restore();
   g.lineWidth=2.6;g.strokeStyle='#12171b';g.lineJoin='round';g.stroke();g.lineWidth=.7;g.strokeStyle='rgba(255,255,255,.22)';g.stroke()};
@@ -1092,6 +1265,7 @@ function wheel(x,r,rot){at(x,-r,()=>{
   ring(r*.15,'#c5caca','#50585c');g.beginPath();g.arc(0,0,r*.09,0,TAU);g.lineWidth=.8;g.strokeStyle='#30373b';g.stroke();
   g.beginPath();g.arc(0,0,r*.61,0,TAU);const m=g.createLinearGradient(0,-r*.6,0,r*.6);m.addColorStop(0,'rgba(120,95,65,.05)');m.addColorStop(1,'rgba(110,82,52,.42)');g.fillStyle=m;g.fill()})}   // грязь внизу
 function driver(x,y,open){ // водитель за стеклом темнее, на открытой площадке виден целиком
+  if(metalOnly)return;
   const old=g.globalAlpha;if(!open)g.globalAlpha=old*.86;
   g.fillStyle='#171c20';g.beginPath();g.roundRect(x-17,y+1,6,27,3);g.roundRect(x-17,y+25,26,6,3);g.fill();
   g.beginPath();g.moveTo(x-11,y+29);g.lineTo(x-10,y+14);g.quadraticCurveTo(x-8,y+8,x-1,y+8);g.quadraticCurveTo(x+6,y+8,x+7,y+15);g.lineTo(x+8,y+29);g.closePath();
@@ -1158,8 +1332,28 @@ const SIGNS={
   uturn:{name:'Разворот запрещён',ask:'Здесь нельзя разворачиваться! Какой знак поставим?'},
   right:{name:'Поворот направо запрещён',ask:'Направо поворачивать нельзя! Какой знак поставим?'},
   over:{name:'Обгон запрещён',ask:'Обгонять здесь нельзя! Какой знак поставим?'}};
-const SIGN_X=[90,370,650];
-function sign(id,r){g.save();g.scale(r/100,r/100);
+Object.assign(SIGNS,{
+  main:{road:1,name:'Главная дорога',ask:'Эта дорога самая важная, по ней едут первыми! Какой знак поставим?'},
+  give:{road:1,name:'Уступи дорогу',ask:'Здесь надо пропустить другие машины! Какой знак поставим?'},
+  halt:{road:1,name:'Движение без остановки запрещено',ask:'Тут каждая машина обязательно останавливается! Какой знак поставим?'},
+  zebra:{road:1,name:'Пешеходный переход',ask:'Здесь люди переходят дорогу по зебре! Какой знак поставим?'},
+  kids:{road:1,name:'Осторожно, дети',ask:'Рядом школа, на дорогу могут выбежать ребята! Какой знак поставим?'},
+  works:{road:1,name:'Дорожные работы',ask:'Впереди рабочие чинят дорогу! Какой знак поставим?'},
+  s40:{road:1,name:'Скорость не больше сорока',ask:'Ехать быстрее сорока нельзя! Какой знак поставим?'},
+  light:{road:1,name:'Впереди светофор',ask:'Скоро перекрёсток, и там горит красный, жёлтый или зелёный! Какой знак поставим?'}});
+const signPool=()=>Object.keys(SIGNS).filter(id=>!!SIGNS[id].road===(store.story==='road'));
+const SIGN_X=[90,370,650], signX=()=>tale().signX||SIGN_X;
+function roadSign(id){ // знаки другой формы: ромб, треугольник, восьмиугольник, квадрат
+  const K='#111',RED='#e30613',tri=(f=1)=>{P([[0,-96*f],[98,74*f],[-98,74*f]],RED,3);P([[0,-62*f],[69,57*f],[-69,57*f]],'#fff',0)};
+  const man=(x,y,z,c=K)=>at(x,y,()=>{O(0,-34,9,c);L(0,-20,0,4,13,c);L(0,4,-13,32,8,c);L(0,4,14,31,8,c);L(0,-18,-15,2,6,c);L(0,-18,16,-2,6,c)},0,z,z);
+  if(id==='main'){P([[0,-100],[100,0],[0,100],[-100,0]],'#fff',3);P([[0,-70],[70,0],[0,70],[-70,0]],'#ffc400',2)}
+  else if(id==='give')tri(-1);
+  else if(id==='halt'){const o=q=>Array.from({length:8},(_,i)=>{const a=(i+.5)*Math.PI/4;return [Math.cos(a)*q,Math.sin(a)*q]});P(o(104),'#fff',3);P(o(95),RED,0);g.fillStyle='#fff';g.font='800 62px Rubik,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('STOP',0,4,160)}
+  else if(id==='zebra'){R(-92,-92,184,184,10,'#0f6be0',3);P([[0,-72],[74,66],[-74,66]],'#fff',0);man(2,12,1.15);for(let i=0;i<5;i++){g.fillStyle=K;g.fillRect(-50+i*22,52,12,9)}}
+  else if(id==='s40'){O(0,0,98,'#fff',3);O(0,0,94,RED);O(0,0,74,'#fff');g.fillStyle=K;g.font='800 88px Rubik,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('40',0,6)}
+  else{tri();if(id==='kids'){man(-17,20,.95);man(24,26,.78)}else if(id==='works'){man(-8,20,.95);P([[14,52],[34,26],[56,52]],K,0);L(4,8,34,34,5,K)}
+    else{g.fillStyle=K;g.beginPath();g.roundRect(-16,-26,32,78,7);g.fill();O(0,-11,10,RED);O(0,13,10,'#ffc400');O(0,37,10,'#1f9a45')}}}
+function sign(id,r){g.save();g.scale(r/100,r/100);if(SIGNS[id]?.road){roadSign(id);g.restore();return}
   const RED='#e30613',K='#111',blue=id==='stop'||id==='park';
   const slash=a=>{g.save();g.rotate(a*Math.PI/4);g.fillStyle='#fff';g.fillRect(-82,-13,164,26);g.fillStyle=RED;g.fillRect(-88,-8,176,16);g.restore()};
   O(0,0,102,'#fff',3);O(0,0,96,RED);
@@ -1556,7 +1750,7 @@ function tree(x,s){at(x,GY,()=>{R(-9,-70,18,72,4,'#8a5a3a',0);O(0,-110,50,'#4fa6
 /* ---------- Мост, стоянка, детская площадка ---------- */
 const bar=(x1,y1,x2,y2,w,c)=>{L(x1,y1,x2,y2,w+2.4,EDGE);L(x1,y1,x2,y2,w,c)};
 function newPiece(p){
-  const w=p.w,h=p.h,t=p.t;
+  const w=p.w,h=p.h,t=p.t;if(washPiece(p))return;
   if(t==='deck'){rr(-w/2,-h,w,h,1,'#8d979d');rr(-w/2,-h,w,6,1,'#c3cacd');rr(-w/2,-6,w,6,1,'#aab3b8');for(let x=-w/2+14;x<w/2;x+=20)L(x,-h+7,x,-7,1.6,'#4b555c')}
   else if(t==='archL'||t==='archR'){at(0,0,()=>{
     const y=x=>-14-(h-18)*Math.sin((x+80)/160*Math.PI/2);
@@ -1604,6 +1798,33 @@ function updateAutos(dt){let go=false;for(const c of S.cars)if(c.on&&c.x!==c.tx)
 const slotAt=(x,y)=>y>GY-150&&y<GY+60?[0,1,2,3,4].find(i=>Math.abs(SLOT(i)-x)<50):undefined;
 function pickSlot(i){lastInput=time;if(i===S.want){S.hit=true;return}S.miss++;oops();say('Это место номер '+NUMS[i]+'. А нужно место номер '+NUMS[S.want]+'!')}
 
+function washPiece(p){ // детали автомойки
+  const w=p.w,h=p.h,t=p.t;
+  if(t==='wback'){rr(-w/2,-h,w,h,2,'#dbe7ee');for(let y=-h+26;y<0;y+=26)L(-w/2+12,y,w/2-12,y,1,'rgba(40,80,110,.28)');for(let x=-w/2+38;x<w/2-10;x+=30)L(x,-h+4,x,-2,1,'rgba(40,80,110,.28)');
+    rr(-w/2+12,-92,w-24,12,0,'#2467c9',.8);for(const s of [-1,1])rr(s*(w/2-8)-8,-h,16,h,2,'#4a5b68');bar(-w/2+22,-h+26,w/2-22,-h+26,5,'#8d979d');for(let x=-w/2+50;x<w/2-30;x+=36)pp([[x-5,-h+28],[x+5,-h+28],[x+2,-h+37],[x-2,-h+37]],'#2b3238',1)}
+  else if(t==='wbrush'){const a=(S.brush||0)+p.x;rr(-4,-h,8,h,1,'#8d979d');for(let y=-h+14,i=0;y<-6;y+=9,i++){const q=.82+.18*Math.sin(a*3+i*1.3);g.fillStyle=i%2?'#2467c9':'#d6331f';g.beginPath();g.ellipse(0,y,w/2*q,7,0,0,TAU);g.fill();g.strokeStyle='rgba(255,255,255,.35)';g.lineWidth=1;g.beginPath();for(let j=-3;j<=3;j++){const x=Math.sin(j*.8+a)*w*.4;g.moveTo(x*.3,y-2);g.lineTo(x,y+4)}g.stroke()}rr(-9,-h-2,18,12,2,'#4a5b68')}
+  else if(t==='wroof'){pp([[-w/2,0],[-w/2+8,-h],[w/2-8,-h],[w/2,0]],'#1f5fc0');g.fillStyle='#fff';g.font='800 31px Rubik,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('АВТОМОЙКА',8,-h/2+1);for(const [x,y,r] of [[-132,-32,9],[-118,-18,6],[-142,-15,5]])O(x,y,r,'#bfe6f7',1.2)}
+  else if(t==='wtank'){for(const s of [-1,1])bar(s*22,0,s*22,-60,5,'#59636b');rr(-34,-h,68,h-54,14,'#5cb2d6');for(const y of [-h+28,-78])L(-34,y,34,y,1.4,EDGE);g.fillStyle='#fff';g.font='800 15px Rubik,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('ВОДА',0,-h/2-26)}
+  else if(t==='tlight'){rr(-12,-9,24,9,2,'#4a545c');rr(-3.5,-h+70,7,h-76,1,'#9aa5ac');rr(-17,-h,34,88,6,'#1d2327');['red','yellow','green'].forEach((c,i)=>{const on=(S.light||'red')===c,f=['#ff3b30','#ffc21a','#35d05a'][i];if(on)O(0,-h+17+i*27,19,f+'44');O(0,-h+17+i*27,10.5,on?f:['#4c1c19','#4d4119','#183f24'][i],1)})}
+  else if(t==='bus'){rr(-70,-8,140,8,1,'#8d979d');for(const x of [-62,62])bar(x,-4,x,-h+12,5,'#59636b');glass([[-58,-h+18],[58,-h+18],[58,-26],[-58,-26]]);pp([[-78,-h+14],[-72,-h],[72,-h],[78,-h+14]],'#2f9b4a');rr(-44,-34,88,7,1,'#a9713f');for(const x of [-34,34])L(x,-28,x,-8,4,'#59636b');
+    rr(38,-h+26,24,24,3,'#f0b51d');g.fillStyle='#14191d';g.font='800 17px Rubik,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('А',50,-h+39)}
+  else return false;return true}
+function sideRoad(){ // поперечная дорога уходит вдаль
+  const ready=AT('roller')<S.step||S.end,y=448;P([[1040,GY-5],[1230,GY-5],[1152,y],[1122,y]],ready?'#3d464e':'#8b5a32',0);if(!ready)return;
+  for(let i=0;i<5;i++){const a=i/5,b=a+.11,q=t=>{const u=1-(1-t)*(1-t);return [lerp(1135,1137,u),lerp(GY-6,y,u),lerp(5,1,u)]},A=q(a),B=q(b);P([[A[0]-A[2],A[1]],[A[0]+A[2],A[1]],[B[0]+B[2],B[1]],[B[0]-B[2],B[1]]],'#fff',0)}}
+function drawCross(){
+  if(store.story!=='road'||!(AT('roller')<S.step||S.end))return;
+  for(let x=935;x<1012;x+=15){g.fillStyle='#fff';g.fillRect(x,GY-6,8,13)}g.fillStyle='#fff';g.fillRect(900,GY-6,5,13);
+  const t=S.tr;if(!t)return;
+  if(t.k==='car')at(t.x,GY-3,()=>auto(t.c,t.x,t.kind),0,1.35,1.35);
+  else{const q=t.q;[[950,'#2467c9','#6b4226',74],[978,'#ff7a9c','#c9772b',66],[1000,'#f0b51d','#6b4226',60]].forEach(([x,c,h,s],i)=>{const u=clamp(q*1.3-i*.12,0,1),z=lerp(.72,1.12,u);g.globalAlpha=q>=1?Math.max(0,1-(q-1)*3):1;at(x,lerp(GY-16,GY+12,u),()=>at(0,-GY,()=>person(0,s,c,h,i,q===0||q>=1)),0,z,z);g.globalAlpha=1})}}
+function updateCross(dt){const t=S.tr;if(t.k==='car'){const d=t.tx-t.x;if(!d)return false;t.x=Math.abs(d)<2?t.tx:t.x+Math.min(Math.abs(d),dt*clamp(Math.abs(d)*2,70,330))*Math.sign(d);return true}if(t.go)t.q=Math.min(1.34,t.q+dt/2.6);return false}
+function drawFirst(){ // первая машина на новой мойке
+  const m=M.roller;if(!m.on)return;
+  if(S.muck>0){g.globalAlpha=clamp(S.muck,0,1);at(m.x,GY,()=>g.drawImage(mud('roller'),-SHOP.ox,-SHOP.oy,SHOP.w,SHOP.h));g.globalAlpha=1}
+  if(mode!=='suds')return;const on=isHeld('suds'),x=1060+Math.sin(S.brush*.22)*105;
+  if(on)for(let i=0;i<34;i++){const a=i*2.4,r=seeded(i+3)();O(m.x+Math.cos(a)*(30+r*100),GY-30-((r*190+time*40*(1+r))%200),5+r*8,'rgba(250,253,255,.88)',.8)}
+  at(x,GY,()=>machine(()=>washPiece({t:'wbrush',w:54,h:205,x:0})))}
 function river(){ // опоры в опалубке и вода между берегами
   const top=GY+34,bed=GY+PIT.h,ready=S.pour>=1;
   if(AT('mixer')<=S.step||ready)[1007,1113].forEach((x,i)=>{const f=clamp(S.pour*2-i,0,1),y=bed-(bed-top)*f;
@@ -1630,15 +1851,24 @@ function stand(a,b,ys){
   ROWS.forEach((r,i)=>{const free=(b-a-r.reduce((s,k)=>s+(SPAN[k][0]+SPAN[k][1])*z,0))/(r.length-1);let x=a;
     for(const k of r){x+=SPAN[k][0]*z;Object.assign(M[k],{on:true,x,tx:x,y:ys[i],z,dir:1});x+=SPAN[k][1]*z+free}});
 }
-const drawStand=()=>ROWS.flat().forEach(k=>{const m=M[k],z=m.z*(1+m.honk*.12);at(m.x,m.y,()=>{k==='exc'?drawExc(0,0,1,{x:200,y:-120},false,m):CARS[k](Object.assign({},m,{rot:0}),true)},0,z,z)});
+const shots={};let shotAt=-1;        // машины на базе стоят: каждая рисуется один раз на свой холст и обновляется ради лампочек
+function standShot(k,i){
+  const m=M[k],s=Math.ceil(view.s*m.z*12)/12,old=shots[k];
+  if(old&&old.s===s&&(time-old.t<.45+i*.03||shotAt===time))return old.c;
+  const c=old?.c||document.createElement('canvas');if(!old||old.s!==s){c.width=Math.ceil(SHOP.w*s);c.height=Math.ceil(SHOP.h*s)}
+  onto(c,s,()=>{carPose(k,{x:0,dir:1,rot:0,honk:0});drawStains(k)});if(old)shotAt=time;shots[k]={c,s,t:time};return c}
+const drawStand=()=>ROWS.flat().forEach((k,i)=>{const m=M[k],z=m.z*(1+m.honk*.12);at(m.x,m.y,()=>g.drawImage(standShot(k,i),-SHOP.ox,-SHOP.oy,SHOP.w,SHOP.h),0,z,z)});
 const carAt=(x,y)=>[...ROWS.flat()].reverse().find(k=>{const m=M[k],[l,r]=SPAN[k];return x>m.x-l*m.z&&x<m.x+r*m.z&&y>m.y-235*m.z&&y<m.y+14});
 function yardScene(x0,x1,y0,y1){ // база: все машины на стоянке
   sky(x0,x1,y0);town();tree(x0+40,.8);tree(1420,.9);
+  at(1290,GY-24,()=>{P([[-120,0],[-120,-205],[120,-205],[120,0]],vol('#a8977f',-205,0),3);R(-128,-216,256,14,2,'#7a3b22',2);R(-84,-140,168,140,2,'#4f565b',3);for(let y=-124;y<0;y+=16)L(-81,y,81,y,1.6,'rgba(255,255,255,.18)');
+    R(-92,-196,184,40,6,'#b3541e',3);g.fillStyle='#fff';g.font='800 22px Rubik,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('РЕМОНТ',0,-175)});
+  if(store.done.wash)at(215,GY-22,()=>STORIES.wash.pieces.forEach(p=>piece(p,p.x-1060,p.b-GY+4)),0,.98,.98);
   at(850,GY-24,()=>{P([[-250,0],[-250,-190],[0,-245],[250,-190],[250,0]],vol('#8fa3b0',-245,0),3);for(let x=-230;x<250;x+=20)L(x,-186,x,0,1.2,'rgba(20,35,50,.18)');
     for(const x of [-210,-65,80]){R(x,-128,130,128,2,'#5d6d78',3);for(let y=-114;y<0;y+=16)L(x+3,y,x+127,y,1.6,'rgba(255,255,255,.2)')}
     R(-105,-196,210,42,6,'#0f5fae',3);g.fillStyle='#fff';g.font='800 26px Rubik,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('БАЗА АНДРЮШИ',0,-174);
     if(WINTER){P([[-262,-190],[0,-256],[262,-190],[250,-184],[0,-240],[-250,-184]],'#f8fcfe',2);lights(1,[[-250,-182],[-125,-212],[0,-240],[125,-212],[250,-182]],17,.05);lights(2,[[-105,-154],[0,-154],[105,-154]],15,.06)}});
-  if(WINTER)fir(1330,GY-22,1.25);
+  if(WINTER)fir(1132,GY-22,1.2);
   const q=g.createLinearGradient(0,GY-24,0,y1);q.addColorStop(0,'#77828a');q.addColorStop(1,'#4a545c');g.fillStyle=WINTER?'#f8fcfe':'#63b445';g.fillRect(x0,GY-34,x1-x0,14);g.fillStyle=q;g.fillRect(x0,GY-24,x1-x0,y1-GY+24);
   for(const y of [GY+22,GY+236]){g.fillStyle='rgba(255,255,255,.75)';g.fillRect(x0,y,x1-x0,5)}
   drawStand();
@@ -1648,12 +1878,13 @@ function yardScene(x0,x1,y0,y1){ // база: все машины на стоя�
 let view={w:0,h:0,s:1,ox:0,oy:0,f:null,cam:0};
 // Что показывать крупно на каждом этапе: слева, справа, верх, низ
 const WIDE=[-5,1495,60,700], FRAMES={doze:[560,1440,235,690],dig:[335,1265,100,710],load:[55,1000,60,680],lift:[-4410,-3560,150,730],spin:[490,1260,215,700],pour:[490,1260,215,700],
-  crane:[235,1290,0,660],signs:[-60,800,210,650],roll:[-70,910,240,650],sort:[0,920,240,640],menu:[0,1450,GY-330,GY+250],press:[75,705,232,640],sand:[455,1395,215,700],test:[560,1500,225,700],park:[680,1590,260,660],pick:[60,920,240,640],bin:[60,920,215,715],end:[0,1450,130,650],paint:[330,1160,90,700],build:[5,1485,150,690]};
+  crane:[235,1290,0,660],signs:[-60,800,210,650],roll:[-70,910,240,650],sort:[0,920,240,640],menu:[0,1450,GY-330,GY+250],press:[75,705,232,640],sand:[455,1395,215,700],test:[560,1500,225,700],cross:[560,1400,255,690],suds:[700,1420,240,690],park:[680,1590,260,660],pick:[60,920,240,640],bin:[60,920,215,715],end:[0,1450,130,650],paint:[330,1160,90,700],build:[5,1485,150,690]};
 function frameNow(){
-  if(shop)return FRAMES[shop.room];
+  if(shop)return FRAMES[caring()?'paint':shop.room];
   const right=tale().right;
   if(mode==='end')return [0,right,130,750];
   if(mode==='crane')return [235,Math.max(1290,tale().far+30),0,660];
+  if(mode==='roll'&&EXT)return [M.roller.x-470,M.roller.x+470,240,650];
   if(mode==='roll')return [-70+SHIFT,910+SHIFT,240,650];
   if(mode==='gravel')return [M.truck.x-420,M.truck.x+420,215,715];
   // За фрезой и укладчиком камера едет следом
@@ -1698,12 +1929,12 @@ function drawLand(){ // бугры и ямы до бульдозера, пере
 }
 
 function mainScene(x0,x1,y0,y1){
-  const br=store.story==='bridge',far=store.story==='house'?0:230;
-  sky(x0,x1,y0);town();tree(1390+far,1.15);tree(1500+far,.8);tree(x0+20,.9);
+  const br=store.story==='bridge',far=EXT?620:store.story==='house'?0:230;
+  sky(x0,x1,y0);town();tree(1390+far,1.15);tree(1500+far,.8);tree(x0+20,.9);if(EXT)sideRoad();
   soil(x0,x1,y1);
   if(S.end)lane(x0);else at(620,GY+178,()=>{L(-46,0,46,0,13,'#f4ecd8');for(const [a,b] of [[-50,-8],[-50,8],[50,-8],[50,8]])O(a,b,11,'#f4ecd8')},-.12); // косточка динозавра
   const cw=PIT.w/PIT.cols,rh=PIT.h/PIT.rows,LAND1=LAND0+S.land.length*CELL;
-  const lot=(a,b)=>{if(SHIFT||b<=a)return;if(S.end){grass(a,b);return}g.fillStyle='#8b5a32';g.fillRect(a,GY-6,b-a,16);g.fillStyle='#a5713f';g.fillRect(a,GY-6,b-a,5)}; // до конца стройки тут голая земля
+  const lot=(a,b)=>{if(SHIFT||EXT||b<=a)return;if(S.end){grass(a,b);return}g.fillStyle='#8b5a32';g.fillRect(a,GY-6,b-a,16);g.fillStyle='#a5713f';g.fillRect(a,GY-6,b-a,5)}; // до конца стройки тут голая земля
   if(!br)drawRoad(x0);lot(ROAD0+CELLS*CELL,PIT.x);lot(PIT.x+PIT.w,LAND1);grass(Math.max(LAND1,ROAD0+CELLS*CELL),x1);
   if(AT('exc')>=0)S.dug.forEach((d,i)=>{const x=PIT.x+i*cw;
     if(d){g.fillStyle='#6d4224';g.fillRect(x,GY,cw+1,d*rh)}else lot(x,x+cw+1);
@@ -1713,8 +1944,8 @@ function mainScene(x0,x1,y0,y1){
   if(S.sand>=1)for(const x of [PIT.x-4,PIT.x+PIT.w-6])R(x,GY-16,10,24,2,'#a9713f',2);
   if(S.pour>0&&!br){const h=(PIT.h+4)*S.pour;g.fillStyle='#b9bfc4';g.fillRect(PIT.x,GY+PIT.h-h,PIT.w,h);g.fillStyle='#d5dade';g.fillRect(PIT.x,GY+PIT.h-h,PIT.w,8)}
   if(S.step<=AT('dozer'))drawLand();
-  S.signs.forEach((id,i)=>post(id,SIGN_X[i]));
-  if(mode==='signs'&&S.signs.length<SIGN_X.length){const x=SIGN_X[S.signs.length];g.save();g.setLineDash([14,10]);g.lineDashOffset=-time*30;g.lineWidth=5;g.strokeStyle='#fff';g.beginPath();g.arc(x,GY-196,42,0,TAU);g.moveTo(x,GY-154);g.lineTo(x,GY-8);g.stroke();g.restore()}
+  S.signs.forEach((id,i)=>post(id,signX()[i]));
+  if(mode==='signs'&&S.signs.length<signX().length){const x=signX()[S.signs.length];g.save();g.setLineDash([14,10]);g.lineDashOffset=-time*30;g.lineWidth=5;g.strokeStyle='#fff';g.beginPath();g.arc(x,GY-196,42,0,TAU);g.moveTo(x,GY-154);g.lineTo(x,GY-8);g.stroke();g.restore()}
   if(S.heap>0){g.beginPath();g.moveTo(360,GY);for(let x=360;x<=590;x+=10)g.lineTo(x,heapTop(x));g.closePath();fin('#8b5a32',4);O(450,GY-18,7,'#a86d3d');O(505,GY-26,6,'#a86d3d')}
   // дом
   PIECES.slice(0,S.placed).forEach(p=>piece(p,p.x,p.b));
@@ -1724,7 +1955,7 @@ function mainScene(x0,x1,y0,y1){
       const bx=u*u*u*-32+3*u*u*q*10+3*u*q*q*28+q*q*q*94,by=u*u*u*-116+3*u*u*q*-104+3*u*q*q*-22+q*q*q*-14;at(1222+bx,by-14,()=>person(0,54,'#2b7fd4','#6b4226',0,true))}
     else{person(p,120,'#2b7fd4','#6b4226',0);person(p+44,112,'#ff7a9c','#c9772b',1);if(store.story!=='park')person(p+84,76,'#ffd21f','#6b4226',2)}
     if(br&&!calm){const x=1210-((time*70)%700)+500;if(x>880&&x<1700)at(x,GY-6,()=>auto('#f0b51d',-x,2),0,-1,1)}}
-  if(S.end&&WINTER)fir(tale().right-30,GY-4,1);
+  if(S.end&&WINTER)fir(tale().fir||tale().right-30,GY-4,1);drawCross();
   drawAutos();
   if(mode==='crane'&&S.placed<PIECES.length){const p=PIECES[S.placed];
     R(PALLET_X-60,GY-8,120,9,2,'#c98f4a',3);
@@ -1738,9 +1969,9 @@ function mainScene(x0,x1,y0,y1){
     L(hx,tip.y,hx,hy-12,4,INK);craneTop(b,GY,tip);
     at(hx,hy,()=>{R(-11,-24,22,22,5,'#ffd21f',3);g.beginPath();g.arc(0,8,10,-Math.PI/2,Math.PI*.9);g.lineWidth=6;g.strokeStyle=INK;g.stroke()});
     if(h.held){const p=PIECES[S.placed];at(hx,hy,()=>{const f=p.t[0]==='r';L(0,14,f?(p.t==='roofL'?-20:20):-p.w/2+8,f?80:40,4,INK);L(0,14,f?(p.t==='roofL'?p.w/2-4:-p.w/2+4):p.w/2-8,40,4,INK);piece(p,0,p.h+40)},h.sw)}}
-  chuteFlow();if(S.cut>0)drawPress();
+  if(store.story==='wash')drawFirst();chuteFlow();if(S.cut>0)drawPress();
   if(S.pouring&&!br){const top=GY+PIT.h-(PIT.h+4)*S.pour;g.beginPath();g.moveTo(938,GY-86);g.quadraticCurveTo(966,GY-70,966,top);g.lineWidth=20+Math.sin(time*30)*3;g.strokeStyle='#b9bfc4';g.lineCap='round';g.stroke();O(966,top,20+Math.sin(time*20)*4,'#d5dade')}
-  if(!S.end&&S.step>=AT('paver')&&S.step<=AT('roller'))for(let i=0;i<6;i++){const q=(time*.4+i*.37)%1,x=40+SHIFT+i*150;if(S.road[Math.floor((x-ROAD0)/CELL)]>.2)O(x,GY-30-q*70,7+q*14,`rgba(255,255,255,${.55*(1-q)})`)}
+  if(!S.end&&S.step>=AT('paver')&&S.step<=AT('roller'))for(let i=0;i<6+EXT/150;i++){const q=(time*.4+i*.37)%1,x=40+SHIFT+i*150;if(S.road[Math.floor((x-ROAD0)/CELL)]>.2)O(x,GY-30-q*70,7+q*14,`rgba(255,255,255,${.55*(1-q)})`)}
   for(const b of S.bins){const p=S.picked===b;                     // подъемник мусоровоза берет бак за бортик
     if(p&&S.up>0){const y=GY-60-Math.min(1,S.up*2)*40;L(462,GY-66,478,y,9,INK);L(462,GY-66,478,y,5,'#aeb8c0')}
     drawBin(b,b.x,GY-(p?Math.min(1,S.up*2)*40:0),p?-Math.max(0,S.up-.5)*4:0)}
@@ -1812,8 +2043,8 @@ cv.onpointerdown=e=>{
     return}
   if(mode==='pick'){const b=binAt(ptr.x,ptr.y);if(b)pickBin(b);return}
   if(mode==='park'){const i=slotAt(ptr.x,ptr.y);if(i!==undefined&&S.want>=0)pickSlot(i);return}
-  if(S.end||S.menu){const k=carAt(ptr.x,ptr.y);if(k){horn(k);talk(CAR[k].name)}return}
-  const i=S.signs.findIndex((s,i)=>Math.hypot(SIGN_X[i]-ptr.x,GY-196-ptr.y)<48);if(i>=0)talk(SIGNS[S.signs[i]].name);
+  if(S.end||S.menu){const k=carAt(ptr.x,ptr.y);if(k){horn(k);talk(CAR[k].name)}else if(S.menu&&ptr.y>GY-330&&ptr.y<GY){const x=ptr.x;if(x>40&&x<390&&store.done.wash)openRoom('wash');else if(x>600&&x<1100)openRoom('build');else if(x>1160&&x<1420)openRoom('rust')}return}
+  const i=S.signs.findIndex((s,i)=>Math.hypot(signX()[i]-ptr.x,GY-196-ptr.y)<48);if(i>=0)talk(SIGNS[S.signs[i]].name);
 };
 cv.onpointermove=e=>{if(ptr.down&&e.pointerId===ptr.id)point(e)};
 cv.onpointerup=cv.onpointercancel=cv.onlostpointercapture=e=>{
@@ -1839,7 +2070,7 @@ addEventListener('keydown',e=>{
 $('say').onclick=()=>{audio();talk($('say').textContent)};
 const showMute=()=>{$('mute').setAttribute('aria-pressed',store.mute);$('mute').setAttribute('aria-label',store.mute?'Включить звук':'Выключить звук')};
 $('mute').onclick=()=>{audio();store.mute=!store.mute;if(store.mute)synth?.cancel();showMute();save()};
-$('paint').onclick=()=>openShop('paint');$('room').onclick=()=>setRoom(shop.room==='build'?'paint':'build');$('ready').onclick=closeShop;$('prev').onclick=()=>turn(-1);$('next').onclick=()=>turn(1);
+$('paint').onclick=()=>openShop('paint');$('room').onclick=()=>setRoom(shop.room==='paint'?'build':'paint');$('ready').onclick=closeShop;$('prev').onclick=()=>turn(-1);$('next').onclick=()=>turn(1);
 // Второе нажатие подтверждает сброс, чтобы ребенок не стер стройку случайно
 let sure=0;
 $('restart').onclick=()=>{audio();if(time<sure){sure=0;newHouse()}else{sure=time+4;say('Начать стройку сначала? Нажми ещё раз.')}};
