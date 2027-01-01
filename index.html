@@ -90,7 +90,7 @@ canvas{display:block}
 </head>
 <body>
 <header>
-  <h1>Андрюша и его строительная техника<small>версия 1.8</small></h1>
+  <h1>Андрюша и его строительная техника<small>версия 1.9</small></h1>
   <button id="say" aria-live="polite" title="Повторить">Привет! Что будем строить?</button>
   <button id="paint" class="tool" aria-label="Мастерская" title="Раскрасить или собрать машину"><svg viewBox="0 0 24 24"><path d="M4 4h13v6H4zM17 7h3v5h-8v3M10.5 15h3v6h-3z"/></svg></button>
   <button id="restart" class="tool" aria-label="Начать сначала" title="Начать сначала"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v5h5"/></svg></button>
@@ -201,6 +201,7 @@ function audio(){
   engine=ac.createOscillator();engine.type='sawtooth';engine.frequency.value=48;
   const lp=ac.createBiquadFilter();lp.frequency.value=230;engGain=ac.createGain();engGain.gain.value=0;
   engine.connect(lp).connect(engGain).connect(ac.destination);engine.start();
+  if(greet){const t=greet;greet='';talk(t)}
 }
 function tone(f,at=0,dur=.2,type='sine',vol=.15){
   if(!ac||store.mute)return;const o=ac.createOscillator(),v=ac.createGain(),t=ac.currentTime+at;
@@ -234,10 +235,10 @@ const ruVoices=()=>synth?synth.getVoices().filter(v=>/^ru/i.test(v.lang)).sort((
 const pickVoice=()=>{const all=ruVoices();voice=all.find(v=>v.voiceURI===store.voice)||all[0]||null};
 if(synth){pickVoice();synth.addEventListener?.('voiceschanged',pickVoice)}
 // Ударения: заглавная буква ударная. Новую фразу проверяет stroyka.unstressed() в консоли
-const STRESS=Object.fromEntries(`автокрАн автокрАна автомобИлей автомОйка автомОйку андрЮша андрЮши Арка асфАльт асфальтоуклАдчик бАза бАзе бАки бАлки бАлку банАновая бАнка барабАн барабАна безопАсно
+const STRESS=Object.fromEntries(`вОсемь девятИ дЕвять автокрАн автокрАна автомобИлей автомОйка автомОйку андрЮша андрЮши Арка асфАльт асфальтоуклАдчик бАза бАзе бАки бАлки бАлку банАновая бАнка барабАн барабАна безопАсно
 бЕлая берИ бетОн бетономешАлка бетономешАлки бирюзОвая блестИт бОком бОльше бугрАх бугрЫ бУдем бУдет бУдка бУдку бульдОзер бульдОзера бумАга бумАги бумАгой бУнкер бУнкера
 бутЫлка быстрЕе вАжная валЕц вальцЫ вариАнт вариАнты ведИ велосипЕдах велосипЕде вернУлась вЕщи висИт включИ включИть внизУ внутрИ водА водИ водИтель водИтеля водОй
-вОздух вОздухом возИть вообщЕ ворОнка ворОнку впередИ вторАя въезжАть вЫбежать выберИ выглАживающая выгружАем выдвигАется вЫдвинуть вЫдержал вЫдержит вЫключить вЫкопает
+вОздух вОздухом возИть вообщЕ ворОнка ворОнку впередИ вторАя въезжАть вЫбежать вЫбери выглАживающая выгружАем выдвигАется вЫдвинуть вЫдержал вЫдержит вЫключить вЫкопает
 вЫкопать вЫросла выставлЯет вЫсушить вЫсыпь газЕта гаражОм гидроцилИндр гидроцилИндры гирлЯнда гирлЯнду гирлЯнды глАвная глАвный глАдить глАдкая глАдкий гОдом гОлос
 голосА горИт гОрка гОрку горЯчий готОв готОва готОво готОвы грибОк грузовикАм грузовЫх грУзом грУнтом грязИ гудЕть гУсеницах гУсеницы дАже дАльше двИгателем двИгатель
 двИгают движЕние дЕлает дЕле дЕржат держИ дЕржит детАли дЕти дЕтская дЕтскую длИнная длИнную добАвить дОлго дОма дОму дорОга дорОге дорОги дорОгой дорОгу дорОжная
@@ -258,7 +259,7 @@ const STRESS=Object.fromEntries(`автокрАн автокрАна автом�
 провЕрена провЕрить провЕрка провЕрь продОлжим проЕхали прОйдена пропустИть прЯчется пускАем пустАя пЯтна рабОта рабОтает рабОты рабОчие разбИта разворАчиваться разворОт
 разглАдила раздЕле разлОжено разноцвЕтная разровнЯет разровнЯй разровнЯть ракЕта ракЕту рАма рАме рАму рАно раскрАсить рассортирУй расстАвим рассЫплет ребЯта ребЯтам
 резцАми ремОнт ремонтИровать ремонтИруют рЕчи рЕчка рЕчки рЕчку ржАвчина ржАвчину ржАвчины рОвная рОвный рОвным рОзовая рукоЯти рукоЯть рУсло рУсский рЫжие рыхлИтель
-рЯдом сАмая сАмом самосвАл самосвАла самосвАлу свЕтлое светофОр своИх сдЕлает сдЕлана сдЕлают сейчАс сЕрый сЕрым сжимАет сзАди сигнАл сигнАла сигнАлит сидИт сИний синтЕза
+рЯдом сАмая сАмом самосвАл самосвАла самосвАлу свЕтлое светофОр своИх сдЕлает сдЕлана сдЕлают сейчАс сЕрый сЕрым сжимАет сзАди сигнАл сигнАла сигнАлит сидИт сИний сИнтеза
 сИняя сирЕна скалА скОро скОрость слЕдом слЕдующая слОем слУшаются смотрИ сначАла снЕжная снОва соберИ сОбрано сОбраны собрАть сорокА сотрИ спЕреди срЕжет срЕзал срЕзан
 срЕзать стАвится стАвить стАнут стАрая стАрый стеклА стеклО стеклОм стеклЯнная стенА стЕну стЕны стоИт стоЯнка стоЯнке стоЯнки стоЯнку стоЯт стоЯть стрелА стрелЕ стрелУ
 стрОим строИтель стрОить стрОйка стрОйку сЫпать сЫплет сюдА такИм такОй телефОн телефОна тепЕрь тЕхника толкАй трЕщинах тУу убирАем убрАли убрАть увезтИ увОзит ударЕний
@@ -271,11 +272,34 @@ const unstressed=text=>(text.match(/[а-яё]+/gi)||[]).filter(w=>!/ё/i.test(w)
 const asked=new Set();             // все, что голос уже говорил: для проверки словаря
 function talk(text){
   asked.add(text);
-  if(!synth||store.mute)return;
-  synth.cancel();
-  // Каждая фраза отдельно: так голос делает паузы и не бубнит
-  for(const t of text.match(/[^.!?]+[.!?]*/g)||[]){const u=new SpeechSynthesisUtterance(stressed(t.trim()));u.lang='ru-RU';if(voice)u.voice=voice;u.rate=.98;u.pitch=1.03;synth.speak(u)}
+  hush();if(store.mute)return;
+  const my=talkNo,parts=(text.match(/[^.!?]+[.!?]*/g)||[]).map(t=>t.trim());
+  if(!ac){greet=text;return}                                       // до первого нажатия браузер звук не пускает
+  if(store.tts===1){phoneVoice(parts);return}
+  // Запись еще качается: ждем немного, потом говорит телефон
+  Promise.race([packing,new Promise(ok=>setTimeout(ok,4000))]).then(()=>my===talkNo&&(pack&&parts.every(t=>pack.at[clipKey(t)])?playClips(parts,my):phoneVoice(parts)));
 }
+function phoneVoice(parts){
+  if(!synth)return;
+  // Каждая фраза отдельно: так голос делает паузы и не бубнит
+  for(const t of parts){const u=new SpeechSynthesisUtterance(stressed(t));u.lang='ru-RU';if(voice)u.voice=voice;u.rate=.98;u.pitch=1.03;synth.speak(u)}
+}
+/* ---------- Записанная озвучка: voice.bin = длина оглавления, оглавление {фраза:[начало,длина]}, mp3 подряд ---------- */
+let pack=null, talkNo=0, saying=[], greet='';
+const clipKey=t=>t.replace(/[«»]/g,'').replace(/\.$/,'').toLowerCase();
+const packing=(async()=>{try{
+  const own=$('voice-pack');let b;                                  // в файле для игры без интернета запись лежит прямо на странице
+  if(own){b=Uint8Array.from(atob(own.textContent.trim()),c=>c.charCodeAt(0)).buffer;own.remove()}
+  else{const q=await fetch('voice.bin?v=1.9');if(!q.ok)return;b=await q.arrayBuffer()}
+  const n=new DataView(b).getUint32(0,true);pack={at:JSON.parse(new TextDecoder().decode(new Uint8Array(b,4,n))),b,from:4+n}
+}catch{}})();
+const clip=t=>{const [at,n]=pack.at[clipKey(t)];return new Promise((ok,no)=>ac.decodeAudioData(pack.b.slice(pack.from+at,pack.from+at+n),ok,no))};
+async function playClips(parts,my){
+  let bufs;try{bufs=await Promise.all(parts.map(clip))}catch{if(my===talkNo)phoneVoice(parts);return}
+  if(my!==talkNo||store.mute)return;
+  let t=ac.currentTime+.03;for(const b of bufs){const q=ac.createBufferSource();q.buffer=b;q.connect(ac.destination);q.start(t);saying.push(q);t+=b.duration+.12}
+}
+function hush(){talkNo++;synth?.cancel();for(const q of saying)try{q.stop()}catch{}saying=[]}
 function say(text){$('say').textContent=text;talk(text)}
 
 /* ---------- Ожидания сценария: сброс списка останавливает сценарий ---------- */
@@ -2057,7 +2081,7 @@ cv.onpointerup=cv.onpointercancel=cv.onlostpointercapture=e=>{
 };
 // Свернули игру: мотор и голос замолкают, зажатые кнопки отпускаются
 document.addEventListener('visibilitychange',()=>{
-  if(document.hidden){for(const k in held)held[k].down=false;if(shop)endStroke();ptr.down=false;S.drag=null;if(shop?.b)shop.b.drag=null;synth?.cancel();ac?.suspend()}else ac?.resume()});
+  if(document.hidden){for(const k in held)held[k].down=false;if(shop)endStroke();ptr.down=false;S.drag=null;if(shop?.b)shop.b.drag=null;hush();ac?.suspend()}else ac?.resume()});
 addEventListener('keydown',e=>{
   if($('voices')){if(e.key==='Escape')$('voices').remove();return}
   if(shop){if(e.key==='Escape')closeShop();return}
@@ -2069,7 +2093,7 @@ addEventListener('keydown',e=>{
 });
 $('say').onclick=()=>{audio();talk($('say').textContent)};
 const showMute=()=>{$('mute').setAttribute('aria-pressed',store.mute);$('mute').setAttribute('aria-label',store.mute?'Включить звук':'Выключить звук')};
-$('mute').onclick=()=>{audio();store.mute=!store.mute;if(store.mute)synth?.cancel();showMute();save()};
+$('mute').onclick=()=>{audio();store.mute=!store.mute;if(store.mute)hush();showMute();save()};
 $('paint').onclick=()=>openShop('paint');$('room').onclick=()=>setRoom(shop.room==='paint'?'build':'paint');$('ready').onclick=closeShop;$('prev').onclick=()=>turn(-1);$('next').onclick=()=>turn(1);
 // Второе нажатие подтверждает сброс, чтобы ребенок не стер стройку случайно
 let sure=0;
@@ -2084,11 +2108,13 @@ function voicePanel(){
   add('h2','Настройка голоса');
   const list=(title,items,cur,pick)=>{add('p',title);const row=add('div','');items.forEach(([v,name])=>{const b=add('button',name,row);b.setAttribute('aria-pressed',v===cur());
     b.onclick=()=>{if(store.mute)$('mute').click();pick(v);save();for(const x of row.children)x.setAttribute('aria-pressed',x===b);talk(TRY)}})};
+  list('Кто говорит:',[[0,'Запись'],[1,'Голос телефона']],()=>store.tts|0,v=>{store.tts=v});
+  add('p','Дальше настройки только для голоса телефона.');
   const all=ruVoices();
   if(!all.length)add('p','Русский голос на этом устройстве не найден. Его можно добавить в настройках телефона, в разделе синтеза речи.');
   else list('Голос:',all.map(v=>[v.voiceURI,v.name.replace(/^Microsoft |- Russian.*$/g,'')]),()=>voice?.voiceURI,v=>{store.voice=v;pickVoice()});
   list('Послушайте варианты и оставьте тот, где правильно звучит «кабИна, рукоЯть, мигАлка»:',[[1,'Вариант 1'],[2,'Вариант 2'],[3,'Вариант 3'],[0,'Без ударений']],()=>store.mark??1,v=>{store.mark=v});
-  const ok=add('button','Готово');ok.className='big';ok.onclick=()=>{synth?.cancel();box.remove()};
+  const ok=add('button','Готово');ok.className='big';ok.onclick=()=>{hush();box.remove()};
   document.body.append(box);ok.focus({preventScroll:true});
 }
 let holdTitle=0;const title=document.querySelector('h1');
@@ -2108,7 +2134,8 @@ async function start(data){
   if(n===PLAN.length){finale();return}                          // дом уже достроен: сразу праздник
   say('Мы строим '+tale().what+'. Продолжим?');await button('go','Строим дальше!');play();
 }
-window.stroyka={get state(){return {S,M,mode,view,time,shop,store}},begin,menu,update,draw,stressed,voicePanel,unstressed:()=>[...new Set([...asked].flatMap(unstressed))]};   // для проверки из консоли
+window.stroyka={get state(){return {S,M,mode,view,time,shop,store}},begin,menu,update,draw,stressed,voicePanel,talk,get saying(){return saying.length},get pack(){return pack},
+  unvoiced:()=>[...new Set([...asked].flatMap(t=>t.match(/[^.!?]+[.!?]*/g)||[]).map(t=>t.trim()))].filter(t=>!pack?.at[clipKey(t)]),unstressed:()=>[...new Set([...asked].flatMap(unstressed))]};   // для проверки из консоли
 const hot=window.claude?.hot;
 hot?.snapshot?.(()=>({step:store.step,story:store.story,v:2}));
 hot?.ready?hot.ready(start):start();
