@@ -16,7 +16,7 @@
 html,body{height:100%}
 @supports(height:100dvh){html,body{height:100dvh}}
 body{margin:0;background:var(--blue);color:#fff;font:500 17px/1.3 Rubik,"Trebuchet MS",sans-serif;overflow:hidden;
-  display:grid;grid-template:"h" auto "s" minmax(0,1fr) "d" auto/minmax(0,1fr);
+  display:grid;grid-template:"h" auto "s" minmax(0,1fr) "t" auto "d" auto/minmax(0,1fr);
   user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
 header{grid-area:h;display:flex;align-items:center;gap:12px;padding:8px 16px}
 h1{margin:0;font-size:17px;line-height:1.05;font-weight:800;flex:none;width:min-content}
@@ -27,6 +27,7 @@ button:focus-visible{outline:4px solid #ffd21f;outline-offset:2px}
 .tool{flex:none;width:52px;height:52px;border-radius:16px;background:var(--deep);color:#fff;display:grid;place-items:center}
 .tool svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 #mute[aria-pressed=true] .on,#mute[aria-pressed=false] .off{display:none}
+#tools{grid-area:t}
 #stage{grid-area:s;position:relative;overflow:hidden}
 canvas{display:block}
 #stage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
@@ -42,7 +43,6 @@ canvas{display:block}
 .card.no{animation:no .4s}
 .big{min-width:min(300px,28vw);height:100px;padding:0 28px;border-radius:26px;background:var(--hot);color:#fff;font-size:clamp(20px,3.4vw,32px);font-weight:800;line-height:1.05;box-shadow:0 8px 0 #a92f05}
 .big.alt{background:#fff;color:var(--ink);box-shadow:0 8px 0 var(--deep)}
-.big.half{min-width:0;height:60px;padding:0 18px;font-size:18px;border-radius:20px;box-shadow:0 6px 0 var(--deep)}
 .tabs,.opts{display:flex;justify-content:center;gap:8px;width:100%}
 .opts{flex-wrap:wrap}
 .tabs button{min-height:44px;padding:0 18px;border-radius:14px;background:var(--deep);color:#fff}
@@ -59,38 +59,49 @@ canvas{display:block}
 .build #prev,.build #next{top:12px;width:56px;height:56px;font-size:26px}.build #next{left:78px;right:auto}.build #room{left:146px}
 .opts.parts button{padding:0 14px;font-size:17px;height:56px}.parts button:disabled{cursor:default}.parts .on{background:#a9cdef;border-color:#a9cdef}.parts .out{background:var(--deep);border-color:var(--deep);color:#a9cdef;text-decoration:line-through}
 .wait{font-size:20px;text-align:center}
+.built::before{content:"⭐";position:absolute;right:7px;top:5px;font-size:17px;line-height:1}
+/* Значки гаража: собрать, покрасить, помыть, убрать ржавчину */
+#tools{display:none;gap:10px;justify-content:center;padding:12px 16px 0}
+.rest:not(.shop) #tools{display:flex}.rest #paint{display:none}body:has(.story) #restart{display:none}
+#tools button{flex:0 1 84px;height:60px;border-radius:16px;background:#fff;box-shadow:0 5px 0 var(--deep);display:grid;place-items:center;padding:4px}
+#tools button:active{transform:translateY(3px);box-shadow:0 2px 0 var(--deep)}
+#tools svg{width:46px;height:46px;stroke:var(--ink);stroke-width:2.200;stroke-linejoin:round;stroke-linecap:round}
 @keyframes hop{to{transform:translateY(-8px)}}
 @keyframes no{25%{transform:translateX(-9px)}75%{transform:translateX(9px)}}
-@media(max-width:620px){#dock{flex-wrap:wrap;gap:12px 8px}.card{flex:1 1 30%;height:96px}.card:is(.sign,.story){flex:1 1 45%}.big{height:76px}.big.half{flex:1 1 40%;height:46px;font-size:14px;padding:0 6px}.card.story{flex:1 1 30%;height:88px;font-size:13px}h1{font-size:12.5px;width:104px}header{gap:8px;padding:8px 16px}#restart{display:none}
+@media(max-width:620px){#dock{flex-wrap:wrap;gap:12px 8px}.card{flex:1 1 30%;height:96px}.card:is(.sign,.story){flex:1 1 45%}.big{height:76px}.card.story{flex:1 1 30%;height:96px;font-size:14px}h1{font-size:12.5px;width:104px}header{gap:8px;padding:8px 16px}#restart{display:none}
   .tabs{gap:4px;flex-wrap:wrap}.tabs button{padding:0 4px;font-size:14px;flex:1 1 30%;min-height:38px}.opts button{width:56px;height:52px}.opts button.wide{padding:0 8px;font-size:16px}#prev,#next{width:56px;height:72px}#ready,#room{padding:0 14px;font-size:17px}
   .parts{gap:6px}.opts.parts button{height:44px;font-size:15px}}
 @media(max-height:480px) and (orientation:landscape){
   body{grid-template:"h h" auto "s d" minmax(0,1fr)/minmax(0,1fr) 290px}
   header{padding:4px 12px}h1{font-size:13px;width:124px}h1 small{font-size:11px;margin-top:1px}#say{min-height:44px;padding:4px 12px;font-size:16px}.tool{width:44px;height:44px}
   #dock{flex-wrap:wrap;gap:8px;padding:6px 10px;min-height:0;align-content:center}.card{flex:1 1 30%;height:calc((100vh - 96px)/3);min-height:56px;font-size:10.5px;letter-spacing:-.4px;padding:2px}.card.sign{flex:1 1 45%;height:calc((100vh - 80px)/2)}
-  .card.story{flex:1 1 45%;height:calc((100vh - 200px)/2);font-size:12px;letter-spacing:-.2px}.card.story{flex-basis:30%}.big.light{min-width:180px}
-  .big{min-width:0;width:100%;padding:0 8px;height:72px;font-size:20px}.big.half{width:auto;flex:1 1 45%;height:46px;font-size:14px;padding:0 4px}
-  .tabs{flex-wrap:wrap;gap:4px}.tabs button{min-height:36px;padding:0 8px;font-size:14px}.opts{gap:6px}.opts button{width:50px;height:42px;font-size:20px}.opts button.wide{padding:0 8px;font-size:15px}.opts canvas{width:34px;height:34px}
+  .card.story{flex:1 1 30%;height:min(150px,calc((100% - 14px)/2));font-size:13px;letter-spacing:-.2px}.card.story canvas{max-height:none}.big.light{min-width:180px}
+  .big{min-width:0;width:100%;padding:0 8px;height:72px;font-size:20px}  .tabs{flex-wrap:wrap;gap:4px}.tabs button{min-height:40px;flex:1 1 30%;padding:0 4px;font-size:14px}.opts{gap:5px}.opts button{width:48px;height:40px;font-size:20px}.opts button.wide{padding:0 8px;font-size:15px}.opts canvas{width:34px;height:34px}
   #prev,#next{width:52px;height:64px}#ready,#room{height:46px;padding:0 14px;font-size:17px}
   .build #prev,.build #next{width:46px;height:46px}.build #next{left:66px}.build #room{left:118px}.opts.parts{gap:4px}.opts.parts button{height:44px;padding:0 8px;font-size:14px}}
 #voices{position:fixed;inset:0;z-index:9;overflow:auto;background:var(--blue);padding:16px max(16px,calc(50vw - 320px))}
 #voices h2{margin:0;font-size:22px}#voices p{margin:14px 0 8px}#voices div{display:flex;flex-wrap:wrap;gap:8px}
 #voices div button{min-height:48px;padding:0 16px;border-radius:14px;background:#fff}#voices div button[aria-pressed=true]{background:#ffd21f}#voices .big{margin-top:20px;height:60px}
 #turn{display:none;width:100%;text-align:center;font-size:17px}
-@media(max-width:620px) and (orientation:portrait){#turn{display:block}}
+@media(max-width:620px) and (orientation:portrait){#turn{display:block}.card.sign canvas{max-height:80px}body:not(.rest) h1{display:none}.build #prev{left:10px}.build #next{left:72px}.build #room{left:134px}.build :is(#ready,#room){padding:0 10px;font-size:15px}.build #ready{right:10px}#tools{padding:10px 16px 0}#tools button{flex:1 1 0;height:56px}}
 /* Телефон боком: во время работы картинка на весь экран, кнопки поверх нее */
 @media(max-height:480px) and (orientation:landscape){
   :is(.free,.act,.shop) :is(h1,#restart){display:none}header{gap:8px}
   body.free,body.act{grid-template:"h" auto "s" minmax(0,1fr)/minmax(0,1fr)}
+  body.rest:not(.shop){grid-template:"h t" auto "s d" minmax(0,1fr)/minmax(0,1fr) clamp(250px,37vw,330px)}
+  body.rest.act:not(.shop){grid-template:"h t" auto "s s" minmax(0,1fr)/minmax(0,1fr) clamp(250px,37vw,330px)}
+  #tools{padding:4px 10px 4px 0;gap:8px}#tools button{flex:1 1 0;height:44px;border-radius:14px;box-shadow:none}#tools svg{width:36px;height:36px}
+  .rest h1{width:auto;max-width:120px}
   body.free #dock{display:none}
   body.act #dock{grid-area:s;align-self:end;justify-self:stretch;z-index:2;background:none;justify-content:space-between;pointer-events:none;padding:0 14px 12px}
-  body.act #dock .big{pointer-events:auto;width:auto;min-width:150px;height:68px}body.act #dock .big:only-child{margin-left:auto}}
+  body.act #dock .big{pointer-events:auto;width:auto;min-width:150px;height:68px}body.act #dock .big:is(:only-child,#turn + :last-child){margin-left:auto}}
+@media(max-width:700px) and (max-height:480px) and (orientation:landscape){.rest #say{font-size:14px;padding:4px 10px}.card.story{font-size:11.5px}}
 @media(prefers-reduced-motion:reduce){.card.hint,.card.no{animation:none}.card.no{outline:5px solid var(--hot)}}
 </style>
 </head>
 <body>
 <header>
-  <h1>Андрюша и его строительная техника<small>версия 1.9</small></h1>
+  <h1>Андрюша и его строительная техника<small>версия 1.10</small></h1>
   <button id="say" aria-live="polite" title="Повторить">Привет! Что будем строить?</button>
   <button id="paint" class="tool" aria-label="Мастерская" title="Раскрасить или собрать машину"><svg viewBox="0 0 24 24"><path d="M4 4h13v6H4zM17 7h3v5h-8v3M10.5 15h3v6h-3z"/></svg></button>
   <button id="restart" class="tool" aria-label="Начать сначала" title="Начать сначала"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v5h5"/></svg></button>
@@ -98,6 +109,12 @@ canvas{display:block}
 </header>
 <main id="stage"><canvas id="cv" role="img" aria-label="Строительная площадка"></canvas>
   <button id="prev" class="inshop" aria-label="Предыдущая машина">◀</button><button id="next" class="inshop" aria-label="Следующая машина">▶</button><button id="room" class="inshop">Собрать</button><button id="ready" class="inshop">Готово</button></main>
+<nav id="tools" aria-label="Гараж">
+  <button id="to-garage" aria-label="Собрать машину" title="Собрать машину"><svg viewBox="0 0 48 48"><path fill="#9fb0bd" d="M32 5a11 11 0 0 0-11 15L6 35a5 5 0 0 0 7 7l15-15A11 11 0 0 0 42 13l-7 7-6-2-2-6z"/><path fill="#ffc20e" d="M37 30l6 3.500v7L37 44l-6-3.500v-7z"/><circle cx="37" cy="37" r="2.600" fill="#fff"/></svg></button>
+  <button id="to-shop" aria-label="Раскрасить машины" title="Раскрасить машины"><svg viewBox="0 0 48 48"><path fill="none" d="M34 13h8v11H23v6"/><rect x="5" y="6" width="30" height="14" rx="4" fill="#ef4b2b"/><rect x="18.500" y="29" width="9" height="15" rx="3" fill="#ffc20e"/></svg></button>
+  <button id="to-wash" aria-label="Помыть машины" title="Помыть машины"><svg viewBox="0 0 48 48"><path fill="#4db4ec" d="M11 4q6 7 0 11q-6-4 0-11zM24 2q6 7 0 11q-6-4 0-11zM37 4q6 7 0 11q-6-4 0-11z"/><path fill="#ffc20e" d="M4 21h23v17H4z"/><path fill="#ef4b2b" d="M27 25h9l8 7v6H27z"/><circle cx="13" cy="39" r="5" fill="#fff"/><circle cx="35" cy="39" r="5" fill="#fff"/></svg></button>
+  <button id="to-rust" aria-label="Убрать ржавчину" title="Убрать ржавчину"><svg viewBox="0 0 48 48"><rect x="4" y="18" width="32" height="26" rx="4" fill="#c9d3da"/><path stroke="none" fill="#b5531c" d="M9 33q-2-7 5-8q6-1 6 4q7 1 4 7q-3 5-8 3q-6 1-7-6z"/><path fill="#9a6a40" d="M40 3l5 5-13 13-5-5z"/><path fill="#5b6975" d="M24 13l11 11-5 5-11-11z"/></svg></button>
+</nav>
 <div id="dock"></div>
 
 <script>
@@ -312,7 +329,8 @@ const fadeTo=v=>until(()=>{fade+=Math.sign(v-fade)*.05;if(Math.abs(fade-v)<.04){
 // На телефоне подсказка и список деталей не занимают место, а кнопки работы лежат поверх картинки
 const dockWatch=new MutationObserver(()=>{
   document.body.classList.toggle('free',!!dock.querySelector('.wait,.parts')||!dock.children.length);
-  document.body.classList.toggle('act',!!dock.querySelector('.big')&&!$('to-shop'))});
+  document.body.classList.toggle('rest',!!dock.querySelector('.story,#go,#again'));
+  document.body.classList.toggle('act',!!dock.querySelector('.big'))});
 dockWatch.observe(dock,{childList:true});
 let order=[...ORDER];
 function icon(k){
@@ -373,14 +391,14 @@ function fullPhone(){
   if(!matchMedia('(pointer:coarse)').matches||document.fullscreenElement||!el.requestFullscreen)return;
   el.requestFullscreen({navigationUI:'hide'}).then(()=>screen.orientation?.lock?.('landscape')).catch(()=>{});
 }
-const shopButtons=cls=>[['to-garage','Собрать машину','build'],['to-shop','Раскрасить машины','paint'],['to-wash','Помыть машины','wash'],['to-rust','Убрать ржавчину','rust']].map(([id,name,room])=>{const b=document.createElement('button');b.className='big alt '+cls;b.id=id;b.textContent=name;b.onclick=()=>openRoom(room);return b});
+for(const [id,room] of [['to-garage','build'],['to-shop','paint'],['to-wash','wash'],['to-rust','rust']])$(id).onclick=()=>openRoom(room);
 function openRoom(room){ // мойка откроется, когда ее построят
   if(room==='wash'&&!washReady()){audio();oops();say('Сначала построй автомойку! Она появится на базе рядом с гаражом.');$('story-wash')?.classList.add('hint');return}
   openShop(room)}
 const button=(id,label)=>new Promise(ok=>{
   const b=document.createElement('button');b.className='big';b.id=id;b.textContent=label;b.onclick=()=>{audio();fullPhone();ok()};
   const more=[];if(id==='go'){const o=document.createElement('button');o.className='big alt';o.id='other';o.textContent='Другая стройка';o.onclick=()=>{audio();menu()};more.push(o)}
-  const p=document.createElement('div');p.id='turn';p.textContent='Поверни телефон боком: машины станут крупнее!';dock.replaceChildren(p,b,...more,...shopButtons('half'))});
+  const p=document.createElement('div');p.id='turn';p.textContent='Поверни телефон боком: машины станут крупнее!';dock.replaceChildren(p,b,...more)});
 
 const shuffle=a=>{const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
 const oops=()=>{tone(180,0,.15,'triangle',.2);tone(140,.15,.2,'triangle',.2)};
@@ -589,8 +607,8 @@ async function menu(){
   say(WINTER?'С Новым годом, Андрюша! Что будем строить?':'Привет, Андрюша! Что будем строить?');
   const id=await new Promise(ok=>{
     dock.replaceChildren(...Object.entries(STORIES).map(([id,t])=>{
-      const b=document.createElement('button');b.className='card story';b.id='story-'+id;b.append(storyIcon(id),t.name+(store.done[id]?' ⭐':''));b.setAttribute('aria-label','Построить '+t.what);
-      b.onclick=()=>{audio();fullPhone();tone(660,0,.1,'triangle',.18);tone(880,.09,.14,'triangle',.18);ok(id)};return b}),...shopButtons('half'));
+      const b=document.createElement('button');b.className='card story';b.id='story-'+id;b.append(storyIcon(id),t.name);if(store.done[id])b.classList.add('built');b.setAttribute('aria-label','Построить '+t.what);
+      b.onclick=()=>{audio();fullPhone();tone(660,0,.1,'triangle',.18);tone(880,.09,.14,'triangle',.18);ok(id)};return b}));
   });
   if(id!==store.story)store.step=0;                               // ту же стройку продолжаем с начатого места
   store.story=id;save();begin(store.step);
