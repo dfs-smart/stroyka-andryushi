@@ -101,7 +101,7 @@ canvas{display:block}
 </head>
 <body>
 <header>
-  <h1>Андрюша и его строительная техника<small>версия 1.10</small></h1>
+  <h1>Андрюша и его строительная техника<small>версия 1.11</small></h1>
   <button id="say" aria-live="polite" title="Повторить">Привет! Что будем строить?</button>
   <button id="paint" class="tool" aria-label="Мастерская" title="Раскрасить или собрать машину"><svg viewBox="0 0 24 24"><path d="M4 4h13v6H4zM17 7h3v5h-8v3M10.5 15h3v6h-3z"/></svg></button>
   <button id="restart" class="tool" aria-label="Начать сначала" title="Начать сначала"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v5h5"/></svg></button>
@@ -1177,9 +1177,9 @@ function updateArm(a,dt){
   if(mode==='load'&&a.x<372)floor=GY-215;
   ty=Math.min(ty,floor-20);
   const dx=tx-a.x,dy=ty-a.y,sp=620*dt;
-  const xs=cross&&a.y>350?sp*.2:sp;
+  const xs=cross&&a.y>350?sp*.2:Math.abs(a.x-EXC_X)<TURN?sp*.7:sp;
   a.x+=clamp(dx,-xs,xs);a.y+=clamp(dy,-sp,sp);
-  a.f+=clamp((a.x<EXC_X?-1:1)-a.f,-dt*5,dt*5);
+  a.f=Math.sin(clamp((a.x-EXC_X)/TURN,-1,1)*Math.PI/2);
   if(work&&!cross){
     const touch=a.y>floor-32;
     if(mode==='dig'){
@@ -1650,7 +1650,7 @@ function craneBody(x,y,tip){ // поворотная часть и телеск�
 }
 
 /* Экскаватор. Стрела ломаная, на рукояти коромысло с тягой, которое подворачивает ковш */
-const B1=290,B2=235;
+const B1=290,B2=235, TURN=170;     // ближе TURN к оси ковш идет по дуге перед машиной, а не сквозь нее
 const loc=(x,y,a,u,v)=>[x+Math.cos(a)*u-Math.sin(a)*v,y+Math.sin(a)*u+Math.cos(a)*v];
 function bucket(full){ // начало координат: палец рукояти, зубья смотрят на кабину
   if(full){g.beginPath();g.moveTo(-6,2);g.bezierCurveTo(-34,-10,-64,24,-46,52);g.lineTo(-10,54);g.lineTo(16,20);g.closePath();fin('#7d5130',T);bolts([[-32,20],[-40,34],[-26,34]],2.6)}
@@ -1686,16 +1686,44 @@ function armAngles(px,py,t,s){
   const ex=px+Math.cos(a1)*B1,ey=py+Math.sin(a1)*B1,tx=px+Math.cos(a)*D,ty=py+Math.sin(a)*D;return {a1,ex,ey,tx,ty,a2:Math.atan2(ty-ey,tx-ex)}}
 const HOME=armAngles(34,-128,{x:215,y:-130},1); // поза, в которой экскаватор красят
 const drawExc=(...a)=>machine(()=>excBody(...a));
+// Кабина спереди: видна, пока экскаватор поворачивается
+function excFront(front,top,c,lit,m){
+  const lamp=m&&m.honk?'#fff':'#ffeaa0';
+  front(55,0,0,34,()=>{pp([[-34,-80],[-34,-139],[34,-139],[34,-80]],vol(c,-212,-80));for(const q of [-25,25])rr(q-6,-95,12,12,3,lamp,1.8);rr(-16,-90,32,5,2,'#20272c',1)});
+  front(41,14/65,-203,34,()=>{
+    pp([[-34,-138],[-34,-206],[34,-206],[34,-138]],vol(c,-212,-80));glass([[-28,-140],[-28,-201],[28,-201],[28,-140]]);
+    O(-15,-172,8,'#d9a07a',1);g.beginPath();g.arc(-15,-174,9,Math.PI,TAU);g.closePath();fin('#ffd21f',1.5);rr(-26,-163,22,22,6,'#ee6f1f',1.5);L(-25,-152,-5,-152,2.4,'#dfe2cf');
+    L(4,-142,22,-172,2,'#0e1215')});
+  top(-20,40,-211,34,lit)}
+// Контуры ковша и земли в нем: из них получается ширина ковша
+const SHELL=new Path2D('M-9 4L22 -4C48 2 58 24 50 44C44 62 24 68 4 66L-36 63L-36 54Q-16 36 -9 4Z'), SOIL=new Path2D('M-6 2C-34 -10 -64 24 -46 52L-10 54L16 20Z');
 function excBody(x,y,f,t,full,m){
   at(x,y,()=>contact(150));
-  const rot=m?m.rot:0,c=col('exc'),d=shade(c,.2),px=x+34*f,py=y-128,s=Math.sign(f||1),flip=Math.abs(f)<.12?.12:f;
+  // Поворот платформы: f это косинус угла, на полпути машина смотрит на нас. Боковой рисунок становится боковой стенкой объема
+  const sg=f<0?-1:1,fx=sg*Math.max(.04,Math.abs(f)),S=Math.sqrt(Math.max(0,1-f*f)),K=.2*S,turn=S>.02;
+  const side=(w,fn)=>{g.save();g.transform(fx,K*S,0,1,x-sg*w*S,y+K*w*(Math.abs(f)-1));fn();g.restore()};         // стенка на расстоянии w от середины
+  const front=(u,k,v0,w,fn)=>{g.save();g.transform(sg*S,-K*Math.abs(f),k*f,1+K*S*k,x+(u-k*v0)*f,y+K*((u-k*v0)*S-w));  // стенка, обращенная вперед: u на высоте v0, наклон k
+    moved(new DOMMatrix([7,0,0,1,-45*7,0]),fn);g.restore()};
+  const top=(u0,u1,v,w,c)=>{P([[u0,-1],[u1,-1],[u1,1],[u0,1]].map(([u,q])=>[x+u*f+q*sg*w*S,y+v+K*(u*S-q*w*Math.abs(f)-w)]),c,T)};
+  const base=look('exc').c,lit=mix(base,'#ffffff',.22),dim=mix(base,'#10171d',.16);
+  const aside=(o,fn)=>{g.save();const q=sg*o*S/fx;g.translate(q,-K*S*q);fn(o);g.restore()};                    // сдвиг вбок ровно по экрану
+  const thick=(w,path,c,m=new DOMMatrix())=>{ // толщина: срезы вплотную друг к другу, залитые за один раз
+    if(!turn)return;const all=new Path2D(),n=Math.ceil(2*w/(Math.abs(f)<.16?1.5:3));
+    for(let i=0;i<=n;i++){const q=sg*(w-2*w*i/n)*S/fx;all.addPath(path,shift(q,-K*S*q).multiply(m))}
+    g.fillStyle=c;g.fill(all)};
+  const poly=a=>{const q=new Path2D();a.forEach(p=>q.lineTo(p[0],p[1]));q.closePath();return q};
+  const arm=fn=>{g.save();g.transform(fx,K*S,0,1,x,y-K*46);fn();g.restore()};
+  t={x:Math.max(TURN,Math.abs(t.x-x)),y:t.y-y,curl:t.curl};
+  const rot=m?m.rot:0,c=col('exc'),d=shade(c,.2),px=34,py=-128,s=1;
   part('tracks',()=>{
     at(x,y,()=>tracks(rot));
     rr(x-44,y-66,88,14,3,DARK);for(let i=-36;i<40;i+=12)O(x+i,y-59,2,'#8d98a1')});
   const {a1,a2,ex,ey,tx,ty}=armAngles(px,py,t,s);
   const boom=fn=>moved(place(px,py,a1,s).multiply(place(34,-128,HOME.a1).inverse()),fn), stick=fn=>moved(place(ex,ey,a2,s).multiply(place(HOME.ex,HOME.ey,HOME.a2).inverse()),fn);
   const curl=t.curl??(full?.95:-.15), on1=(u,v)=>loc(px,py,a1,u,v*s), on2=(u,v)=>loc(ex,ey,a2,u,v*s);
-  part('engine',()=>at(x,y,()=>{
+  if(turn){front(52,0,0,46,()=>rr(-46,-80,92,12,3,DARK));top(-124,52,-80,46,'#4a545c');
+    front(-22,0,0,46,()=>pp([[-46,-80],[-46,-148],[46,-148],[46,-80]],vol(d,-148,-80)));top(-128,-22,-147,46,lit)}
+  part('engine',()=>side(46,()=>{
     rr(-124,-80,176,12,3,DARK);
     L(-54,-150,-54,-174,9,INK);L(-54,-150,-54,-173,5.5,'#8a959d');
     pp([[-78,-80],[-78,-148],[-22,-148],[-22,-80]],vol(c,-148,-80));
@@ -1703,35 +1731,39 @@ function excBody(x,y,f,t,full,m){
     g.beginPath();g.moveTo(-76,-80);g.lineTo(-128,-80);g.quadraticCurveTo(-140,-108,-128,-138);g.quadraticCurveTo(-124,-146,-112,-146);g.lineTo(-76,-146);g.closePath();fin(vol(d,-146,-80),T);   // противовес
     L(-132,-94,-80,-94,2,'rgba(20,30,40,.4)');L(-74,-152,-74,-162,3,'#8a959d');L(-26,-152,-26,-162,3,'#8a959d');L(-74,-162,-26,-162,3,'#8a959d');
     tape(-133,-92,14,10,'#f0b51d','#14191d');for(const y of [-128,-104])L(-74,y,-26,y,.9,'rgba(12,17,22,.5)');rr(-38,-126,5,9,1,'#20272c',1);
-    plate('exc',-104,-117,17,f);decal('exc',-50,-106,19,f)},0,flip,1));
+    plate('exc',-104,-117,17,f);decal('exc',-50,-106,19,f)}));
+  if(turn)excFront(front,top,c,lit,m);
+  arm(()=>{
   // два цилиндра подъема стрелы
-  part('cyl',()=>{const b=on1(138,-6);cyl(px+22*s,py+44,b[0],b[1],1.15)});
+  part('cyl',()=>{const b=on1(138,-6);for(const o of turn?[9,-9]:[0])aside(o,()=>cyl(px+22*s,py+44,b[0],b[1],1.15))});
   part('boom',()=>boom(()=>{
     const e=[[-12,-13],[40,-40],[112,-62],[158,-58],[226,-32],[296,-14],[300,8],[288,14],[222,4],[156,-12],[118,-14],[56,4],[-2,15]].map(p=>on1(...p));
+    thick(13,poly(e),dim);aside(-13,()=>{
     pp(e,vol(c,Math.min(ey,py)-40,py));
     const w=[[20,-14],[70,-32],[116,-40],[156,-36],[220,-15],[270,-3]].map(p=>on1(...p));g.beginPath();w.forEach((p,i)=>i?g.lineTo(...p):g.moveTo(...p));g.lineWidth=2;g.strokeStyle='rgba(20,30,40,.32)';g.stroke();
     const h=[[50,-42],[112,-58],[156,-54],[222,-29]].map(p=>on1(...p));g.beginPath();h.forEach((p,i)=>i?g.lineTo(...p):g.moveTo(...p));g.lineWidth=2.4;g.strokeStyle='rgba(255,255,255,.5)';g.stroke();
-    pp([[104,-58],[122,-78],[134,-76],[140,-58]].map(p=>on1(...p)),d);O(...on1(138,-6),6,'#aeb8c0',2);O(px,py,10,'#aeb8c0',2)}));
+    pp([[104,-58],[122,-78],[134,-76],[140,-58]].map(p=>on1(...p)),d);O(...on1(138,-6),6,'#aeb8c0',2);O(px,py,10,'#aeb8c0',2)})}));
   part('boom',()=>{const a=on1(60,-40),b=on1(150,-66),e=on1(262,-36);for(const k of [0,3])hose(a[0],a[1]+k,b[0],b[1]+k,-6),hose(b[0],b[1]+k,e[0],e[1]+k,-5)});
   if(!only&&look('exc').g)lights(look('exc').g,[[10,-24],[74,-46],[138,-58],[206,-36],[280,-14]].map(p=>on1(...p)),15,.08);
   part('stick',()=>stick(()=>{
-    pp([[-52,-8],[-44,-20],[-8,-27],[34,-27],[90,-20],[B2+4,-11],[B2+10,0],[B2+4,10],[90,14],[10,20],[-20,14],[-50,4]].map(p=>on2(...p)),vol(c,Math.min(ey,ty)-30,Math.max(ey,ty)));
+    const q=[[-52,-8],[-44,-20],[-8,-27],[34,-27],[90,-20],[B2+4,-11],[B2+10,0],[B2+4,10],[90,14],[10,20],[-20,14],[-50,4]].map(p=>on2(...p));thick(10,poly(q),dim);aside(-10,()=>{
+    pp(q,vol(c,Math.min(ey,ty)-30,Math.max(ey,ty)));
     const w=[[-30,-6],[40,-8],[200,-1]].map(p=>on2(...p));g.beginPath();w.forEach((p,i)=>i?g.lineTo(...p):g.moveTo(...p));g.lineWidth=2;g.strokeStyle='rgba(20,30,40,.32)';g.stroke();
-    pp([[16,-26],[26,-40],[38,-38],[44,-25]].map(p=>on2(...p)),d);O(ex,ey,10,'#aeb8c0',2)}));
+    pp([[16,-26],[26,-40],[38,-38],[44,-25]].map(p=>on2(...p)),d);O(ex,ey,10,'#aeb8c0',2)})}));
   // ковш поворачивается вокруг пальца рукояти
   const ear=[26*s,-8],th=curl*s,earW=[tx+ear[0]*Math.cos(th)-ear[1]*Math.sin(th),ty+ear[0]*Math.sin(th)+ear[1]*Math.cos(th)],rock=on2(B2-34,-38);
-  part('bucket',()=>{at(tx,ty,()=>bucket(full),th,s,1);O(tx,ty,7,'#aeb8c0',2);O(earW[0],earW[1],5.5,'#aeb8c0',2)});
+  part('bucket',()=>{if(full)thick(32,SOIL,'#7d5130',place(tx,ty,th));thick(34,SHELL,'#56616a',place(tx,ty,th));aside(-34,()=>at(tx,ty,()=>bucket(full),th,s,1));O(tx,ty,7,'#aeb8c0',2);O(earW[0],earW[1],5.5,'#aeb8c0',2)});
   part('cyl',()=>{
     const r0=on2(B2-40,0);for(const [p,q] of [[r0,rock],[rock,earW]]){L(p[0],p[1],q[0],q[1],11,INK);L(p[0],p[1],q[0],q[1],6.6,'#8a959d')}
     const b=on2(28,-34);cyl(b[0],b[1],rock[0],rock[1]);O(r0[0],r0[1],4.5,'#aeb8c0',2);
-    const u=on1(126,-72),v=on2(-46,-8);cyl(u[0],u[1],v[0],v[1],1.1)});
-  part('cab',()=>at(x,y,()=>{
+    const u=on1(126,-72),v=on2(-46,-8);cyl(u[0],u[1],v[0],v[1],1.1)})});
+  part('cab',()=>side(34,()=>{
     g.beginPath();g.moveTo(-22,-80);g.lineTo(-22,-202);g.quadraticCurveTo(-21,-212,-11,-212);g.lineTo(30,-212);g.quadraticCurveTo(38,-211,41,-203);g.lineTo(55,-138);g.lineTo(55,-80);g.closePath();fin(vol(c,-212,-80),T);
     pp([[-19,-128],[-19,-207],[34,-207],[52,-138],[52,-96],[-1,-96],[-1,-128]],'#23292d',1.4);glass([[-15,-134],[-15,-202],[-4,-202],[-4,-134]]);glass([[2,-101],[2,-202],[31,-202],[47,-137],[47,-101]]);
     g.save();g.beginPath();g.moveTo(3,-102);g.lineTo(3,-201);g.lineTo(31,-201);g.lineTo(46,-137);g.lineTo(46,-102);g.closePath();g.clip();driver(18,-160);g.restore();
     L(-12,-122,-5,-122,3.5,INK);L(-17,-116,-17,-190,3,'#c9d1d6');rr(-14,-116,20,28,2,mix(c,'#1a2430',.1),1.5);
     L(44,-198,56,-190,2.5,INK);rr(52,-192,7,22,3,'#2b3238');beacon('exc',-4,-219);
-    rr(30,-222,12,11,3,m&&m.honk?'#fff':'#ffeaa0',1.8);rr(42,-94,12,12,3,m&&m.honk?'#fff':'#ffeaa0',1.8)},0,flip,1));
+    rr(30,-222,12,11,3,m&&m.honk?'#fff':'#ffeaa0',1.8);rr(42,-94,12,12,3,m&&m.honk?'#fff':'#ffeaa0',1.8)}));
 }
 
 /* ---------- Новый год: гирлянды и зима ---------- */
