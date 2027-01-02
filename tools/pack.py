@@ -15,4 +15,7 @@ Path(out).write_bytes(struct.pack('<I',len(j))+j+data)
 print(len(at),'фраз',len(seen),'записей',round((4+len(j)+len(data))/1e6,2),'МБ; без записи:',miss)
 if len(sys.argv)>4:
     s=open(game,encoding='utf-8').read();assert s.count('<script>')==1
+    s=re.sub(r'<link rel="manifest"[^>]*>\n','',s)
+    mime={'.png':'image/png','.webp':'image/webp'}
+    s=re.sub(r'foto/[\w-]+(\.png|\.webp)',lambda m:'data:'+mime[m[1]]+';base64,'+base64.b64encode((Path(game).parent/m[0]).read_bytes()).decode(),s)   # фото тоже внутрь файла
     open(sys.argv[4],'w',encoding='utf-8',newline='\n').write(s.replace('<script>','<script type="text/plain" id="voice-pack">'+base64.b64encode(Path(out).read_bytes()).decode()+'</script>\n<script>'))
