@@ -10,7 +10,8 @@ for p in P:
     if not f.exists(): miss.append(p);continue
     if h not in seen: b=f.read_bytes();seen[h]=[len(data),len(b)];data+=b
     at[re.sub(r'\.$','',re.sub('[«»]','',p)).lower()]=seen[h]
-b=(Path(__file__).parent/'mama.mp3').read_bytes();at['голос мамы']=[len(data),len(b)];data+=b   # живая запись, диктор ее не заменяет
+for k,f in {'голос мамы':'mama','дорожная фреза':'mama-mill','асфальтоукладчик':'mama-paver'}.items(): # записи мамы звучат вместо диктора
+    b=(Path(__file__).parent/(f+'.mp3')).read_bytes();at[k]=[len(data),len(b)];data+=b
 j=json.dumps(at,ensure_ascii=False,separators=(',',':')).encode()
 Path(out).write_bytes(struct.pack('<I',len(j))+j+data)
 print(len(at),'фраз',len(seen),'записей',round((4+len(j)+len(data))/1e6,2),'МБ; без записи:',miss)

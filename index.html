@@ -111,7 +111,7 @@ body:not(:has(.story)) #to-call{display:none!important}#to-call.ring{background:
 <body>
 <header>
   <img id="me" src="foto/face.webp" alt="Андрюша в каске" draggable="false">
-  <h1>Андрюша и его строительная техника<small>версия 1.14</small></h1>
+  <h1>Андрюша и его строительная техника<small>версия 1.15</small></h1>
   <button id="say" aria-live="polite" title="Повторить">Привет! Что будем строить?</button>
   <button id="paint" class="tool" aria-label="Мастерская" title="Раскрасить или собрать машину"><svg viewBox="0 0 24 24"><path d="M4 4h13v6H4zM17 7h3v5h-8v3M10.5 15h3v6h-3z"/></svg></button>
   <button id="restart" class="tool" aria-label="Начать сначала" title="Начать сначала"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v5h5"/></svg></button>
@@ -335,7 +335,7 @@ const clipKey=t=>t.replace(/[«»]/g,'').replace(/\.$/,'').toLowerCase();
 const packing=(async()=>{try{
   const own=$('voice-pack');let b;                                  // в файле для игры без интернета запись лежит прямо на странице
   if(own){b=Uint8Array.from(atob(own.textContent.trim()),c=>c.charCodeAt(0)).buffer;own.remove()}
-  else{const q=await fetch('voice.bin?v=1.14');if(!q.ok)return;b=await q.arrayBuffer()}
+  else{const q=await fetch('voice.bin?v=1.15');if(!q.ok)return;b=await q.arrayBuffer()}
   const n=new DataView(b).getUint32(0,true);pack={at:JSON.parse(new TextDecoder().decode(new Uint8Array(b,4,n))),b,from:4+n}
 }catch{}})();
 const clip=t=>{const [at,n]=pack.at[clipKey(t)];return new Promise((ok,no)=>ac.decodeAudioData(pack.b.slice(pack.from+at,pack.from+at+n),ok,no))};
@@ -377,7 +377,7 @@ function choose(){
         audio();
         if(k===right){horn(k);dock.replaceChildren();ok(k);return}
         b.classList.remove('no');void b.offsetWidth;b.classList.add('no');tone(180,0,.15,'triangle',.2);tone(140,.15,.2,'triangle',.2);
-        say(done?CAR[k].name+': моя работа уже сделана!':early(k));
+        say(done?CAR[k].name+'. Моя работа уже сделана!':early(k));
         if(++miss>1)$('car-'+right).classList.add('hint');
       };
       return b;
@@ -386,7 +386,7 @@ function choose(){
   });
 }
 const HOUSE1='Сначала построим дом, а потом займёмся дорогой!', before=k=>S.step<=AT(k);
-const early=k=>here()==='house'?EARLY[k]():PLAN.slice(S.step).some(w=>carOf(w)===k)?CAR[k].name+': моя работа будет чуть позже. '+tale().ask[PLAN[S.step]]:CAR[k].name+' сейчас не нужен. '.replace('не нужен',/а$/.test(CAR[k].name)?'не нужна':'не нужен')+tale().ask[PLAN[S.step]];
+const early=k=>here()==='house'?EARLY[k]():PLAN.slice(S.step).some(w=>carOf(w)===k)?CAR[k].name+'. Моя работа будет чуть позже. '+tale().ask[PLAN[S.step]]:CAR[k].name+'. Сейчас эта машина не нужна. '+tale().ask[PLAN[S.step]];
 const EARLY={
   exc:()=>'Экскаватору нужна ровная площадка. Её делает другая машина!',
   truck:()=>'Самосвалу пока нечего возить. Сначала надо выкопать землю!',
@@ -627,7 +627,7 @@ async function play(){
   while(S.step<PLAN.length){
     order.sort(()=>Math.random()-.5);const ask=tale().ask[PLAN[S.step]];say(ask);if(call&&!S.step)talk('Внимание, Андрюша! Говорит диспетчер. '+ask); // на экране короче: карточкам нужно место
     const k=await choose();
-    say(CAR[k].name+' едет!');note(CAR[k].name+(call?' едет на вызов':' едет на стройку'));
+    say(CAR[k].name+'. Уже едет!');note(CAR[k].name+(call?' едет на вызов':' едет на стройку'));
     await WORK[PLAN[S.step]]();await sleep(2);
     S.step++;if(!call){store.step=S.step;save()}
   }
@@ -883,7 +883,7 @@ function startJob(first){
   shop.job={stage:need||room==='wash'?0:3,last:null,shine:0,cells:[],total:0};
   if(room==='wash'){const j=shop.job;j.mud=layer();if(need)stamp(j.mud,mud(k));j.foam=layer();j.drops=layer()}
   else shop.job.rust=rustLayer(k,need?0:2),need||onLayer(shop.job.rust,()=>g.clearRect(-SHOP.ox,-SHOP.oy,SHOP.w,SHOP.h));
-  if(shop.job.stage===3){say(CAR[k].name+': ржавчины нет, всё в порядке!');jobDock();return}
+  if(shop.job.stage===3){say(CAR[k].name+'. Ржавчины нет, всё в порядке!');jobDock();return}
   jobCells();say((room==='wash'&&!need?'Эта машина чистая, но помыть её можно ещё раз. ':'')+ROOMS[room].say[0]);jobDock()}
 function jobCells(){countCells();shop.job.cells=shop.cells;shop.job.total=shop.total}
 function jobDock(){

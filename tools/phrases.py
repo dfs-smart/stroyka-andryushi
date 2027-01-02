@@ -23,9 +23,7 @@ def phrases(path):
         for x in re.findall(r'[^.!?]+[.!?]+',m[1]):
             x=x.strip()
             if re.match('[А-ЯЁ]',x) and len(re.findall('[а-яё]',x))>1: P.add(x)
-    for n in names:
-        fem=n[-1]=='а'
-        for t in ['%s едет!','%s.','%s: моя работа уже сделана!','%s: моя работа будет чуть позже.','%s сейчас не '+('нужна.' if fem else 'нужен.'),'%s: ржавчины нет, всё в порядке!']: add(t%n)
+    for n in names: add(n+'.')
     for n in signs: add('Это знак «%s».'%n);add('Знак «%s».'%n)
     for n,a,t in bins: add('Этот мусоровоз приехал %s.'%a);add('А мусоровоз приехал %s!'%a);add('Тут %s.'%n.lower());add(n+'!');add('Ищи %s бак!'%t)
     for n,b in items: add('%s: %s.'%(n,what[b]))
