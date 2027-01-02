@@ -72,6 +72,8 @@ body:has(#again):not(.shop) #hooray{display:block;animation:rise .6s ease-out,sw
 .rest:not(.shop) #tools{display:flex}.rest #paint{display:none}body:has(.story) #restart{display:none}
 #tools button{flex:0 1 84px;height:60px;border-radius:16px;background:#fff;box-shadow:0 5px 0 var(--deep);display:grid;place-items:center;padding:4px}
 #tools button:active{transform:translateY(3px);box-shadow:0 2px 0 var(--deep)}
+body:not(:has(.story)) #to-call{display:none!important}#to-call.ring{background:#ffd21f;animation:ring 2.4s infinite}
+@keyframes ring{0%,40%,100%{transform:none}5%,15%,25%{transform:rotate(-7deg)}10%,20%,30%{transform:rotate(7deg)}}
 #tools svg{width:46px;height:46px;stroke:var(--ink);stroke-width:2.200;stroke-linejoin:round;stroke-linecap:round}
 @keyframes hop{to{transform:translateY(-8px)}}
 @keyframes no{25%{transform:translateX(-9px)}75%{transform:translateX(9px)}}
@@ -103,13 +105,13 @@ body:has(#again):not(.shop) #hooray{display:block;animation:rise .6s ease-out,sw
   body.act #dock{grid-area:s;align-self:end;justify-self:stretch;z-index:2;background:none;justify-content:space-between;pointer-events:none;padding:0 14px 12px}
   body.act #dock .big{pointer-events:auto;width:auto;min-width:150px;height:68px}body.act #dock .big:is(:only-child,#turn + :last-child){margin-left:auto}}
 @media(max-width:700px) and (max-height:480px) and (orientation:landscape){.rest #say{font-size:14px;padding:4px 10px}.card.story{font-size:11.5px}}
-@media(prefers-reduced-motion:reduce){body:has(#again):not(.shop) #hooray{animation:none}.card.hint,.card.no{animation:none}.card.no{outline:5px solid var(--hot)}}
+@media(prefers-reduced-motion:reduce){#to-call.ring{animation:none}body:has(#again):not(.shop) #hooray{animation:none}.card.hint,.card.no{animation:none}.card.no{outline:5px solid var(--hot)}}
 </style>
 </head>
 <body>
 <header>
   <img id="me" src="foto/face.webp" alt="Андрюша в каске" draggable="false">
-  <h1>Андрюша и его строительная техника<small>версия 1.13</small></h1>
+  <h1>Андрюша и его строительная техника<small>версия 1.14</small></h1>
   <button id="say" aria-live="polite" title="Повторить">Привет! Что будем строить?</button>
   <button id="paint" class="tool" aria-label="Мастерская" title="Раскрасить или собрать машину"><svg viewBox="0 0 24 24"><path d="M4 4h13v6H4zM17 7h3v5h-8v3M10.5 15h3v6h-3z"/></svg></button>
   <button id="restart" class="tool" aria-label="Начать сначала" title="Начать сначала"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v5h5"/></svg></button>
@@ -119,6 +121,7 @@ body:has(#again):not(.shop) #hooray{display:block;animation:rise .6s ease-out,sw
   <img id="hooray" src="foto/clap.webp" alt="Андрюша хлопает" draggable="false">
   <button id="prev" class="inshop" aria-label="Предыдущая машина">◀</button><button id="next" class="inshop" aria-label="Следующая машина">▶</button><button id="room" class="inshop">Собрать</button><button id="ready" class="inshop">Готово</button></main>
 <nav id="tools" aria-label="Гараж">
+  <button id="to-call" aria-label="Вызов диспетчера" title="Вызов диспетчера"><svg viewBox="0 0 48 48"><path fill="none" d="M17 14V3"/><rect x="12" y="13" width="24" height="32" rx="5" fill="#ff5a1f"/><rect x="17" y="18" width="14" height="8" rx="2" fill="#bfe9fa"/><path fill="none" d="M18 32h12M18 38h12M37 5q5 4 5 10M33 8q3 2 3 5"/></svg></button>
   <button id="to-garage" aria-label="Собрать машину" title="Собрать машину"><svg viewBox="0 0 48 48"><path fill="#9fb0bd" d="M32 5a11 11 0 0 0-11 15L6 35a5 5 0 0 0 7 7l15-15A11 11 0 0 0 42 13l-7 7-6-2-2-6z"/><path fill="#ffc20e" d="M37 30l6 3.500v7L37 44l-6-3.500v-7z"/><circle cx="37" cy="37" r="2.600" fill="#fff"/></svg></button>
   <button id="to-shop" aria-label="Раскрасить машины" title="Раскрасить машины"><svg viewBox="0 0 48 48"><path fill="none" d="M34 13h8v11H23v6"/><rect x="5" y="6" width="30" height="14" rx="4" fill="#ef4b2b"/><rect x="18.500" y="29" width="9" height="15" rx="3" fill="#ffc20e"/></svg></button>
   <button id="to-wash" aria-label="Помыть машины" title="Помыть машины"><svg viewBox="0 0 48 48"><path fill="#4db4ec" d="M11 4q6 7 0 11q-6-4 0-11zM24 2q6 7 0 11q-6-4 0-11zM37 4q6 7 0 11q-6-4 0-11z"/><path fill="#ffc20e" d="M4 21h23v17H4z"/><path fill="#ef4b2b" d="M27 25h9l8 7v6H27z"/><circle cx="13" cy="39" r="5" fill="#fff"/><circle cx="35" cy="39" r="5" fill="#fff"/></svg></button>
@@ -185,14 +188,27 @@ STORIES.wash={name:'Автомойка',what:'автомойку',plan:['dozer',
     {x:1060,b:GY-4,w:320,h:232,t:'wback'},{x:935,b:GY-4,w:54,h:200,t:'wbrush'},{x:1185,b:GY-4,w:54,h:200,t:'wbrush'},{x:1060,b:GY-234,w:344,h:50,t:'wroof'},{x:1290,b:GY-4,w:70,h:190,t:'wtank'}],
     done:'Ура! Автомойка готова! Теперь она стоит на базе рядом с гаражом, и там можно мыть машины.',
     ask:{dozer:'Построим автомойку! Кто разровняет для неё площадку?',exc:'Кто выкопает яму под фундамент?',truck:'Куча земли мешает. Кто её увезёт?',mixer:'Кто зальёт крепкий пол для мойки?',crane:'Пол готов! Кто поставит стену, щётки и крышу?',first:'Автомойка готова! Каток приехал весь в грязи. Кого помоем первым?'}};
+/* ---------- Вызовы диспетчера: короткие задания, за каждое медаль. Стройка при этом ждет ---------- */
+const WINTER=[11,0,1].includes(new Date().getMonth());             // с декабря по февраль в игре снег и ёлка, гирлянды доступны всегда
+let call='', lastCall='';
+const HOLE=[24,35];                // клетки дороги, где яма
+const CALLS={
+  pit:{plan:['mill','paver','roller'],done:'Ямы больше нет, дорога ровная! Машины снова едут.',
+    ask:{mill:'На дороге большая яма, машинам не проехать! Кто срежет разбитый асфальт?',paver:'Разбитый асфальт убрали. Кто положит новый?',roller:'Новый асфальт мягкий. Кто его укатает?'}},
+  snow:{plan:['plow'],done:'Улица чистая! Машины снова едут.',
+    ask:{plow:WINTER?'Улицу засыпало снегом! Кто его сгребёт?':'Дождь намыл на улицу грязь! Кто её сгребёт?'}},
+  bins:{plan:['bins'],done:'Баки пустые, во дворе чисто!',ask:{bins:'Во дворе полные баки, мусор вываливается! Кого позовём?'}},
+  tree:{plan:['haul','lift'],pieces:[{x:1150,b:GY-118,w:290,h:110,t:'log'}],done:'Дорога свободна! Машины снова едут.',
+    ask:{haul:'На дорогу упало дерево! Кто сможет его увезти?',lift:'Самосвал ждёт груз. Дерево тяжёлое! Кто поднимет его в кузов?'}}};
+for(const k in CALLS)CALLS[k]={shift:0,cells:94,pit:HPIT,pieces:[],far:1290,right:1510,...CALLS[k]};
 let CELLS=47, EXT=0;               // длина дороги в клетках; EXT: насколько она длиннее обычной
 let PIT=HPIT, PIECES=STORIES.house.pieces, PLAN=STORIES.house.plan, SHIFT=0, ROAD0=-60;
-const CARID={test:'truck',gravel:'truck',signs:'truck',first:'roller'}, carOf=w=>CARID[w]||w;    // самосвал приезжает на стройку и с другой работой
-const AT=w=>PLAN.indexOf(w), tale=()=>STORIES[store.story];
+const CARID={test:'truck',gravel:'truck',signs:'truck',first:'roller',plow:'dozer',bins:'garb',haul:'truck',lift:'crane'}, carOf=w=>CARID[w]||w;    // самосвал приезжает на стройку и с другой работой
+const AT=w=>PLAN.indexOf(w), here=()=>call||store.story, tale=()=>call?CALLS[call]:STORIES[store.story];
 const CELL=20;
 
 let S, M, ptr={x:0,y:0,down:false}, time=0, parts=[], held={}, cam=745, fade=0, waiters=[], mode='', lastInput=0;
-let store={step:0,story:'house',done:{},houses:[],mute:false,look:{},built:{},skin:{},signs:[],dirt:{},rust:{truck:1,exc:1}};
+let store={step:0,story:'house',done:{},houses:[],mute:false,look:{},built:{},skin:{},signs:[],dirt:{},rust:{truck:1,exc:1},medals:{}};
 try{store=Object.assign(store,JSON.parse(localStorage.getItem('stroyka')||'{}'))}catch(e){}
 // До версии 1.4 этапов было шесть: переводим сохраненный номер в новый порядок
 if(store.v!==2){const s=store.step|0;store.step=s<1?0:s<5?s+1:s+3;store.v=2}
@@ -201,17 +217,18 @@ const save=()=>{try{localStorage.setItem('stroyka',JSON.stringify(store))}catch(
 
 // Площадка в состоянии «выполнено n этапов»
 function setup(n){
-  const T0=tale(),st=store.story;PIT=T0.pit;PIECES=T0.pieces;PLAN=T0.plan;SHIFT=T0.shift;ROAD0=SHIFT-60;CELLS=T0.cells||47;EXT=(CELLS-47)*CELL;
+  const T0=tale(),st=here();PIT=T0.pit;PIECES=T0.pieces;PLAN=T0.plan;SHIFT=T0.shift;ROAD0=SHIFT-60;CELLS=T0.cells||47;EXT=(CELLS-47)*CELL;
   M={};ORDER.forEach(k=>M[k]={on:false,x:-300,tx:-300,dir:1,rot:0,honk:0});
   const past=k=>AT(k)>=0&&n>AT(k);
-  S={step:n,menu:false,cars:[],want:-1,hit:false,gate:0,water:past('mixer')&&st==='bridge'?1:0,sand:st==='play'&&past('truck')?1:0,sq:0,cut:0,dug:Array(PIT.cols).fill(past('exc')?PIT.rows:0),heap:n===AT('truck')?1:0,load:0,cargo:'#7d5130',angle:0,fill:0,
+  S={step:n,menu:false,cars:[],want:-1,hit:false,gate:0,water:past('mixer')&&st==='bridge'?1:0,sand:st==='play'&&past('truck')?1:0,sq:0,cut:0,dug:Array(PIT.cols).fill(past('exc')?PIT.rows:0),heap:n===AT('truck')&&!call?1:0,load:0,cargo:'#7d5130',angle:0,fill:0,
     mix:0,pour:past('mixer')?1:0,pouring:false,drum:0,placed:past('crane')?PIECES.length:0,
-    land:Array.from({length:22},(_,i)=>past('dozer')?0:i<9?46*Math.sin(Math.PI*(i+.5)/9):i<15?-30*Math.sin(Math.PI*(i-8.5)/6):40*Math.sin(Math.PI*(i-14.5)/7)),carry:0,
-    surf:Array.from({length:CELLS},(_,i)=>past('paver')||st==='play'||st==='wash'?2:past('gravel')||st==='bridge'?1:st==='park'||st==='road'&&i>=30?3:past('mill')?1:0),light:'red',tr:null,muck:0,brush:0,road:Array.from({length:CELLS},()=>n===AT('roller')?rnd(.4,.55):0),spin:0,hop:0,
+    land:Array.from({length:22},(_,i)=>past('dozer')||call?0:i<9?46*Math.sin(Math.PI*(i+.5)/9):i<15?-30*Math.sin(Math.PI*(i-8.5)/6):40*Math.sin(Math.PI*(i-14.5)/7)),carry:0,
+    surf:Array.from({length:CELLS},(_,i)=>call?call==='pit'&&i>=HOLE[0]&&i<HOLE[1]?0:2:past('paver')||st==='play'||st==='wash'?2:past('gravel')||st==='bridge'?1:st==='park'||st==='road'&&i>=30?3:past('mill')?1:0),light:'red',tr:null,muck:0,brush:0,road:Array.from({length:CELLS},()=>n===AT('roller')?rnd(.4,.55):0),spin:0,hop:0,
     signs:st==='house'&&past('mill')&&n<=AT('roller')||st==='road'&&past('signs')?[...store.signs]:[],
-    trash:[],bins:[],kind:null,picked:null,sel:null,up:0,miss:0,pressing:false,end:n>=PLAN.length,party:0,wall:WALLS[store.houses.length%WALLS.length],
+    snow:Array.from({length:62},(_,i)=>call==='snow'?34+12*Math.sin(i*.9)+8*Math.sin(i*2.3):0),trash:[],bins:[],kind:null,picked:null,sel:null,up:0,miss:0,pressing:false,end:n>=PLAN.length,party:0,wall:WALLS[store.houses.length%WALLS.length],
     arm:{x:EXC_X+250,y:330,tx:EXC_X+250,ty:330,f:1,full:false,curl:-.15,dump:0},
     hook:{x:650,y:260,tx:650,ty:260,held:false,sw:0,vs:0,deploy:0}};
+  if(call==='bins'){const full=shuffle(BINS).slice(0,2);S.bins=BINS.map(b=>({...b,open:full.includes(b)?1:0,shake:0,over:full.includes(b)}))}
   if(n===AT('truck'))Object.assign(M.exc,{on:true,x:EXC_X,tx:EXC_X});
   parts=[];held={};mode='';cam=745;fade=0;waiters=[];
 }
@@ -290,20 +307,21 @@ const STRESS=Object.fromEntries(`вОсемь девятИ дЕвять авто
 срЕзать стАвится стАвить стАнут стАрая стАрый стеклА стеклО стеклОм стеклЯнная стенА стЕну стЕны стоИт стоЯнка стоЯнке стоЯнки стоЯнку стоЯт стоЯть стрелА стрелЕ стрелУ
 стрОим строИтель стрОить стрОйка стрОйку сЫпать сЫплет сюдА такИм такОй телефОн телефОна тепЕрь тЕхника толкАй трЕщинах тУу убирАем убрАли убрАть увезтИ увОзит ударЕний
 уезжАет ужЕ укатАет укатАй укАтывать уклАдчик уклАдывай упАсть урА устрОйстве уступИ фиолЕтовая фонарИ фонАрь фрезА фундАмент ходИть хотЯт чЕрез четЫре чИнят чИстая чИсто
-чИстый чтОбы чужИм шкОла шлагбАумом щЕбень щЕбня экскавАтор экскавАтора экскавАтору Эта Это Этом Этот Эту Яма Ямах Яму Ямы`.split(/\s+/).map(w=>[w.toLowerCase(),w.search(/[А-Я]/)]));
+чИстый чтОбы чужИм шкОла шлагбАумом щЕбень щЕбня экскавАтор экскавАтора экскавАтору Эта Это Этом Этот Эту Яма Ямах Яму Ямы
+бАзу большАя внимАние вывАливается вЫзов говорИт дворЕ дЕрево диспЕтчер зАпись засЫпало зацепИ мАмы медАль мигАет намЫл настрОйки опустИ пОлные проЕхать пустЫе разбИтый рАция свобОдна смОжет снЕгом твоЯ тОлько Улица Улицу упАло вернУться`.split(/\s+/).map(w=>[w.toLowerCase(),w.search(/[А-Я]/)]));
 // Голоса понимают разные знаки, поэтому нужный вариант выбирают на слух в настройке голоса
 const MARKS=[w=>w,(w,i)=>w.slice(0,i+1)+'\u0301'+w.slice(i+1),(w,i)=>w.slice(0,i+1)+"'"+w.slice(i+1),(w,i)=>w.slice(0,i)+'+'+w.slice(i)];
 const stressed=(text,kind=store.mark??1)=>text.replace(/[а-яё]+/gi,w=>{const i=STRESS[w.toLowerCase()];return i===undefined?w:MARKS[kind](w,i)});
 const unstressed=text=>(text.match(/[а-яё]+/gi)||[]).filter(w=>!/ё/i.test(w)&&w.match(/[аеиоуыэюя]/gi)?.length>1&&!(w.toLowerCase() in STRESS));
 const asked=new Set();             // все, что голос уже говорил: для проверки словаря
-function talk(text){
+function talk(text,mama){            // mama: после фразы мама говорит «Молодец, Андрюша!»
   asked.add(text);
   hush();if(store.mute)return;
   const my=talkNo,parts=(text.match(/[^.!?]+[.!?]*/g)||[]).map(t=>t.trim());
   if(!ac){greet=text;return}                                       // до первого нажатия браузер звук не пускает
   if(store.tts===1){phoneVoice(parts);return}
   // Запись еще качается: ждем немного, потом говорит телефон
-  Promise.race([packing,new Promise(ok=>setTimeout(ok,4000))]).then(()=>my===talkNo&&(pack&&parts.every(t=>pack.at[clipKey(t)])?playClips(parts,my):phoneVoice(parts)));
+  Promise.race([packing,new Promise(ok=>setTimeout(ok,4000))]).then(()=>my===talkNo&&(pack&&parts.every(t=>pack.at[clipKey(t)])?playClips(mama&&pack.at[MAMA]?[...parts,MAMA]:parts,my):phoneVoice(parts)));
 }
 function phoneVoice(parts){
   if(!synth)return;
@@ -311,12 +329,13 @@ function phoneVoice(parts){
   for(const t of parts){const u=new SpeechSynthesisUtterance(stressed(t));u.lang='ru-RU';if(voice)u.voice=voice;u.rate=.98;u.pitch=1.03;synth.speak(u)}
 }
 /* ---------- Записанная озвучка: voice.bin = длина оглавления, оглавление {фраза:[начало,длина]}, mp3 подряд ---------- */
+const MAMA='голос мамы';
 let pack=null, talkNo=0, saying=[], greet='';
 const clipKey=t=>t.replace(/[«»]/g,'').replace(/\.$/,'').toLowerCase();
 const packing=(async()=>{try{
   const own=$('voice-pack');let b;                                  // в файле для игры без интернета запись лежит прямо на странице
   if(own){b=Uint8Array.from(atob(own.textContent.trim()),c=>c.charCodeAt(0)).buffer;own.remove()}
-  else{const q=await fetch('voice.bin?v=1.9');if(!q.ok)return;b=await q.arrayBuffer()}
+  else{const q=await fetch('voice.bin?v=1.14');if(!q.ok)return;b=await q.arrayBuffer()}
   const n=new DataView(b).getUint32(0,true);pack={at:JSON.parse(new TextDecoder().decode(new Uint8Array(b,4,n))),b,from:4+n}
 }catch{}})();
 const clip=t=>{const [at,n]=pack.at[clipKey(t)];return new Promise((ok,no)=>ac.decodeAudioData(pack.b.slice(pack.from+at,pack.from+at+n),ok,no))};
@@ -326,7 +345,7 @@ async function playClips(parts,my){
   let t=ac.currentTime+.03;for(const b of bufs){const q=ac.createBufferSource();q.buffer=b;q.connect(ac.destination);q.start(t);saying.push(q);t+=b.duration+.12}
 }
 function hush(){talkNo++;synth?.cancel();for(const q of saying)try{q.stop()}catch{}saying=[]}
-function say(text){$('say').textContent=text;talk(text)}
+function say(text,mama){$('say').textContent=text;talk(text,mama)}
 
 /* ---------- Ожидания сценария: сброс списка останавливает сценарий ---------- */
 const until=fn=>new Promise(ok=>waiters.push({fn,ok}));
@@ -367,7 +386,7 @@ function choose(){
   });
 }
 const HOUSE1='Сначала построим дом, а потом займёмся дорогой!', before=k=>S.step<=AT(k);
-const early=k=>store.story==='house'?EARLY[k]():PLAN.slice(S.step).some(w=>carOf(w)===k)?CAR[k].name+': моя работа будет чуть позже. '+tale().ask[PLAN[S.step]]:CAR[k].name+' сейчас не нужен. '.replace('не нужен',/а$/.test(CAR[k].name)?'не нужна':'не нужен')+tale().ask[PLAN[S.step]];
+const early=k=>here()==='house'?EARLY[k]():PLAN.slice(S.step).some(w=>carOf(w)===k)?CAR[k].name+': моя работа будет чуть позже. '+tale().ask[PLAN[S.step]]:CAR[k].name+' сейчас не нужен. '.replace('не нужен',/а$/.test(CAR[k].name)?'не нужна':'не нужен')+tale().ask[PLAN[S.step]];
 const EARLY={
   exc:()=>'Экскаватору нужна ровная площадка. Её делает другая машина!',
   truck:()=>'Самосвалу пока нечего возить. Сначала надо выкопать землю!',
@@ -400,6 +419,7 @@ function fullPhone(){
   if(!matchMedia('(pointer:coarse)').matches||document.fullscreenElement||!el.requestFullscreen)return;
   el.requestFullscreen({navigationUI:'hide'}).then(()=>screen.orientation?.lock?.('landscape')).catch(()=>{});
 }
+$('to-call').onclick=answerCall;
 for(const [id,room] of [['to-garage','build'],['to-shop','paint'],['to-wash','wash'],['to-rust','rust']])$(id).onclick=()=>openRoom(room);
 function openRoom(room){ // мойка откроется, когда ее построят
   if(room==='wash'&&!washReady()){audio();oops();say('Сначала построй автомойку! Она появится на базе рядом с гаражом.');$('story-wash')?.classList.add('hint');return}
@@ -439,6 +459,24 @@ async function placeSigns(){
 const leave=async k=>{await drive(k,Math.min(-500,M[k].x-400));M[k].on=false};
 
 /* ---------- Сценарий ---------- */
+async function emptyBins(list){ // за каждым баком приезжает свой мусоровоз
+  const full=new Set(shuffle(['paper','plastic','mixed']).slice(0,Math.random()<.5?1:2)); // эти мусоровозы приедут почти полными; стекло не прессуют
+  for(const b of shuffle(list)){
+    S.kind=b;S.sq=0;Object.assign(M.garb,{x:-300,dir:-1});note('Едет мусоровоз '+b.ask);await drive('garb',270);
+    say('Этот мусоровоз приехал '+b.ask+'. Какой бак ему отдать?');note('Нажми на бак с такой же наклейкой');
+    S.miss=0;S.picked=null;mode='pick';await until(()=>S.picked);mode='';thud();
+    await until(()=>{b.x=Math.max(522,b.x-7);return b.x===522});
+    say(b.name+'! Держи кнопку, поднимай бак.');buttons(['bin','Поднять бак']);
+    mode='bin';await until(()=>S.up>=1);b.over=false;
+    if(full.has(b.id)){
+      say('Ой, кузов полный, мусор не помещается! Включи пресс, он всё сожмёт.');buttons(['press','Включить пресс']);
+      mode='press';await until(()=>S.sq>=1);S.pressing=false;thud();win();say('Готово! Мусор стал плоским, и в кузове снова есть место.');note('Пресс сжал мусор');await sleep(2.6);
+    }
+    mode='';note('Бак опускается');
+    await until(()=>S.up<=0);const home=BINS.find(q=>q.id===b.id).x;await until(()=>{b.x=Math.min(home,b.x+7);return b.x===home});
+    tone(784,0,.2,'triangle',.2);note('Мусоровоз уезжает');await leave('garb');
+  }
+}
 const WORK={
   async dozer(){
     await drive('dozer',700);
@@ -448,10 +486,10 @@ const WORK={
   },
   async exc(){
     await drive('exc',EXC_X);
-    say({house:'Копай яму для дома!',bridge:'Копай русло для речки!',play:'Копай яму для песочницы!',wash:'Копай яму под фундамент!'}[store.story]+' Веди ковш пальцем: набери землю и высыпь её в кучу.');note('Веди пальцем или мышкой: ковш едет следом');
+    say({house:'Копай яму для дома!',bridge:'Копай русло для речки!',play:'Копай яму для песочницы!',wash:'Копай яму под фундамент!'}[here()]+' Веди ковш пальцем: набери землю и высыпь её в кучу.');note('Веди пальцем или мышкой: ковш едет следом');
     mode='dig';await until(()=>S.dug.every(d=>d===PIT.rows)&&!S.arm.full);mode='';
     S.arm.tx=EXC_X+250;S.arm.ty=330;
-    win();say((store.story==='bridge'?'Русло готово!':'Яма готова!')+' Стрела, рукоять и ковш поработали отлично!');
+    win();say((here()==='bridge'?'Русло готово!':'Яма готова!')+' Стрела, рукоять и ковш поработали отлично!');
   },
   async truck(){
     Object.assign(M.truck,{x:-300,dir:-1});await drive('truck',210);
@@ -465,14 +503,14 @@ const WORK={
     win();say('Овраг засыпан! Теперь тут ровная полянка.');
     await until(()=>S.angle<=0);await sleep(1.2);await drive('truck',-4950);
     await fadeTo(1);M.truck.on=false;cam=745;await fadeTo(0);
-    if(store.story==='play'){
+    if(here()==='play'){
       S.load=1;S.angle=0;S.cargo='#e0bd78';Object.assign(M.truck,{x:-450,dir:-1});note('Самосвал везёт песок');await drive('truck',PIT.x-168);
       say('Теперь насыпь в яму чистый песок. Держи кнопку!');buttons(['sand','Сыпать песок']);
       mode='sand';await until(()=>S.sand>=1);mode='';win();say('Песочница полная! Можно лепить куличи.');note('Кузов опускается');await until(()=>S.angle<=0);await sleep(1);await leave('truck');
     }
   },
   async mixer(){
-    const br=store.story==='bridge';
+    const br=here()==='bridge';
     Object.assign(M.mixer,{x:-300,dir:-1});await drive('mixer',715);
     say('Сначала перемешай бетон, чтобы не застыл. Держи кнопку, крути барабан!');buttons(['spin','Крутить барабан']);
     mode='spin';await until(()=>S.mix>=1);
@@ -482,7 +520,7 @@ const WORK={
     if(br){say('Пускаем речку!');noise(2,900,.2);await until(()=>(S.water=Math.min(1,S.water+.008))>=1);await sleep(1)}
   },
   async crane(){
-    const st=store.story;
+    const st=here();
     await drive('crane',430);say('Кран выставляет опоры, чтобы не упасть.');note('Опоры на землю');
     await until(()=>S.hook.deploy>=1||!(S.hook.deploy+=.012));thud();
     say({house:'Подцепи крюком стену',bridge:'Подцепи крюком балку',park:'Подцепи крюком будку',play:'Подцепи крюком грибок для песочницы',road:'Подцепи крюком светофор',wash:'Подцепи крюком стену'}[st]+' и поставь на светлое место!');note('Веди пальцем или мышкой: крюк едет следом');
@@ -492,8 +530,8 @@ const WORK={
     await drive('crane',-300);M.crane.on=false;if(st==='park')await parkCars();
   },
   async mill(){
-    if(store.story==='house'){await placeSigns();say('Знаки стоят! Теперь можно ремонтировать дорогу.')}
-    const from=ROAD0+S.surf.filter(v=>!v).length*CELL-60;                                  // правый край старого асфальта
+    if(here()==='house'){await placeSigns();say('Знаки стоят! Теперь можно ремонтировать дорогу.')}
+    const from=ROAD0+(S.surf.lastIndexOf(0)+1)*CELL-60;                                  // правый край старого асфальта
     note('Дорожная фреза едет');
     Object.assign(M.mill,{x:-300,dir:-1});await drive('mill',from);
     S.load=S.angle=0;S.cargo='#59636b';Object.assign(M.truck,{x:-450,dir:-1});note('Самосвал подъезжает под ленту');await drive('truck',from-300);
@@ -502,8 +540,8 @@ const WORK={
     win();say('Старый асфальт срезан! Его переработают и сделают новый.');await sleep(2.4);await leave('truck');await leave('mill');
   },
   async paver(){
-    Object.assign(M.paver,{x:-300,dir:-1});await drive('paver',770+SHIFT+EXT);
-    S.load=1;S.angle=S.hop=0;S.cargo='#30373d';Object.assign(M.truck,{x:-450,dir:-1});note('Самосвал везёт горячий асфальт');await drive('truck',475+SHIFT+EXT);
+    Object.assign(M.paver,{x:-300,dir:-1});const at0=call?ROAD0+HOLE[1]*CELL+40:770+SHIFT+EXT;await drive('paver',at0);
+    S.load=1;S.angle=S.hop=0;S.cargo='#30373d';Object.assign(M.truck,{x:-450,dir:-1});note('Самосвал везёт горячий асфальт');await drive('truck',at0-295);
     say('Сначала насыпь горячий асфальт в бункер. Держи кнопку!');buttons(['tip','Поднять кузов']);
     mode='tip';await until(()=>S.hop>=1);
     tone(880,0,.2,'triangle');say('Бункер полный! Теперь укладывай новый асфальт.');buttons(['pave','Класть асфальт']);
@@ -514,9 +552,9 @@ const WORK={
     await drive('roller',20+SHIFT);
     say('Асфальт ещё горячий и мягкий. Укатай его катком!');buttons(['back','◀ Назад'],['fwd','Вперёд ▶']);
     mode='roll';await until(()=>S.road.every(h=>h<.06));mode='';S.road.fill(0);
-    win();say(store.story==='house'?'Дорога гладкая! Открываем движение, знаки убираем.':'Асфальт гладкий и твёрдый! Отличная работа!');note('Каток уезжает');await sleep(1.6);
+    win();say(here()==='house'?'Дорога гладкая! Открываем движение, знаки убираем.':'Асфальт гладкий и твёрдый! Отличная работа!');note('Каток уезжает');await sleep(1.6);
     while(S.signs.length){S.signs.pop();tone(600,0,.1,'triangle',.15);await sleep(.5)}
-    store.signs=[];await drive('roller',-300);M.roller.on=false;
+    if(!call)store.signs=[];await drive('roller',-300);M.roller.on=false;
   },
   async garb(){
     S.bins=BINS.map(b=>({...b,open:0,shake:0}));
@@ -524,22 +562,7 @@ const WORK={
     say('Рассортируй мусор! Смотри на наклейки: бумага, пластик, стекло и остальное.');note('Перетащи мусор в бак с нужной наклейкой');
     S.miss=0;mode='sort';await until(()=>S.trash.every(t=>t.in>=1));mode='';
     win();say('Всё разложено правильно! Теперь баки заберут мусоровозы.');await sleep(3);
-    const full=new Set(shuffle(['paper','plastic','mixed']).slice(0,Math.random()<.5?1:2)); // эти мусоровозы приедут почти полными; стекло не прессуют
-    for(const b of shuffle(S.bins)){
-      S.kind=b;S.sq=0;Object.assign(M.garb,{x:-300,dir:-1});note('Едет мусоровоз '+b.ask);await drive('garb',270);
-      say('Этот мусоровоз приехал '+b.ask+'. Какой бак ему отдать?');note('Нажми на бак с такой же наклейкой');
-      S.miss=0;S.picked=null;mode='pick';await until(()=>S.picked);mode='';thud();
-      await until(()=>{b.x=Math.max(522,b.x-7);return b.x===522});
-      say(b.name+'! Держи кнопку, поднимай бак.');buttons(['bin','Поднять бак']);
-      mode='bin';await until(()=>S.up>=1);
-      if(full.has(b.id)){
-        say('Ой, кузов полный, мусор не помещается! Включи пресс, он всё сожмёт.');buttons(['press','Включить пресс']);
-        mode='press';await until(()=>S.sq>=1);S.pressing=false;thud();win();say('Готово! Мусор стал плоским, и в кузове снова есть место.');note('Пресс сжал мусор');await sleep(2.6);
-      }
-      mode='';note('Бак опускается');
-      await until(()=>S.up<=0);const home=BINS.find(q=>q.id===b.id).x;await until(()=>{b.x=Math.min(home,b.x+7);return b.x===home});
-      tone(784,0,.2,'triangle',.2);note('Мусоровоз уезжает');await leave('garb');
-    }
+    await emptyBins(S.bins);
     S.kind=null;win();say('Чисто! Из бумаги, пластика и стекла сделают новые вещи.');await sleep(3);S.bins=[];
   },
   async gravel(){
@@ -558,6 +581,18 @@ const WORK={
     S.muck=1;S.brush=0;Object.assign(M.roller,{x:-300,dir:1});await drive('roller',1060);
     say('Каток весь в грязи! Держи кнопку: щётки крутятся, пена летит!');buttons(['suds','Включить мойку']);
     mode='suds';await until(()=>S.muck<=0);mode='';win();say('Каток чистый и блестит! Автомойка работает.');note('Мойка проверена');await sleep(2.4);await drive('roller',1900);M.roller.on=false;
+  },
+  async plow(){
+    await drive('dozer',90);say('Держи кнопку! Бульдозер сгребёт всё с дороги отвалом.');buttons(['plow','Вперёд ▶']);
+    mode='plow';await until(()=>S.snow.every(h=>!h));mode='';win();note('Бульдозер уезжает');await sleep(.6);await leave('dozer');
+  },
+  async bins(){await emptyBins(S.bins.filter(b=>b.over));S.kind=null},
+  async haul(){Object.assign(M.truck,{x:1900,dir:-1});await drive('truck',1080);say('Самосвал на месте!');note('Самосвал ждёт груз')},
+  async lift(){
+    await drive('crane',430);say('Кран выставляет опоры, чтобы не упасть.');note('Опоры на землю');await until(()=>S.hook.deploy>=1||!(S.hook.deploy+=.012));thud();
+    say('Зацепи крюком дерево и опусти его в кузов!');note('Веди пальцем или мышкой: крюк едет следом');
+    mode='crane';await until(()=>S.placed===PIECES.length);mode='';win();say('Дерево в кузове! Самосвал его увезёт.');note('Самосвал увозит дерево');await sleep(1.6);
+    S.hook.tx=600;S.hook.ty=200;M.truck.tx=2100;await until(()=>S.hook.deploy<=0||(S.hook.deploy-=.012)<=0);S.hook.deploy=0;await until(()=>M.truck.x===2100);M.truck.on=false;await leave('crane');
   },
   async signs(){
     Object.assign(M.truck,{x:-450,dir:1});S.load=0;await drive('truck',330);say('Самосвал привёз знаки. Расставим их вдоль дороги!');note('Выгружаем знаки');await sleep(2.6);await leave('truck');
@@ -590,30 +625,44 @@ async function parkCars(){
 
 async function play(){
   while(S.step<PLAN.length){
-    order.sort(()=>Math.random()-.5);say(tale().ask[PLAN[S.step]]);
+    order.sort(()=>Math.random()-.5);const ask=tale().ask[PLAN[S.step]];say(ask);if(call&&!S.step)talk('Внимание, Андрюша! Говорит диспетчер. '+ask); // на экране короче: карточкам нужно место
     const k=await choose();
-    say(CAR[k].name+' едет!');note(CAR[k].name+' едет на стройку');
+    say(CAR[k].name+' едет!');note(CAR[k].name+(call?' едет на вызов':' едет на стройку'));
     await WORK[PLAN[S.step]]();await sleep(2);
-    S.step++;store.step=S.step;save();
+    S.step++;if(!call){store.step=S.step;save()}
   }
+  if(call){medalTime();return}
   soilCars();finale();
+}
+// Рация: сначала вызовы, за которые медали еще нет
+function answerCall(){
+  const all=Object.keys(CALLS),fresh=all.filter(k=>!store.medals[k]);
+  audio();fullPhone();for(let i=0;i<3;i++)noise(.07,2600,.2);tone(1200,0,.08,'square',.06);tone(1500,.1,.12,'square',.06);
+  call=lastCall=shuffle(fresh.length?fresh:all.filter(k=>k!==lastCall))[0];setup(0);play();
+}
+async function medalTime(){
+  store.medals={...store.medals,[call]:(store.medals[call]|0)+1};save();
+  S.won=time;mode='medal';win();sleep(.5).then(win);say(tale().done+' Медаль твоя, Андрюша!',true);
+  await button('again','На базу');menu();
 }
 async function finale(){
   S.end=true;stand(10,store.story==='park'?838:880,[GY-6,GY+166]);
   if(store.story==='park'&&!S.cars.length)S.cars=AUTOS.map(([c],i)=>({c,kind:i%3,slot:i,x:SLOT(i),tx:SLOT(i),on:true}));
   S.arm={x:0,y:0,f:1};win();sleep(.5).then(win);
-  say(tale().done+(washReady()&&store.story!=='wash'?' Машины испачкались, их можно помыть!':' Нажимай на машины, они посигналят.'));
+  say(tale().done+(washReady()&&store.story!=='wash'?' Машины испачкались, их можно помыть!':' Нажимай на машины, они посигналят.'),true);
   mode='end';
   await button('again','Новая стройка');newHouse();
 }
 function newHouse(){
+  if(call){menu();return}
   if(S.end){if(store.story==='house'){store.houses.push(S.wall);if(store.houses.length>60)store.houses.splice(0,6)}store.done={...store.done,[store.story]:(store.done[store.story]|0)+1}}
   store.step=0;store.signs=[];save();menu();
 }
 // Главная: все машины стоят на базе, ребенок выбирает, что строить
 async function menu(){
-  setup(0);S.menu=true;S.end=false;stand(20,1430,[GY+14,GY+228]);mode='menu';
-  say(WINTER?'С Новым годом, Андрюша! Что будем строить?':'Привет, Андрюша! Что будем строить?');
+  call='';setup(0);S.menu=true;S.end=false;stand(20,1430,[GY+14,GY+228]);mode='menu';
+  const hi=WINTER?'С Новым годом, Андрюша! Что будем строить?':'Привет, Андрюша! Что будем строить?',calls=Object.keys(CALLS).some(k=>!store.medals[k]);
+  $('to-call').classList.toggle('ring',calls);$('say').textContent=hi;talk(hi+(calls?' Если мигает рация, нажми на неё!':''));
   const id=await new Promise(ok=>{
     dock.replaceChildren(...Object.entries(STORIES).map(([id,t])=>{
       const b=document.createElement('button');b.className='card story';b.id='story-'+id;b.append(storyIcon(id),t.name);if(store.done[id])b.classList.add('built');b.setAttribute('aria-label','Построить '+t.what);
@@ -632,7 +681,7 @@ function storyIcon(id){
   if(id==='park')AUTOS.slice(0,4).forEach(([q],i)=>at(1010+i*140,GY-4,()=>auto(q,0,i%3),0,1.25,1.25));
   g=old;S.end=keep;return c;
 }
-function begin(n){setup(n);play()}
+function begin(n){call='';setup(n);play()}
 
 /* ---------- Мастерская: краска, номер, наклейка, мигалка, сигнал ---------- */
 // Мастерская рисуется поверх стройки, а сама стройка в это время стоит на паузе
@@ -1023,6 +1072,7 @@ function drawBuild(){
   const b=shop.b,k=shop.k,z=zoom(),X=SHOP.x,Y=SHOP.y-4,run=b.phase==='test'&&isHeld('test');
   for(const x of [22,1086])R(x,404,382,14,3,'#9a6a40');
   L(1005,150,960,172,2,INK);L(1005,150,1050,172,2,INK);R(917,172,176,176,4,'#9a6a40',3);photo('photo',926,181,158,158);   // снимок с настоящим экскаватором
+  g.fillStyle='rgba(10,20,30,.25)';Object.keys(CALLS).forEach((id,i)=>medal(id,560+i*92,232,32,!!store.medals[id]));
   g.fillStyle='rgba(10,20,30,.25)';g.beginPath();g.ellipse(464,Y+4,56,9,0,0,TAU);g.fill();photo('stand',404,Y-247,121,250);
   const put=(p,x,y,s)=>g.drawImage(p.img,x-p.w*s/2,y-p.h*s/2,p.w*s,p.h*s);
   g.save();g.translate(X,Y+(b.phase==='test'&&!calm?Math.sin(time*(run?60:40))*1.2:0));g.scale(z,z);
@@ -1068,8 +1118,8 @@ function updateDozer(dt){
 }
 function updateMill(dt){
   if(!isHeld('cut'))return false;
-  const m=M.mill,t=M.truck,old=m.x;m.x=m.tx=Math.max(-110,m.x-(EXT?150:105)*dt);t.x=t.tx=m.x-300;m.rot+=old-m.x;t.rot+=old-m.x;S.spin+=dt*9;
-  S.surf=S.surf.map((v,i)=>!v&&ROAD0+(i+.5)*CELL>m.x+45?1:v);S.load=S.surf.filter(v=>v===1).length/S.surf.filter(v=>v<3).length;
+  const m=M.mill,t=M.truck,old=m.x;m.x=m.tx=Math.max(-110,m.x-(call?55:EXT?150:105)*dt);t.x=t.tx=m.x-300;m.rot+=old-m.x;t.rot+=old-m.x;S.spin+=dt*9;
+  S.surf=S.surf.map((v,i)=>!v&&ROAD0+(i+.5)*CELL>m.x+45?1:v);S.load=S.surf.filter(v=>v===1).length/S.surf.filter(v=>v<2).length;
   dirt(m.x-244,GY-228,1,'#59636b',5,GY-165);if(Math.random()<.5)dirt(m.x+48,GY-4,1,'#8d98a1',90);if(Math.random()<.3)noise(.2,1500,.12);
   return true;
 }
@@ -1079,6 +1129,10 @@ function updateGravel(dt){
   m.x=m.tx=Math.max(ROAD0-190,m.x-(EXT?190:125)*dt);m.rot+=old-m.x;S.surf=S.surf.map((v,i)=>v===1||ROAD0+(i+.5)*CELL>m.x+150?1:v);
   S.load=Math.max(.08,1-S.surf.filter(v=>v===1).length/CELLS);dirt(m.x+165,GY-45,3,'#8d979d',20,GY-2);if(Math.random()<.3)noise(.2,1300,.13);return true;
 }
+function updatePlow(dt){ // снег перед отвалом собирается в вал
+  if(!isHeld('plow'))return false;
+  const m=M.dozer,old=m.x;m.x=m.tx=Math.min(SNOW0+S.snow.length*CELL-118,m.x+125*dt);m.rot+=m.x-old;
+  S.snow=S.snow.map((h,i)=>{if(h&&SNOW0+(i+.5)*CELL<m.x+130){S.carry+=h*3;dirt(m.x+150,GY-40,2,SNOW,110,GY-2);return 0}return h});if(Math.random()<.15)noise(.25,700,.1);return true}
 function updateTest(dt){
   const m=M.truck;if(!isHeld('go'))return false;const old=m.x;m.x=m.tx=Math.min(1420,m.x+120*dt);m.rot+=m.x-old;
   if(m.x>900&&m.x<1220&&Math.random()<.04)tone(rnd(90,130),0,.25,'sawtooth',.04);return true;
@@ -1092,9 +1146,9 @@ function updatePave(dt){
     return true;
   }
   if(!isHeld('pave'))return false;
-  const old=m.x;m.x=m.tx=Math.max(-170+SHIFT,m.x-(EXT?170:105)*dt);t.x=t.tx=m.x-295;m.rot+=old-m.x;t.rot+=old-m.x;
+  const old=m.x;m.x=m.tx=Math.max(-170+SHIFT,m.x-(call?75:EXT?170:105)*dt);t.x=t.tx=m.x-295;m.rot+=old-m.x;t.rot+=old-m.x;
   S.surf=S.surf.map((v,i)=>{if(v>1||ROAD0+(i+.5)*CELL<m.x+112)return v;S.road[i]=rnd(.4,.55);return 2});
-  const done=S.surf.filter(v=>v>1).length/CELLS;S.load=Math.max(0,.5-done*.8);S.hop=done<.62?1:Math.max(.08,1-(done-.62)*2.4);
+  const done=1-S.surf.filter(v=>v<2).length/(call?HOLE[1]-HOLE[0]:CELLS);S.load=Math.max(0,.5-done*.8);S.hop=done<.62?1:Math.max(.08,1-(done-.62)*2.4);
   if(Math.random()<.15)noise(.25,500,.08);
   return true;
 }
@@ -1111,7 +1165,7 @@ function pickBin(b){
 function updateBins(dt){
   for(const b of S.bins){
     b.shake=Math.max(0,b.shake-dt);
-    const want=S.trash.some(t=>t.fly===b&&t.in<1)||S.drag&&binAt(S.drag.x,S.drag.y-20)===b||S.picked===b&&S.up>.35;
+    const want=b.over||S.trash.some(t=>t.fly===b&&t.in<1)||S.drag&&binAt(S.drag.x,S.drag.y-20)===b||S.picked===b&&S.up>.35;
     b.open=clamp(b.open+(want?1:-1)*dt*5,0,1);
   }
   for(const t of S.trash){
@@ -1160,12 +1214,13 @@ function update(dt){
   if(mode==='mill')busy=updateMill(dt)||busy;
   if(mode==='tip'||mode==='pave')busy=updatePave(dt)||busy;
   if(mode==='gravel')busy=updateGravel(dt)||busy;
+  if(mode==='plow')busy=updatePlow(dt)||busy;
   if(mode==='test')busy=updateTest(dt)||busy;
   if(S.tr)busy=updateCross(dt)||busy;
   if(mode==='suds'&&isHeld('suds')){S.muck-=dt/5;S.brush+=dt*9;busy=true;if(Math.random()<.3)noise(.25,2200,.1);if(Math.random()<.5)dirt(1060,GY-20,1,'#8b6a45',40,GY-2)}
   if(S.cars.length&&!S.end)busy=updateAutos(dt)||busy;
   if(S.bins.length)busy=updateBins(dt)||busy;
-  if(S.end&&!calm&&Math.random()<dt*22&&S.party<9){S.party+=dt;
+  if((S.end||mode==='medal')&&!calm&&Math.random()<dt*22&&S.party<9){S.party+=dt;
     parts.push({x:rnd(100,1400),y:-60,vx:rnd(-40,40),vy:rnd(60,140),r:rnd(6,11),c:WALLS[Math.floor(rnd(0,6))],life:6,slow:true})}
   for(const p of parts){p.life-=dt;p.vy+=(p.slow?20:620)*dt;p.x+=p.vx*dt;p.y+=p.vy*dt}
   parts=parts.filter(p=>p.life>0&&(p.slow||p.y<p.floor));
@@ -1214,13 +1269,13 @@ function updateHook(dt){
   if(!h.held&&near(PALLET_X,GY,34)){h.held=true;tone(500,0,.08,'square',.08);tone(760,.08,.1,'square',.08)}
   else if(h.held&&near(p.x,p.b,40)){h.held=false;h.sw=h.vs=0;S.placed++;thud();dirt(p.x,p.b,10,'#d9d2c5',60);tone(784,.1,.25,'triangle',.2);
     h.ty=h.y-60;h.tx=h.x;
-    const next={house:{3:'Теперь крыша! Поднимай повыше.'},bridge:{3:'Теперь арка! Она держит мост.'},park:{1:'Теперь фонарь!',3:'И знак стоянки!'},play:{1:'Теперь горка!',2:'А теперь качели!',3:'И ракета!'},road:{1:'Теперь фонарь!',2:'А теперь остановка!',3:'И ещё один фонарь!'},wash:{1:'Теперь щётка!',2:'И вторая щётка!',3:'Теперь крыша! Поднимай повыше.',4:'И бак с водой!'}}[store.story][S.placed];if(next)say(next)}
+    const next={house:{3:'Теперь крыша! Поднимай повыше.'},bridge:{3:'Теперь арка! Она держит мост.'},park:{1:'Теперь фонарь!',3:'И знак стоянки!'},play:{1:'Теперь горка!',2:'А теперь качели!',3:'И ракета!'},road:{1:'Теперь фонарь!',2:'А теперь остановка!',3:'И ещё один фонарь!'},wash:{1:'Теперь щётка!',2:'И вторая щётка!',3:'Теперь крыша! Поднимай повыше.',4:'И бак с водой!'}}[here()]?.[S.placed];if(next)say(next)}
   return Math.abs(dx)+Math.abs(dy)>1;
 }
 function updateRoller(dt){
-  const m=M.roller,v=steer(m),old=m.x;m.x=m.tx=clamp(m.x+v*(EXT?400:230)*dt,15+SHIFT,800+SHIFT+EXT);m.rot+=m.x-old;
+  const m=M.roller,v=steer(m),old=m.x;m.x=m.tx=clamp(m.x+v*(EXT&&!call?400:230)*dt,15+SHIFT,800+SHIFT+EXT);m.rot+=m.x-old;
   if(v)S.road=S.road.map((h,i)=>{
-    const x=ROAD0+(i+.5)*CELL;return [-78,78].some(d=>Math.abs(m.x+d-x)<24)?Math.max(0,h-dt*(EXT?2.2:1.1)):h});
+    const x=ROAD0+(i+.5)*CELL;return [-78,78].some(d=>Math.abs(m.x+d-x)<24)?Math.max(0,h-dt*(EXT&&!call?2.2:1.1)):h});
   return m.x!==old;
 }
 /* ---------- Краска ---------- */
@@ -1394,7 +1449,7 @@ Object.assign(SIGNS,{
   works:{road:1,name:'Дорожные работы',ask:'Впереди рабочие чинят дорогу! Какой знак поставим?'},
   s40:{road:1,name:'Скорость не больше сорока',ask:'Ехать быстрее сорока нельзя! Какой знак поставим?'},
   light:{road:1,name:'Впереди светофор',ask:'Скоро перекрёсток, и там горит красный, жёлтый или зелёный! Какой знак поставим?'}});
-const signPool=()=>Object.keys(SIGNS).filter(id=>!!SIGNS[id].road===(store.story==='road'));
+const signPool=()=>Object.keys(SIGNS).filter(id=>!!SIGNS[id].road===(here()==='road'));
 const SIGN_X=[90,370,650], signX=()=>tale().signX||SIGN_X;
 function roadSign(id){ // знаки другой формы: ромб, треугольник, восьмиугольник, квадрат
   const K='#111',RED='#e30613',tri=(f=1)=>{P([[0,-96*f],[98,74*f],[-98,74*f]],RED,3);P([[0,-62*f],[69,57*f],[-69,57*f]],'#fff',0)};
@@ -1778,7 +1833,6 @@ function excBody(x,y,f,t,full,m){
 }
 
 /* ---------- Новый год: гирлянды и зима ---------- */
-const WINTER=[11,0,1].includes(new Date().getMonth());             // с декабря по февраль в игре снег и ёлка, гирлянды доступны всегда
 const LIGHTS=[null,['#ff3b30','#ffd21f','#35d05a','#3aa0ff','#ff6ad5'],['#ffd76a','#fff0b8'],['#8fd8ff','#ffffff','#4a9dff'],['#ff3b30','#35d05a']];
 function lights(kind,pts,step=15,sag=.13){ // провод провисает между точками, лампочки мигают по очереди
   const C=LIGHTS[kind];if(!C)return;let n=0;g.save();g.lineCap='round';
@@ -1836,7 +1890,10 @@ function tree(x,s){at(x,GY,()=>{R(-9,-70,18,72,4,'#8a5a3a',0);O(0,-110,50,'#4fa6
 const bar=(x1,y1,x2,y2,w,c)=>{L(x1,y1,x2,y2,w+2.4,EDGE);L(x1,y1,x2,y2,w,c)};
 function newPiece(p){
   const w=p.w,h=p.h,t=p.t;if(washPiece(p))return;
-  if(t==='deck'){rr(-w/2,-h,w,h,1,'#8d979d');rr(-w/2,-h,w,6,1,'#c3cacd');rr(-w/2,-6,w,6,1,'#aab3b8');for(let x=-w/2+14;x<w/2;x+=20)L(x,-h+7,x,-7,1.6,'#4b555c')}
+  if(t==='log'){ // упавшая елка
+    rr(-w/2,-62,w-40,20,4,'#7a5230',2);for(const [x,q] of [[-w/2,-76],[-w/2-8,-54],[-w/2+2,-32]])L(-w/2+12,-52,x-6,q,6,'#6a4528');
+    for(const [a,b,k] of [[-78,40,54],[-14,98,44],[50,w/2,32]]){pp([[a,-52-k],[b,-52],[a,-52+k],[a+12,-52+k*.4],[a+2,-52],[a+12,-52-k*.4]],'#2f7d46',2);if(WINTER)pp([[a,-52-k],[b,-52],[a+20,-52-k*.45]],'#f3f8fb',0)}
+  }else if(t==='deck'){rr(-w/2,-h,w,h,1,'#8d979d');rr(-w/2,-h,w,6,1,'#c3cacd');rr(-w/2,-6,w,6,1,'#aab3b8');for(let x=-w/2+14;x<w/2;x+=20)L(x,-h+7,x,-7,1.6,'#4b555c')}
   else if(t==='archL'||t==='archR'){at(0,0,()=>{
     const y=x=>-14-(h-18)*Math.sin((x+80)/160*Math.PI/2);
     for(let x=-60;x<=76;x+=27)bar(x,y(x),x,-8,3,'#dfe5e8');
@@ -1898,7 +1955,7 @@ function sideRoad(){ // поперечная дорога уходит вдал�
   const ready=AT('roller')<S.step||S.end,y=448;P([[1040,GY-5],[1230,GY-5],[1152,y],[1122,y]],ready?'#3d464e':'#8b5a32',0);if(!ready)return;
   for(let i=0;i<5;i++){const a=i/5,b=a+.11,q=t=>{const u=1-(1-t)*(1-t);return [lerp(1135,1137,u),lerp(GY-6,y,u),lerp(5,1,u)]},A=q(a),B=q(b);P([[A[0]-A[2],A[1]],[A[0]+A[2],A[1]],[B[0]+B[2],B[1]],[B[0]-B[2],B[1]]],'#fff',0)}}
 function drawCross(){
-  if(store.story!=='road'||!(AT('roller')<S.step||S.end))return;
+  if(here()!=='road'||!(AT('roller')<S.step||S.end))return;
   for(let x=935;x<1012;x+=15){g.fillStyle='#fff';g.fillRect(x,GY-6,8,13)}g.fillStyle='#fff';g.fillRect(900,GY-6,5,13);
   const t=S.tr;if(!t)return;
   if(t.k==='car')at(t.x,GY-3,()=>auto(t.c,t.x,t.kind),0,1.35,1.35);
@@ -1924,7 +1981,7 @@ function river(){ // опоры в опалубке и вода между бе�
 }
 const person2=x=>at(x,-GY+2,()=>person(0,44,'#d6331f','#6b4226',0,true));
 function chuteFlow(){ // длинный лоток ведет бетон к опоре
-  if(mode!=='pour'||store.story!=='bridge')return;const i=S.pour<.5?0:1,x=[1007,1113][i],y=GY-22,top=lerp(GY+PIT.h,GY+34,clamp(S.pour*2-i,0,1));
+  if(mode!=='pour'||here()!=='bridge')return;const i=S.pour<.5?0:1,x=[1007,1113][i],y=GY-22,top=lerp(GY+PIT.h,GY+34,clamp(S.pour*2-i,0,1));
   L(930,GY-88,x+2,y,17,INK);L(930,GY-88,x+2,y,12,'#8a959d');L(930,GY-91,x+2,y-3,4,'#c3cbd0');
   if(S.pouring){L(x,y,x,top,15+Math.sin(time*30)*2,'#b9bfc4');O(x,top,14,'#d5dade')}
 }
@@ -1951,14 +2008,44 @@ function yardScene(x0,x1,y0,y1){ // база: все машины на стоя�
   if(store.done.wash)at(215,GY-22,()=>STORIES.wash.pieces.forEach(p=>piece(p,p.x-1060,p.b-GY+4)),0,.98,.98);
   at(850,GY-24,()=>{P([[-250,0],[-250,-190],[0,-245],[250,-190],[250,0]],vol('#8fa3b0',-245,0),3);for(let x=-230;x<250;x+=20)L(x,-186,x,0,1.2,'rgba(20,35,50,.18)');
     for(const x of [-210,-65,80]){R(x,-128,130,128,2,'#5d6d78',3);for(let y=-114;y<0;y+=16)L(x+3,y,x+127,y,1.6,'rgba(255,255,255,.2)')}
-    R(-105,-196,210,42,6,'#0f5fae',3);g.fillStyle='#fff';g.font='800 26px Rubik,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('БАЗА АНДРЮШИ',0,-174);
-    for(const x of [-14,14])L(x,-230,x,-262,5,'#39434a');O(0,-262,44,'#ffd21f',3);photo('face',-40,-302,80,80);
-    if(WINTER){P([[-262,-190],[0,-256],[262,-190],[250,-184],[0,-240],[-250,-184]],'#f8fcfe',2);lights(1,[[-250,-182],[-125,-212],[0,-240],[125,-212],[250,-182]],17,.05);lights(2,[[-105,-154],[0,-154],[105,-154]],15,.06)}});
+    R(-105,-196,210,42,6,'#0f5fae',3);g.fillStyle='#fff';g.font='800 23px Rubik,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('БАЗА АНДРЮШИ',0,-174);
+    if(WINTER){P([[-262,-190],[0,-256],[262,-190],[250,-184],[0,-240],[-250,-184]],'#f8fcfe',2);lights(1,[[-250,-182],[-125,-212],[0,-240],[125,-212],[250,-182]],17,.05);lights(2,[[-105,-154],[0,-154],[105,-154]],15,.06)}
+    O(150,-172,25,'#ffd21f',2);photo('face',128,-194,44,44)}); // портрет на фасаде, под линией крыши
   if(WINTER)fir(1132,GY-22,1.2);
   const q=g.createLinearGradient(0,GY-24,0,y1);q.addColorStop(0,'#77828a');q.addColorStop(1,'#4a545c');g.fillStyle=WINTER?'#f8fcfe':'#63b445';g.fillRect(x0,GY-34,x1-x0,14);g.fillStyle=q;g.fillRect(x0,GY-24,x1-x0,y1-GY+24);
   for(const y of [GY+22,GY+236]){g.fillStyle='rgba(255,255,255,.75)';g.fillRect(x0,y,x1-x0,5)}
   drawStand();
 }
+
+/* ---------- Вызовы: улица, яма, снег и медали ---------- */
+const SNOW0=250, SNOW=WINTER?'#f6fafd':'#8b6a45';
+function yardHouses(){ // дома вдоль улицы
+  for(const [x,w,h,c] of [[120,250,250,'#e7c9a0'],[1000,330,300,'#c9d6de'],[1390,260,230,'#e5b8a2']]){
+    R(x-w/2,GY-h-4,w,h,3,c,2);R(x-w/2-6,GY-h-12,w+12,12,2,WINTER?'#f8fcfe':'#7b868f',2);
+    for(let y=GY-h+18;y<GY-90;y+=54)for(let i=x-w/2+22;i<x+w/2-30;i+=48)R(i,y,28,32,2,(i+y)%5<2?'#ffe58a':'#a9cfe2',1.5);
+    R(x-20,GY-66,40,62,2,'#6a4a35',2)}}
+function cone(x){at(x,GY-6,()=>{P([[-6,-46],[6,-46],[17,-4],[-17,-4]],'#ff6a1f',2);P([[-10,-30],[10,-30],[13,-18],[-13,-18]],'#fff',0);R(-22,-5,44,7,2,'#e0501a',2)})}
+function drawCall(){
+  if(call==='pit'){const a=ROAD0+HOLE[0]*CELL,b=ROAD0+HOLE[1]*CELL,m=(a+b)/2;
+    if(!S.surf[HOLE[0]]&&!S.surf[HOLE[1]-1]){g.beginPath();g.moveTo(a+14,GY-7);g.bezierCurveTo(a+40,GY+62,b-40,GY+62,b-14,GY-7);g.closePath();fin('#4a3a2c',2);g.fillStyle='#6fa5bd';g.beginPath();g.ellipse(m,GY+26,56,9,0,0,TAU);g.fill()}
+    if(S.surf.some(v=>v<2)||S.road.some(h=>h)){cone(a-34);cone(b+34)}}
+  if(call==='snow'){
+    g.beginPath();g.moveTo(SNOW0,GY-4);S.snow.forEach((h,i)=>{const x=SNOW0+i*CELL;g.lineTo(x,GY-6-h);g.lineTo(x+CELL,GY-6-(h?S.snow[i+1]??0:0))});g.lineTo(SNOW0+S.snow.length*CELL,GY-4);g.closePath();fin(SNOW,2);
+    const m=M.dozer;if(S.carry>1){const end=S.snow.every(h=>!h),x=end?SNOW0+S.snow.length*CELL+6:m.x+124,h=Math.min(84,Math.sqrt(S.carry)*1.15);g.beginPath();g.moveTo(x-6,GY-4);g.lineTo(x-8,GY-h);g.quadraticCurveTo(x+h*.6,GY-h*.95,x+h*1.5,GY-4);g.closePath();fin(SNOW,2)}}
+  if(call==='tree'&&!S.placed&&mode!=='crane')piece(PIECES[0],PALLET_X,GY);
+  if(mode==='medal'){
+    person(1010,120,'#2b7fd4','#6b4226',0);person(1056,112,'#ff7a9c','#c9772b',1);person(1098,76,'#ffd21f','#6b4226',2);
+    AUTOS.slice(0,3).forEach(([c],i)=>{const x=(time-S.won)*190-250-i*230;at(calm?200+i*190:x%2300,GY-6,()=>auto(c,x,i),0,1.25,1.25)})}
+}
+function medal(id,x,y,r,on=true){ // за что медаль, видно по рисунку
+  if(r<2)return;at(x,y,()=>{
+    for(const q of [-1,1]){P([[q*6,-50],[q*62,-150],[q*98,-130],[q*46,-34]],on?q<0?'#d8342a':'#2467c9':'#9fb3c0',3)}
+    O(0,0,100,on?'#e0a100':'#8fa6b5',4);O(0,0,84,on?'#ffd23f':'#b9cad5',0);if(!on)g.globalAlpha=.35;
+    if(id==='pit'){P([[-12,-54],[12,-54],[38,40],[-38,40]],'#ff6a1f',3);P([[-21,-20],[21,-20],[29,10],[-29,10]],'#fff',0);R(-52,38,104,14,4,'#e0501a',3)}
+    if(id==='snow')for(let i=0;i<6;i++)at(0,0,()=>{L(0,0,0,-58,9,'#2b7fd4');L(0,-36,-15,-52,7,'#2b7fd4');L(0,-36,15,-52,7,'#2b7fd4')},i*TAU/6);
+    if(id==='bins')recycle(56,'#1f8a43');
+    if(id==='tree'){R(-8,30,16,28,2,'#7a5230',2);for(const [w,b,t] of [[46,36,-14],[36,8,-38],[25,-18,-62]])P([[-w,b],[0,t],[w,b]],'#2f7d46',3)}
+    g.globalAlpha=1},0,r/100,r/100)}
 
 /* ---------- Фото Андрюши ---------- */
 const PHOTO=Object.fromEntries(Object.entries({face:'foto/face.webp',stand:'foto/stand.webp',photo:'foto/photo.webp'}).map(([k,src])=>{const i=new Image();i.src=src;return [k,i]}));
@@ -1976,6 +2063,7 @@ function frameNow(){
   if(mode==='crane')return [235,Math.max(1290,tale().far+30),0,660];
   if(mode==='roll'&&EXT)return [M.roller.x-470,M.roller.x+470,240,650];
   if(mode==='roll')return [-70+SHIFT,910+SHIFT,240,650];
+  if(mode==='plow')return [M.dozer.x-380,M.dozer.x+480,235,690];
   if(mode==='gravel')return [M.truck.x-420,M.truck.x+420,215,715];
   // За фрезой и укладчиком камера едет следом
   if(mode==='mill'||mode==='tip'||mode==='pave'){const c=M[mode==='mill'?'mill':'paver'].x-165;return [c-420,c+420,215,715]}
@@ -2002,14 +2090,14 @@ function drawRoad(x0){
   const top=['#7b868f','#5a4f45','#3d464e'];
   g.fillStyle=top[S.surf[0]===2?2:0];g.fillRect(x0,GY-7,ROAD0-x0,18);
   S.surf.forEach((v,i)=>{const x=ROAD0+i*CELL;
-    if(store.story==='bridge'&&x>=PIT.x&&x<PIT.x+PIT.w&&S.dug[colAt(x+10)]&&S.placed<=colAt(x+10))return; // над речкой дорога лежит только на балках
+    if(here()==='bridge'&&x>=PIT.x&&x<PIT.x+PIT.w&&S.dug[colAt(x+10)]&&S.placed<=colAt(x+10))return; // над речкой дорога лежит только на балках
     if(v===3){g.fillStyle='#8b5a32';g.fillRect(x,GY-6,CELL+1,18);g.fillStyle='#a5713f';g.fillRect(x,GY-6,CELL+1,5);return}
     if(v===0){g.fillStyle=top[0];g.fillRect(x,GY-7,CELL+1,18);
       if(i%5===2){g.fillStyle='#4f473f';g.beginPath();g.ellipse(x+10,GY-5,15,5,0,0,Math.PI);g.fill()}
       else if(i%3===0){const q=i%2?1:-1;L(x+10-6*q,GY-6,x+10+3*q,GY,2,'#4c565e');L(x+10+3*q,GY,x+10-2*q,GY+4,2,'#4c565e');L(x+10-2*q,GY+4,x+10+7*q,GY+10,2,'#4c565e')}}
     else if(v===1){g.fillStyle=top[1];g.fillRect(x,GY+1,CELL+1,10);for(let j=0;j<4;j++)L(x+3+j*5,GY+2,x+1+j*5,GY+7,1.6,'#7c6e60')}
     else{const h=S.road[i],y=GY-7-h*(20+9*Math.sin(i*2.3));P([[x,GY+11],[x,y],[x+CELL+1,y+h*5],[x+CELL+1,GY+11]],top[2],0)}});
-  if(S.surf.every(v=>v>1)&&S.road.every(h=>!h))for(let x=x0;x<(store.story==='park'?880:ROAD0+CELLS*CELL-30);x+=70){g.fillStyle='#fff';g.fillRect(x,GY-2,34,5)}
+  if(S.surf.every(v=>v>1)&&S.road.every(h=>!h))for(let x=x0;x<(here()==='park'?880:ROAD0+CELLS*CELL-30);x+=70){g.fillStyle='#fff';g.fillRect(x,GY-2,34,5)}
 }
 function drawLand(){ // бугры и ямы до бульдозера, перед отвалом едет вал земли
   const n=S.land.length,x1=LAND0+n*CELL,line=()=>{g.beginPath();g.moveTo(LAND0,GY-6);for(let x=LAND0;x<=x1;x+=10)g.lineTo(x,GY-6-Math.max(0,landAt(x)));g.lineTo(x1,GY-6)};
@@ -2019,8 +2107,8 @@ function drawLand(){ // бугры и ямы до бульдозера, пере
 }
 
 function mainScene(x0,x1,y0,y1){
-  const br=store.story==='bridge',far=EXT?620:store.story==='house'?0:230;
-  sky(x0,x1,y0);town();tree(1390+far,1.15);tree(1500+far,.8);tree(x0+20,.9);if(EXT)sideRoad();
+  const br=here()==='bridge',far=EXT?620:here()==='house'?0:230;
+  sky(x0,x1,y0);town();tree(1390+far,1.15);tree(1500+far,.8);tree(x0+20,.9);if(call)yardHouses();else if(EXT)sideRoad();
   soil(x0,x1,y1);
   if(S.end)lane(x0);else at(620,GY+178,()=>{L(-46,0,46,0,13,'#f4ecd8');for(const [a,b] of [[-50,-8],[-50,8],[50,-8],[50,8]])O(a,b,11,'#f4ecd8')},-.12); // косточка динозавра
   const cw=PIT.w/PIT.cols,rh=PIT.h/PIT.rows,LAND1=LAND0+S.land.length*CELL;
@@ -2038,35 +2126,38 @@ function mainScene(x0,x1,y0,y1){
   if(mode==='signs'&&S.signs.length<signX().length){const x=signX()[S.signs.length];g.save();g.setLineDash([14,10]);g.lineDashOffset=-time*30;g.lineWidth=5;g.strokeStyle='#fff';g.beginPath();g.arc(x,GY-196,42,0,TAU);g.moveTo(x,GY-154);g.lineTo(x,GY-8);g.stroke();g.restore()}
   if(S.heap>0){g.beginPath();g.moveTo(360,GY);for(let x=360;x<=590;x+=10)g.lineTo(x,heapTop(x));g.closePath();fin('#8b5a32',4);O(450,GY-18,7,'#a86d3d');O(505,GY-26,6,'#a86d3d')}
   // дом
-  PIECES.slice(0,S.placed).forEach(p=>piece(p,p.x,p.b));
+  PIECES.slice(0,S.placed).forEach(p=>{if(!call)piece(p,p.x,p.b);else if(M.truck.on)piece(p,p.x+M.truck.x-1080,p.b)}); // дерево едет в кузове
+  if(call)drawCall();
   if(S.end){const p=tale().people;
-    if(store.story==='house')for(let i=0;i<3;i++){const q=(time*.35+i/3)%1;O(1188+q*50,GY-312-q*90,10+q*20,`rgba(255,255,255,${.7*(1-q)})`)}
-    if(store.story==='play'){person(1060,58,'#ff7a9c','#c9772b',1);const q=calm?.6:(time*.35)%1,u=1-q;                  // малыш в песочнице и малыш на горке
+    if(here()==='house')for(let i=0;i<3;i++){const q=(time*.35+i/3)%1;O(1188+q*50,GY-312-q*90,10+q*20,`rgba(255,255,255,${.7*(1-q)})`)}
+    if(here()==='play'){person(1060,58,'#ff7a9c','#c9772b',1);const q=calm?.6:(time*.35)%1,u=1-q;                  // малыш в песочнице и малыш на горке
       const bx=u*u*u*-32+3*u*u*q*10+3*u*q*q*28+q*q*q*94,by=u*u*u*-116+3*u*u*q*-104+3*u*q*q*-22+q*q*q*-14;at(1222+bx,by-14,()=>person(0,54,'#2b7fd4','#6b4226',0,true))}
-    else{person(p,120,'#2b7fd4','#6b4226',0);person(p+44,112,'#ff7a9c','#c9772b',1);if(store.story!=='park')person(p+84,76,'#ffd21f','#6b4226',2)}
+    else{person(p,120,'#2b7fd4','#6b4226',0);person(p+44,112,'#ff7a9c','#c9772b',1);if(here()!=='park')person(p+84,76,'#ffd21f','#6b4226',2)}
     if(br&&!calm){const x=1210-((time*70)%700)+500;if(x>880&&x<1700)at(x,GY-6,()=>auto('#f0b51d',-x,2),0,-1,1)}}
   if(S.end&&WINTER)fir(tale().fir||tale().right-30,GY-4,1);drawCross();
   drawAutos();
   if(mode==='crane'&&S.placed<PIECES.length){const p=PIECES[S.placed];
-    R(PALLET_X-60,GY-8,120,9,2,'#c98f4a',3);
+    if(!call)R(PALLET_X-60,GY-8,120,9,2,'#c98f4a',3);
     if(S.hook.held)piece(p,p.x,p.b,true);else piece(p,PALLET_X,GY)}
   if(S.end)drawStand();else for(const k of ORDER){const m=M[k];if(!m.on)continue;
     if(k==='exc')drawExc(m.x,GY-4,S.arm.f,{x:S.arm.x+m.x-EXC_X,y:S.arm.y,curl:S.arm.curl},S.arm.full,m);
     else if(k==='dozer'){const h=x=>landAt(m.x+x);at(m.x,GY-(h(-50)+h(0)+h(50))/3,()=>CARS.dozer(m),Math.atan((h(-50)-h(50))/130))}
-    else at(0,k==='paver'||k==='truck'&&M.paver.on?9:0,()=>drawCar(k,m))}                       // по срезанной дороге едут ниже
+    else at(0,!call&&(k==='paver'||k==='truck'&&M.paver.on)?9:0,()=>drawCar(k,m))}                       // по срезанной дороге едут ниже
   if(M.crane.on&&!S.end){const h=S.hook,d=h.deploy,b=M.crane.x,e=d*d*(3-2*d);
     const tip={x:lerp(b+165,h.x,e),y:lerp(GY-205,Math.min(h.y-90,150),e)},hx=tip.x,hy=lerp(tip.y+26,h.y,e);
     L(hx,tip.y,hx,hy-12,4,INK);craneTop(b,GY,tip);
     at(hx,hy,()=>{R(-11,-24,22,22,5,'#ffd21f',3);g.beginPath();g.arc(0,8,10,-Math.PI/2,Math.PI*.9);g.lineWidth=6;g.strokeStyle=INK;g.stroke()});
     if(h.held){const p=PIECES[S.placed];at(hx,hy,()=>{const f=p.t[0]==='r';L(0,14,f?(p.t==='roofL'?-20:20):-p.w/2+8,f?80:40,4,INK);L(0,14,f?(p.t==='roofL'?p.w/2-4:-p.w/2+4):p.w/2-8,40,4,INK);piece(p,0,p.h+40)},h.sw)}}
-  if(store.story==='wash')drawFirst();chuteFlow();if(S.cut>0)drawPress();
+  if(here()==='wash')drawFirst();chuteFlow();if(S.cut>0)drawPress();
   if(S.pouring&&!br){const top=GY+PIT.h-(PIT.h+4)*S.pour;g.beginPath();g.moveTo(938,GY-86);g.quadraticCurveTo(966,GY-70,966,top);g.lineWidth=20+Math.sin(time*30)*3;g.strokeStyle='#b9bfc4';g.lineCap='round';g.stroke();O(966,top,20+Math.sin(time*20)*4,'#d5dade')}
   if(!S.end&&S.step>=AT('paver')&&S.step<=AT('roller'))for(let i=0;i<6+EXT/150;i++){const q=(time*.4+i*.37)%1,x=40+SHIFT+i*150;if(S.road[Math.floor((x-ROAD0)/CELL)]>.2)O(x,GY-30-q*70,7+q*14,`rgba(255,255,255,${.55*(1-q)})`)}
   for(const b of S.bins){const p=S.picked===b;                     // подъемник мусоровоза берет бак за бортик
     if(p&&S.up>0){const y=GY-60-Math.min(1,S.up*2)*40;L(462,GY-66,478,y,9,INK);L(462,GY-66,478,y,5,'#aeb8c0')}
+    if(b.over&&!(p&&S.up>.5))ITEMS.filter(t=>t[2]===b.id).forEach((t,i)=>trashItem({t:t[0],x:b.x-17+i*34,y:GY-82-(p?S.up*80:0)})); // мусор торчит из бака
     drawBin(b,b.x,GY-(p?Math.min(1,S.up*2)*40:0),p?-Math.max(0,S.up-.5)*4:0)}
   if(S.sel)O(S.sel.x,S.sel.y-30,46,'rgba(255,225,74,.6)');
   S.trash.forEach(t=>{if(t.in<1&&t!==S.drag)trashItem(t)});if(S.drag)trashItem(S.drag);
+  if(mode==='medal')medal(call,745,300,92*Math.min(1,(time-S.won)*2.2));
   if(mode==='press')meter(270,S.sq,'#3f9f4a');if(mode==='spin')meter(715,S.mix,'#ff7a1c');if(mode==='tip')meter(M.paver.x+95,S.hop,'#4c565e');
 }
 function lane(x0){ // вторая полоса дороги для парада машин
@@ -2159,12 +2250,12 @@ addEventListener('keydown',e=>{
 });
 $('say').onclick=()=>{audio();talk($('say').textContent)};
 const showMute=()=>{$('mute').setAttribute('aria-pressed',store.mute);$('mute').setAttribute('aria-label',store.mute?'Включить звук':'Выключить звук')};
-$('me').onclick=()=>{audio();win();talk($('say').textContent)};$('hooray').onclick=()=>{audio();win()};
+$('me').onclick=()=>{audio();win();talk($('say').textContent)};$('hooray').onclick=()=>{audio();hush();if(pack?.at[MAMA]&&!store.mute)playClips([MAMA],talkNo);else win()};
 $('mute').onclick=()=>{audio();store.mute=!store.mute;if(store.mute)hush();showMute();save()};
 $('paint').onclick=()=>openShop('paint');$('room').onclick=()=>setRoom(shop.room==='paint'?'build':'paint');$('ready').onclick=closeShop;$('prev').onclick=()=>turn(-1);$('next').onclick=()=>turn(1);
 // Второе нажатие подтверждает сброс, чтобы ребенок не стер стройку случайно
 let sure=0;
-$('restart').onclick=()=>{audio();if(time<sure){sure=0;newHouse()}else{sure=time+4;say('Начать стройку сначала? Нажми ещё раз.')}};
+$('restart').onclick=()=>{audio();if(time<sure){sure=0;newHouse()}else{sure=time+4;say(call?'Вернуться на базу? Нажми ещё раз.':'Начать стройку сначала? Нажми ещё раз.')}};
 
 /* ---------- Настройка голоса для взрослых: удержать название игры ---------- */
 const TRY='Кабина. Рукоять. Мигалка. Щебень. Самосвал.';
